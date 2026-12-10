@@ -27,7 +27,7 @@ h1{color:var(--blue);font-size:26px;line-height:1.25;margin:6px 0 8px;font-weigh
 .step h3{font-size:16px;color:var(--navy);margin-bottom:4px}
 .step p{font-size:14px;color:var(--muted)}
 .btn{display:inline-block;margin-top:10px;padding:11px 16px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none}
-.wa{background:#25D366;color:#fff}
+.wa{background:#25D366;color:#fff;margin-right:8px}
 .bl{background:var(--blue);color:#fff}
 .ol{border:2px solid var(--blue);color:var(--blue)}
 .big{display:block;text-align:center;font-size:16px;padding:15px}
@@ -56,8 +56,8 @@ h1{color:var(--blue);font-size:26px;line-height:1.25;margin:6px 0 8px;font-weigh
     <div class="step">
       <div class="num">1</div>
       <div>
-        <h3>WhatsApp లో confirm చేయండి (తప్పనిసరి)</h3>
-        <p>కింద button నొక్కి, వచ్చిన message ని అలాగే పంపండి. మిమ్మల్ని BMVS group లో add చేస్తాం.</p>
+        <h3 id="s1title">WhatsApp లో confirm చేయండి (తప్పనిసరి)</h3>
+        <p id="s1text">కింద button నొక్కి, వచ్చిన message ని అలాగే పంపండి. మిమ్మల్ని BMVS group లో add చేస్తాం.</p>
         <a class="btn wa" id="waBtn" href="https://wa.me/917794824135" target="_blank" rel="noopener">💬 WhatsApp లో పంపండి</a>
         <a class="btn wa hide" id="grpBtn" href="#" target="_blank" rel="noopener">👥 BMVS Group లో Join అవ్వండి</a>
       </div>
@@ -120,7 +120,8 @@ h1{color:var(--blue);font-size:26px;line-height:1.25;margin:6px 0 8px;font-weigh
 <script>
 var CONFIG = {
   whatsappNumber: "917794824135",
-  groupLink: "",            /* WhatsApp group invite link ఉంటే ఇక్కడ పెట్టండి */
+  groupLink99: "https://chat.whatsapp.com/HLCIuPfG0A7Ggh6UCSRD3r",
+  groupLink999: "",         /* January batch group link వచ్చాక ఇక్కడ పెట్టండి */
   pay999: "https://rzp.io/rzp/5MIN0LB",
   registrationForm: "https://docs.google.com/forms/d/e/1FAIpQLSd3uZtQGVkYs_qDAEO8AIQkdS3Wrq43XCx5Rlznn3UVMelDaQ/viewform",
   habitTracker: "https://claude.ai/artifact/V2EYaxm98mnNsVLEZCavYr"
@@ -140,10 +141,18 @@ var CONFIG = {
   var msg = is999
     ? "నమస్తే, నేను BMVS 30 Days Challenge + App (₹999) కి pay చేశాను. నన్ను January 2027 batch group లో add చేయండి."
     : "నమస్తే, నేను BMVS Vision 2050 Orientation (₹99) కి pay చేశాను. నన్ను Orientation group లో add చేయండి.";
+  if (!is999 && CONFIG.groupLink99) msg = "నమస్తే, నేను BMVS Vision 2050 Orientation (₹99) కి pay చేసి group లో join అయ్యాను.";
   msg += "\nపేరు: \nఊరు: ";
   if (pid) msg += "\nPayment ID: " + pid;
   $("waBtn").href = "https://wa.me/" + CONFIG.whatsappNumber + "?text=" + encodeURIComponent(msg);
-  if (CONFIG.groupLink) { $("grpBtn").href = CONFIG.groupLink; $("grpBtn").classList.remove("hide"); }
+  var gl = is999 ? CONFIG.groupLink999 : CONFIG.groupLink99;
+  if (gl) {
+    $("grpBtn").href = gl; $("grpBtn").classList.remove("hide");
+    $("s1title").textContent = "BMVS Group లో Join అవ్వండి (తప్పనిసరి)";
+    $("s1text").textContent = "మొదట group లో join అవ్వండి. Zoom link, updates అన్నీ అక్కడే వస్తాయి. తర్వాత WhatsApp లో మీ పేరు పంపండి.";
+    $("waBtn").textContent = "💬 పేరు WhatsApp లో పంపండి";
+    $("waBtn").parentNode.insertBefore($("grpBtn"), $("waBtn"));
+  }
   $("formBtn").href = CONFIG.registrationForm;
   $("appBtn").href = CONFIG.habitTracker;
   $("up999").href = "/#join";
