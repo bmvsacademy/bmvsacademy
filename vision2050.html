@@ -80,6 +80,16 @@
   h2 .g{color:var(--gold2)}
   .sub{color:var(--muted);margin-bottom:26px;max-width:640px}
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2558076191380525');
+fbq('track','PageView');
+fbq('track','ViewContent',{content_name:'BMVS Vision 2050 Orientation',value:99,currency:'INR'});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-link="pay99"],a[data-link="pay999"]');if(a&&window.fbq){var v=a.dataset.link==='pay999'?999:99;fbq('track','InitiateCheckout',{value:v,currency:'INR'});}});
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2558076191380525&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 

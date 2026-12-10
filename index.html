@@ -117,6 +117,15 @@
   @media(max-width:700px){nav{display:none}}
 </style>
 <!-- GOOGLE ANALYTICS: set GA_ID in CONFIG at the bottom; nothing loads while it is empty -->
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2558076191380525');
+fbq('track','PageView');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-link="pay99"],a[data-link="pay999"]');if(a&&window.fbq){var v=a.dataset.link==='pay999'?999:99;fbq('track','InitiateCheckout',{value:v,currency:'INR'});}});
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2558076191380525&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 
@@ -136,6 +145,7 @@
   </div>
 </header>
 
+<a href="vision2050" data-link="orientationPage" style="display:block;text-align:center;background:linear-gradient(90deg,#0B1F45,#0F3D91);color:#fff;padding:10px 14px;font-weight:700;text-decoration:none;border-bottom:3px solid #D4AF37;line-height:1.4">🔥 RESOLUTION → REVOLUTION · Live Orientation (Telugu, Zoom) · <span style="color:#D4AF37">₹99 – Join Now →</span></a>
 <div class="hero" id="top">
   <div class="wrap hgrid">
     <div class="hphoto">
@@ -352,7 +362,7 @@
     <div class="social">
       <a data-link="youtube" href="https://www.youtube.com/@bmvs_academy" target="_blank" rel="noopener">▶️ YouTube</a>
       <a data-link="instagram" href="https://www.instagram.com/bmvs_academy" target="_blank" rel="noopener">📸 Instagram</a>
-      <a data-link="facebook" href="https://www.facebook.com/share/1GZtr3T4LT/" target="_blank" rel="noopener">👍 Facebook</a>
+      <a data-link="facebook" href="https://www.facebook.com/profile.php?id=61597195460952" target="_blank" rel="noopener">👍 Facebook</a>
     </div>
   </div>
 </section>
@@ -435,7 +445,7 @@ var CONFIG = {
   whatsapp:        "https://wa.me/917794824135",
   youtube:         "https://www.youtube.com/@bmvs_academy",
   instagram:       "https://www.instagram.com/bmvs_academy",
-  facebook:        "https://www.facebook.com/share/1GZtr3T4LT/",
+  facebook:        "https://www.facebook.com/profile.php?id=61597195460952",
   GA_ID:           ""                              // e.g. "G-XXXXXXXXXX" – leave empty until you have it
 };
 /* =================================================================== */
