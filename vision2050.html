@@ -19,9 +19,10 @@
 <!-- GOOGLE SEARCH CONSOLE: <meta name="google-site-verification" content="PASTE-CODE-HERE"> -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bmvs-brand.css">
 <style>
   /* BMVS brand: Royal Blue primary, Gold secondary, White ground, Saffron accent (sparingly) */
-  :root{--blue:#0F3D91;--navy:#0a2a66;--gold:#D4AF37;--gold2:#a8871f;--saffron:#F57C00;--white:#FFFFFF;--soft:#f5f7fc;--ink:#0b1b3f;--muted:#566079;--line:#e2e7f2}
+  :root{--blue:var(--bmvs-royal-blue);--navy:var(--bmvs-blue-deep);--gold:var(--bmvs-gold);--gold2:var(--bmvs-gold-deep);--saffron:var(--bmvs-saffron);--white:var(--bmvs-white);--soft:#f5f7fc;--ink:#0b1b3f;--muted:#566079;--line:#e2e7f2}
   *{box-sizing:border-box;margin:0;padding:0;min-width:0}
   html{scroll-behavior:smooth}
   body{font-family:'Poppins','Noto Sans Telugu',sans-serif;background:var(--white);color:var(--ink);line-height:1.65;padding-bottom:84px;overflow-x:clip}
@@ -51,7 +52,7 @@
   .kicker i{width:8px;height:8px;border-radius:50%;background:var(--saffron);display:inline-block}
   .big{margin-top:16px;font-weight:800;line-height:1.02;letter-spacing:-.5px;font-size:clamp(2.3rem,9vw,4.4rem);color:var(--blue)}
   .big .arrow{color:var(--gold);display:block;font-size:.7em;line-height:1.1}
-  .big .rev{color:var(--navy);background:linear-gradient(90deg,var(--gold),#e9cf6f);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .big .rev{color:var(--navy);background:linear-gradient(90deg,var(--gold),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
   .hook{margin-top:16px;font-size:1.12rem;font-weight:600;color:var(--ink);max-width:560px}
   .hook2{margin-top:8px;font-size:1.05rem;font-weight:800;color:var(--blue)}
   .e3{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
