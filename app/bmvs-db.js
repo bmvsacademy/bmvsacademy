@@ -59,11 +59,11 @@
   }
 
   /* -------- totals with Firestore aggregation (REST, the compat SDK has no count) -------- */
-  function aggregate(ctx, where, aggs) {
+  function aggregate(ctx, where, aggs, col) {
     return ctx.user.getIdToken().then(function (tok) {
       var base = ctx.emu ? 'http://127.0.0.1:8080/v1' : 'https://firestore.googleapis.com/v1';
       var url = base + '/projects/' + ctx.projectId + '/databases/(default)/documents:runAggregationQuery';
-      var q = { from: [{ collectionId: 'board' }] };
+      var q = { from: [{ collectionId: col || 'board' }] };
       if (where) q.where = where;
       return fetch(url, {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok },
@@ -77,8 +77,32 @@
     });
   }
   function eq(field, val) { return { fieldFilter: { field: { fieldPath: field }, op: 'EQUAL', value: { stringValue: val } } }; }
+  // ---- Public counts for reports (stats/public): numbers only, written by the Founder's app ----
+  // Uses count queries (1 read per 1,000 documents), never reads member documents themselves.
+  var statsAt = 0;
+  function refreshStats(ctx, force) {
+    if (!ctx.owner || (!force && Date.now() - statsAt < 600000)) return Promise.resolve(null);
+    statsAt = Date.now();
+    var now = new Date(), ist = new Date(now.getTime() + 330 * 60000);
+    var day = ist.toISOString().slice(0, 10), start = Date.parse(day + 'T00:00:00+05:30');
+    var C = [{ alias: 'n', count: {} }];
+    function f(field, op, v) { return { fieldFilter: { field: { fieldPath: field }, op: op, value: v } }; }
+    return Promise.all([
+      aggregate(ctx, null, C, 'users'),
+      aggregate(ctx, f('last', 'GREATER_THAN_OR_EQUAL', { integerValue: String(start) }), C, 'users'),
+      aggregate(ctx, f('acc', 'EQUAL', { booleanValue: true }), C, 'members'),
+      aggregate(ctx, f('tier', 'EQUAL', { stringValue: 'ori' }), C, 'members'),
+      aggregate(ctx, f('tier', 'EQUAL', { stringValue: 'd30' }), C, 'members'),
+      aggregate(ctx, f('pend', 'EQUAL', { booleanValue: true }), C, 'vint')
+    ]).then(function (r) {
+      var n = function (i) { return Math.round(+(r[i] && r[i].n) || 0); };
+      var o = { signups: n(0), logins_today: n(1), today: day, paid: n(2), ori: n(3), d30: n(4), life: Math.max(0, n(2) - n(3) - n(4)), free: Math.max(0, n(0) - n(2)), pending_verify: n(5), updated_at: Date.now() };
+      return firebase.firestore().doc('stats/public').set(o).then(function () { return o; });
+    }).catch(function () { return null; });
+  }
   var aggBusy = false, aggAt = 0;
   function refreshAgg(ctx, force) {
+    if (ctx.owner) refreshStats(ctx);
     if (!ctx.member && !ctx.owner) return;
     if (aggBusy || (!force && Date.now() - aggAt < 120000)) return;
     aggBusy = true; aggAt = Date.now();
@@ -496,7 +520,8 @@
             return sn.docs.map(function (x) { var v = x.data(); return { id: x.id, name: v.name, city: v.city || '', wid: v.wid || '' }; });
           });
         },
-        refreshAgg: function () { refreshAgg(ctx, true); }
+        refreshAgg: function () { refreshAgg(ctx, true); },
+        refreshStats: function () { return refreshStats(ctx, true); }
       };
       return proxy;
     }
