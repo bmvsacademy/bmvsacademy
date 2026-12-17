@@ -1,0 +1,174 @@
+"""BMVS poster renderer (Pillow, no browser needed). Same layout as kit/template.html.
+Usage: python3 render_pil.py config.json out.jpg
+config keys: DAYLABEL, PHASE, KICKER, TOPIC (list of lines, or text with <br>), TOPICSIZE,
+HOOK1, HOOK2, TIME, DATE, DATE2 (optional saffron 2nd line under DATE), PROGRAM, MID (optional).
+Output: 1080x1350 JPEG (4:5), BMVS official colours."""
+import json, sys, pathlib
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+BASE = pathlib.Path(__file__).parent.resolve()
+A = BASE / "assets"
+FD = "/usr/share/fonts/opentype/montserrat/Montserrat-"
+GOLD = (212, 175, 55); BLUE = (15, 61, 145); DEEP = (11, 31, 69); WHITE = (255, 255, 255); SAFF = (255, 153, 51)
+W, H = 1080, 1350
+
+def F(w, s): return ImageFont.truetype(f"{FD}{w}.otf", s)
+
+def spaced_w(d, t, f, ls): return sum(d.textlength(c, font=f) for c in t) + ls * max(len(t) - 1, 0)
+
+def spaced(d, xy, t, f, fill, ls=0, anchor_center=False):
+    x, y = xy
+    if anchor_center: x -= spaced_w(d, t, f, ls) / 2
+    for c in t:
+        d.text((x, y), c, font=f, fill=fill); x += d.textlength(c, font=f) + ls
+    return x
+
+def background():
+    y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+    t = y / (H - 1)
+    deep, blue = np.array(DEEP, np.float32), np.array(BLUE, np.float32)
+    k = np.where(t < .45, t / .45, (1 - t) / .55)[..., None]
+    img = deep + (blue - deep) * k
+    cx, cy = 820, 600
+    ang = (np.degrees(np.arctan2(x - cx, -(y - cy))) % 360) % 12
+    ray = (ang < 4).astype(np.float32) * .07
+    img = img + (255 - img) * ray[..., None]
+    r = np.hypot(x - cx, y - cy) / 620
+    g = np.clip(1 - r / .7, 0, 1)[..., None] * .55
+    img = img + (np.array((120, 150, 230), np.float32) - img) * g
+    return Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
+
+def shadow_paste(im, src, xy, blur=12, off=(0, 8), alpha=130):
+    a = src.split()[-1]
+    sh = Image.new("RGBA", src.size, (0, 0, 0, 0)); sh.putalpha(a.point(lambda v: v * alpha // 255))
+    pad = blur * 3
+    big = Image.new("RGBA", (src.width + pad * 2, src.height + pad * 2), (0, 0, 0, 0)); big.paste(sh, (pad, pad))
+    big = big.filter(ImageFilter.GaussianBlur(blur))
+    im.alpha_composite(big, (xy[0] - pad + off[0], xy[1] - pad + off[1]))
+    im.alpha_composite(src, xy)
+
+def round_img(path, size, ring=0):
+    s = Image.open(path).convert("RGBA").resize((size, size), Image.LANCZOS)
+    m = Image.new("L", (size * 4, size * 4), 0); ImageDraw.Draw(m).ellipse((0, 0, size * 4 - 1, size * 4 - 1), 255)
+    s.putalpha(Image.composite(s.split()[-1], Image.new("L", s.size, 0), m.resize((size, size), Image.LANCZOS)))
+    if not ring: return s
+    o = size + ring * 2
+    out = Image.new("RGBA", (o, o), (0, 0, 0, 0)); d = ImageDraw.Draw(out)
+    d.ellipse((0, 0, o - 1, o - 1), fill=GOLD + (255,)); out.alpha_composite(s, (ring, ring))
+    return out
+
+def render(cfg, out):
+    im = background(); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((18, 18, W - 19, H - 19), 26, outline=GOLD, width=3)
+    shadow_paste(im, round_img(A / "logo41_round.png", 152, 3), (52, 65))
+    shadow_paste(im, round_img(A / "logobmm_round.png", 152, 3), (W - 55 - 155, 65))
+    em = Image.open(A / "emblem_round.png").convert("RGBA").resize((200, 200), Image.LANCZOS)
+    shadow_paste(im, em, (440, 42), blur=10)
+    d = ImageDraw.Draw(im)
+    # day row
+    fp = F("Bold", 31); pw = d.textlength(cfg["DAYLABEL"], font=fp) + 52
+    d.rounded_rectangle((56, 262, 56 + pw, 324), 31, fill=GOLD)
+    d.text((56 + pw / 2, 293), cfg["DAYLABEL"], font=fp, fill=DEEP, anchor="mm")
+    fph = F("SemiBold", 24)
+    spaced(d, (56 + pw + 18, 280), cfg["PHASE"].upper(), fph, GOLD, 3)
+    # left block
+    y = 355
+    spaced(d, (57, y), cfg["KICKER"].upper(), F("SemiBold", 23), (207, 217, 242), 5)
+    y += 44
+    ts = int(cfg.get("TOPICSIZE", 72)); ft = F("Bold", ts)
+    lines = cfg["TOPIC"] if isinstance(cfg["TOPIC"], list) else cfg["TOPIC"].split("<br>")
+    lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
+    lh = ts * 1.13
+    for i, ln in enumerate(lines):
+        yy = y + i * lh
+        sd.text((57, yy + 3), ln, font=ft, fill=(0, 0, 0, 120)); ld.text((57, yy), ln, font=ft, fill=GOLD)
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(3))); im.alpha_composite(lay)
+    d = ImageDraw.Draw(im)
+    y += lh * len(lines) + 26
+    d.rounded_rectangle((57, y, 177, y + 4), 2, fill=GOLD); y += 30
+    fh = F("Medium", 28)
+    for txt, col in ((cfg.get("HOOK1", ""), WHITE), (cfg.get("HOOK2", ""), (201, 214, 245))):
+        words, line = txt.split(), ""
+        for w_ in words:
+            t = (line + " " + w_).strip()
+            if d.textlength(t, font=fh) > 560 and line:
+                d.text((57, y), line, font=fh, fill=col); y += 40; line = w_
+            else: line = t
+        if line: d.text((57, y), line, font=fh, fill=col); y += 40
+    cfg["_lefty"] = y
+    # photo (arch)
+    px, py, pw2, ph = 622, 330, 404, 522
+    glow = Image.new("RGBA", im.size, (0, 0, 0, 0)); gd = ImageDraw.Draw(glow)
+    gd.rounded_rectangle((px, py, px + pw2, py + ph), 30, fill=GOLD + (150,))
+    gd.ellipse((px, py, px + pw2, py + pw2), fill=GOLD + (150,))
+    im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(28)))
+    def arch(w, h, r):
+        m = Image.new("L", (w * 3, h * 3), 0); md = ImageDraw.Draw(m)
+        md.rounded_rectangle((0, r * 3, w * 3 - 1, h * 3 - 1), 26 * 3, fill=255)
+        md.ellipse((0, 0, w * 3 - 1, w * 3 - 1), fill=255)
+        md.rectangle((0, w * 3 // 2, w * 3 - 1, h * 3 - 26 * 3), fill=255)
+        return m.resize((w, h), Image.LANCZOS)
+    outer = arch(pw2, ph, pw2 // 2)
+    gold = Image.new("RGBA", (pw2, ph), GOLD + (255,)); gold.putalpha(outer)
+    im.alpha_composite(gold, (px, py))
+    iw, ih = pw2 - 14, ph - 14
+    ph_img = Image.open(A / "founder.jpg").convert("RGBA")
+    sc = max(iw / ph_img.width, ih / ph_img.height)
+    ph_img = ph_img.resize((round(ph_img.width * sc), round(ph_img.height * sc)), Image.LANCZOS)
+    l = (ph_img.width - iw) // 2; t = (ph_img.height - ih) // 2
+    ph_img = ph_img.crop((l, t, l + iw, t + ih)); ph_img.putalpha(arch(iw, ih, iw // 2))
+    im.alpha_composite(ph_img, (px + 7, py + 7))
+    d = ImageDraw.Draw(im)
+    spaced(d, (825, 878), "PAVAN CHARY", F("Bold", 33), WHITE, 2, True)
+    spaced(d, (825, 930), "FOUNDER & MENTOR · BMVS™", F("SemiBold", 19), GOLD, 3, True)
+    # session box
+    box = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(box).rounded_rectangle((57, 968, W - 57, 1186), 22, fill=(8, 22, 60, 209))
+    im.alpha_composite(box); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((57, 968, W - 57, 1186), 22, outline=GOLD, width=3)
+    ftm = F("Bold", 76); fs = F("SemiBold", 22)
+    has2 = bool(cfg.get("DATE2"))
+    tb = d.textbbox((0, 0), cfg["TIME"], font=ftm)
+    blockh = (tb[3] - tb[1]) + 18 + 22 + (34 if has2 else 0)
+    ty = 1077 - blockh / 2
+    d.text((99, ty - tb[1]), cfg["TIME"], font=ftm, fill=GOLD)
+    sy = ty + (tb[3] - tb[1]) + 18
+    lw = max(tb[2], spaced_w(d, cfg["DATE"], fs, 4))
+    spaced(d, (101, sy - 4), cfg["DATE"], fs, (207, 217, 242), 4)
+    if has2:
+        spaced(d, (101, sy + 30), cfg["DATE2"], fs, SAFF, 4)
+        lw = max(lw, spaced_w(d, cfg["DATE2"], fs, 4))
+    bx = 99 + lw + 38
+    d.rectangle((bx, 1002, bx + 2, 1152), fill=SAFF)
+    rx = bx + 41; maxw = W - 57 - 30 - rx
+    fl = F("Bold", 22); lt = "LIVE ON ZOOM"
+    lwid = spaced_w(d, lt, fl, 3) + 22
+    d.rounded_rectangle((rx, 1002, rx + lwid + 36, 1044), 6, fill=(224, 38, 43))
+    d.ellipse((rx + 18, 1018, rx + 28, 1028), fill=WHITE)
+    spaced(d, (rx + 40, 1010), lt, fl, WHITE, 3)
+    ps = 31
+    while d.textlength(cfg["PROGRAM"], font=F("Bold", ps)) > maxw and ps > 22: ps -= 1
+    d.text((rx, 1062), cfg["PROGRAM"], font=F("Bold", ps), fill=WHITE)
+    ms = 26; mid = cfg.get("MID", "Meeting ID: 815 9086 4547")
+    while spaced_w(d, mid, F("SemiBold", ms), 1) > maxw and ms > 20: ms -= 1
+    spaced(d, (rx, 1112), mid, F("SemiBold", ms), GOLD, 1)
+    cfg["_maxw"] = maxw
+    # footer
+    spaced(d, (540, 1226), "EDUCATE · EVALUATE · ELEVATE", F("Bold", 26), GOLD, 6, True)
+    so = Image.open(A / "social.png").convert("RGBA")
+    so = so.resize((round(so.width * 42 / so.height), 42), Image.LANCZOS)
+    f1, f2 = F("Medium", 24), F("Bold", 24)
+    tw = so.width + 14 + d.textlength("Follow ", font=f1) + d.textlength("@bmvs_academy", font=f2)
+    x0 = 540 - tw / 2
+    im.alpha_composite(so, (round(x0), 1272))
+    x = x0 + so.width + 14
+    d.text((x, 1278), "Follow ", font=f1, fill=(223, 230, 247)); x += d.textlength("Follow ", font=f1)
+    d.text((x, 1278), "@bmvs_academy", font=f2, fill=WHITE)
+    im.convert("RGB").save(out, "JPEG", quality=92)
+    return cfg
+
+if __name__ == "__main__":
+    c = render(json.loads(pathlib.Path(sys.argv[1]).read_text()), sys.argv[2])
+    print("ok", sys.argv[2], "left block ends", round(c["_lefty"]), "right col width", round(c["_maxw"]))

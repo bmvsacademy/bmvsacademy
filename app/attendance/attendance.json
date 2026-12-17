@@ -1,0 +1,149 @@
+[
+ {
+  "date": "2026-12-04",
+  "slot": "am",
+  "start": "04:02",
+  "persons": 7,
+  "minutes": 139
+ },
+ {
+  "date": "2026-12-04",
+  "slot": "pm",
+  "start": "19:58",
+  "persons": 14,
+  "minutes": 70
+ },
+ {
+  "date": "2026-12-05",
+  "slot": "am",
+  "start": "04:01",
+  "persons": 9,
+  "minutes": 101
+ },
+ {
+  "date": "2026-12-05",
+  "slot": "pm",
+  "start": "20:00",
+  "persons": 13,
+  "minutes": 76
+ },
+ {
+  "date": "2026-12-06",
+  "slot": "am",
+  "start": "03:59",
+  "persons": 8,
+  "minutes": 66
+ },
+ {
+  "date": "2026-12-06",
+  "slot": "pm",
+  "start": "20:00",
+  "persons": 11,
+  "minutes": 72
+ },
+ {
+  "date": "2026-12-07",
+  "slot": "am",
+  "start": "03:55",
+  "persons": 8,
+  "minutes": 110
+ },
+ {
+  "date": "2026-12-07",
+  "slot": "pm",
+  "start": "20:00",
+  "persons": 13,
+  "minutes": 70
+ },
+ {
+  "date": "2026-12-08",
+  "slot": "am",
+  "start": "03:50",
+  "persons": 13,
+  "minutes": 102
+ },
+ {
+  "date": "2026-12-08",
+  "slot": "pm",
+  "start": "19:53",
+  "persons": 15,
+  "minutes": 108
+ },
+ {
+  "date": "2026-12-09",
+  "slot": "am",
+  "start": "04:01",
+  "persons": 8,
+  "minutes": 111
+ },
+ {
+  "date": "2026-12-09",
+  "slot": "pm",
+  "start": "19:43",
+  "persons": 17,
+  "minutes": 84
+ },
+ {
+  "date": "2026-12-10",
+  "slot": "am",
+  "start": "03:58",
+  "persons": 7,
+  "minutes": 85
+ },
+ {
+  "date": "2026-12-10",
+  "slot": "pm",
+  "start": "20:01",
+  "persons": 18,
+  "minutes": 107
+ },
+ {
+  "date": "2026-12-11",
+  "slot": "am",
+  "start": "04:00",
+  "persons": 6,
+  "minutes": 204
+ },
+ {
+  "date": "2026-12-12",
+  "slot": "am",
+  "start": "04:01",
+  "persons": 7,
+  "minutes": 65
+ },
+ {
+  "date": "2026-12-12",
+  "slot": "pm",
+  "start": "20:01",
+  "persons": 13,
+  "minutes": 98
+ },
+ {
+  "date": "2026-12-13",
+  "slot": "am",
+  "start": "04:02",
+  "persons": 9,
+  "minutes": 85
+ },
+ {
+  "date": "2026-12-14",
+  "slot": "am",
+  "start": "04:11",
+  "persons": 6,
+  "minutes": 158
+ },
+ {
+  "date": "2026-12-14",
+  "slot": "pm",
+  "start": "19:59",
+  "persons": 15,
+  "minutes": 68
+ },
+ {
+  "date": "2026-12-15",
+  "slot": "am",
+  "start": "04:05",
+  "persons": 11,
+  "minutes": 62
+ }
+]

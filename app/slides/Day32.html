@@ -1,0 +1,156 @@
+<!DOCTYPE html><html lang="te"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BMVS Day 32 — Execution Architecture — Slides</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Noto+Sans+Telugu:wght@400;700;900&display=swap" rel="stylesheet">
+<style>body { font-family: 'Noto Sans Telugu', 'Montserrat', Arial, sans-serif; color: #14213D; }
+section { padding: 128px; background: #FBF8EF; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px; }
+section.dark { background: #0B1F45; color: #F4EEDC; }
+section.gold { background: #D4AF37; color: #0B1F45; }
+.eyebrow { font-family: 'Montserrat', Arial, sans-serif; font-weight: 800; font-size: 28px; letter-spacing: 4px; color: #9A7A12; margin: 0; }
+section.dark .eyebrow { color: #D4AF37; }
+section.gold .eyebrow { color: #0B1F45; }
+h1 { font-family: 'Noto Sans Telugu', 'Montserrat', sans-serif; font-weight: 900; font-size: 96px; line-height: 1.2; margin: 0; }
+h2 { font-family: 'Noto Sans Telugu', 'Montserrat', sans-serif; font-weight: 900; font-size: 64px; line-height: 1.2; margin: 0; }
+h3 { font-family: 'Noto Sans Telugu', 'Montserrat', sans-serif; font-weight: 700; font-size: 40px; line-height: 1.3; margin: 0; }
+p { font-size: 32px; line-height: 1.5; margin: 0; }
+.en { font-family: 'Montserrat', Arial, sans-serif; font-weight: 700; color: #0F3D91; }
+section.dark .en { color: #E9D48A; }
+.muted { color: #4A5568; }
+section.dark .muted { color: #C9D3E6; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.cards4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.card { background: #FFFFFF; border: 3px solid #D4AF37; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 12px; }
+section.dark .card { background: #142C5C; border-color: #D4AF37; }
+.letter { font-family: 'Montserrat', Arial, sans-serif; font-weight: 900; font-size: 64px; line-height: 1; color: #D4AF37; margin: 0; }
+.big { font-family: 'Montserrat', Arial, sans-serif; font-weight: 900; font-size: 160px; line-height: 1; color: #D4AF37; margin: 0; }
+.pill { background: #D4AF37; color: #0B1F45; font-family: 'Montserrat', Arial, sans-serif; font-weight: 800; font-size: 28px; padding: 10px 28px; border-radius: 999px; margin: 0; }
+ul { font-size: 32px; line-height: 1.5; margin: 0; padding-left: 40px; }
+li { margin-bottom: 12px; }
+.row { display: flex; gap: 28px; align-items: center; }
+.rise { animation: rise 600ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+
+html,body{margin:0;background:#525866}
+.wrap{display:grid;gap:10px;padding:10px;justify-items:center}
+.sw{width:100%;max-width:1200px;aspect-ratio:16/9;position:relative;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.sc{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.sc>section{width:1920px;height:1080px;overflow:hidden}
+.bdg{position:absolute;top:28px;right:40px;display:flex;gap:14px;z-index:2}.bdg img{width:96px;height:96px}
+.sc.cv>section{padding-right:760px}.cvr{position:absolute;right:90px;top:150px;width:600px;display:grid;justify-items:center;gap:36px}.cvr .emb{width:600px;border-radius:24px;border:3px solid #D4AF37}.cvr .fnd{width:380px;height:380px}
+.sc.cl>section{padding-right:760px}.pst{position:absolute;right:110px;top:110px;height:860px;border:4px solid #D4AF37;border-radius:20px}
+.n{color:#fff;font:600 13px Montserrat,sans-serif;text-align:center;padding:6px}
+</style></head><body><div class="wrap"><div class="sw"><div class="sc cv"><section id="cover" class="dark" style="justify-content:center;gap:28px">
+<p class="eyebrow">BMVS · 41 DAYS TRANSFORMATION CHALLENGE · PHASE 4</p>
+<h1 class="rise" style="--i:0">DAY 32/41 · Execution Architecture</h1>
+<h2 class="rise en" style="--i:1;font-size:56px">Personal Action System</h2>
+<p class="rise muted" style="--i:2">శుక్ర 11 Dec 2026 · Design Your Future · Phase 4 చివరి రోజు</p>
+<div class="row rise" style="--i:3;margin-top:24px"><p class="pill">EDUCATE • EVALUATE • ELEVATE</p><p class="pill">THE FIRE WITHIN YOU</p></div>
+<p class="muted" style="font-size:28px">పవన్ చారి · Founder &amp; Mentor, BMVS</p>
+</section><div class="bdg"><img src="../assets/logo41_round.png" alt=""><img src="../assets/logobmm_round.png" alt=""></div><div class="cvr"><img class="emb" src="../assets/emblem.jpg" alt="BMVS emblem"><img class="fnd" src="../assets/founder_round.png" alt="Pavan Chari"></div></div></div><div class="sw"><div class="sc"><section id="flow">
+<p class="eyebrow">ఈ రోజు ఎక్కడ ఉన్నాం</p>
+<h2>విలువ → వ్యవస్థ → క్రమశిక్షణ</h2>
+<div class="cards4">
+<div class="card rise" style="--i:0"><p class="letter">29</p><h3>Time Management &amp; MIT-5</h3><p class="muted">ప్రాధాన్యతలు</p></div>
+<div class="card rise" style="--i:1"><p class="letter">31</p><h3>Business Thinking</h3><p class="muted">విలువ సృష్టించే నాయకుడు</p></div>
+<div class="card rise" style="--i:2;background:#0B1F45;color:#F4EEDC"><p class="letter">32</p><h3>Execution Architecture</h3><p style="color:#E9D48A">Personal Action System · ఈ రోజు</p></div>
+<div class="card rise" style="--i:3"><p class="letter">33</p><h3>Discipline &gt; Motivation</h3><p class="muted">Phase 5 మొదలు</p></div>
+</div>
+<p style="font-size:36px;font-weight:700">ఎంత గొప్ప vision, ఎంత మంచి plan ఉన్నా — అమలు (execution) లేకపోతే అది కేవలం కల.</p>
+</section><div class="bdg"><img src="../assets/logo41_round.png" alt=""><img src="../assets/logobmm_round.png" alt=""></div></div></div><div class="sw"><div class="sc"><section id="why" class="dark">
+<p class="eyebrow">INFORMATION + IMPLEMENTATION = TRANSFORMATION</p>
+<h2>31 రోజులు information · ఈ రోజు నుంచి implementation కి ఒక architecture</h2>
+<div class="cards">
+<div class="card rise" style="--i:0"><h3>✗ కోరిక</h3><p>"waterproofing business పెంచాలి" — ఇది పని కాదు, కోరిక మాత్రమే. మెదడుకి ఎక్కడ మొదలుపెట్టాలో తెలియదు.</p></div>
+<div class="card rise" style="--i:1"><h3>✓ పని</h3><p>"ఈ రోజు 5 పాత customers కి call చేయాలి" — మెదడు దాన్ని వెంటనే మొదలుపెడుతుంది.</p></div>
+</div>
+<p style="font-weight:700;color:#E9D48A">Goal అంటే గమ్యం · Project అంటే రోడ్డు · Next Action అంటే ఈ రోజు వేసే ఒక్క అడుగు.</p>
+</section><div class="bdg"><img src="../assets/logo41_round.png" alt=""><img src="../assets/logobmm_round.png" alt=""></div></div></div><div class="sw"><div class="sc"><section id="c1">
+<p class="eyebrow">CONCEPT 1 · GOAL → PROJECT → NEXT ACTION</p>
+<h2>లక్ష్యాన్ని ముక్కలుగా చేయడం</h2>
+<div class="cards">
+<div class="card rise" style="--i:0"><h3>ఇది ఏమిటి</h3><p>ప్రతి పెద్ద goal ని <span class="en">90-day projects</span> గా, ప్రతి project ని "ఈ రోజు 30 నిమిషాల్లో చేయగల తదుపరి పని" (<span class="en">Next Action</span>) గా విభజించడం.</p></div>
+<div class="card rise" style="--i:1"><h3>ఎలా సాధన చేయాలి</h3><p>ఒక్కో goal కింద ఒక <b>verb</b> తో మొదలయ్యే Next Action రాయండి:</p><p class="en">Call · Write · Send · Visit · Pay</p><p class="muted">Verb లేకపోతే అది ఇంకా action కాదు.</p></div>
+</div>
+</section><div class="bdg"><img src="../assets/logo41_round.png" alt=""><img src="../assets/logobmm_round.png" alt=""></div></div></div><div class="sw"><div class="sc"><section id="c2" class="gold">
+<p class="eyebrow">CONCEPT 2 · IMPLEMENTATION INTENTIONS</p>
+<h2>IF ___ అయితే, THEN నేను ___ చేస్తాను</h2>
+<div class="cards">
+<div class="card rise" style="--i:0"><h3>ఉదాహరణ</h3><p>"ఉదయం 5:00 కి Brahma Muhurtham meditation ముగియగానే (IF), నా desk దగ్గర 25 నిమిషాలు book chapter రాస్తాను (THEN)."</p></div>
+<div class="card rise" style="--i:1"><h3>ఎందుకు పనిచేస్తుంది</h3><p>నిర్ణయం ముందే జరిగిపోతుంది — ఆ క్షణంలో willpower అవసరం తగ్గుతుంది; పరిస్థితే పనిని గుర్తుచేస్తుంది.</p></div>
+</div>
+<p style="font-weight:700">అడ్డంకికి కూడా: "phone చేతిలోకి వస్తే, దాన్ని పక్క గదిలో పెట్టి పని కొనసాగిస్తాను."</p>
+</section><div class="bdg"><img src="../assets/logo41_round.png" alt=""><img src="../assets/logobmm_round.png" alt=""></div></div></div><div class="sw"><div class="sc"><section id="c3">
+<p class="eyebrow">CONCEPT 3 · CAPTURE → REVIEW LOOP</p>
+<h2>వ్యవస్థ మీద నమ్మకం = మనసుకి విశ్రాంతి</h2>
+<div class="cards">
+<div class="card rise" style="--i:0"><h3>Capture</h3><p>మనసులో తిరిగే ప్రతి పనినీ ఒకే చోట (ఒక notebook లేదా ఒక app) రాయండి. పూర్తికాని పనులు మనసులో పదే పదే మెదులుతూ focus ని దొంగిలిస్తాయి.</p></div>
+<div class="card rise" style="--i:1"><h3>Review</h3><p>రోజూ <b>10 నిమిషాల Daily Review</b> · వారానికి ఒకసారి <b>45 నిమిషాల Weekly Review</b>.</p><p class="muted">నిద్రకు ముందు: రేపటి 3 Next Actions + ఈ రోజు జరిగింది / జరగనిది.</p></div>
+</div>
+</section><div class="bdg"><img src="../assets/logo41_round.png" alt=""><img src="../assets/logobmm_round.png" alt=""></div></div></div><div class="sw"><div class="sc"><section id="science" class="dark">
+<p class="eyebrow">SCIENCE · పరిశోధన ఏం చెబుతోంది</p>
+<h2>Plan రాయడం మనసును ఖాళీ చేస్తుంది</h2>
+<div class="cards">
+<div class="card rise" style="--i:0"><h3>Gollwitzer &amp; Sheeran (2006)</h3><p>94 అధ్యయనాల meta-analysis, 8,000+ మంది: IF–THEN plans ఉన్నవారు కేవలం goal పెట్టుకున్నవారి కంటే గణనీయంగా ఎక్కువ సాధించారు.</p><p style="color:#E9D48A">medium-to-large effect · d ≈ 0.65</p></div>
+<div class="card rise" style="--i:1"><h3>Masicampo &amp; Baumeister (2011)</h3><p>పూర్తికాని goals ఇతర పనుల్లో ఏకాగ్రతను దెబ్బతీస్తాయి — కానీ ఒక నిర్దిష్ట plan రాసుకోగానే ఆ ఆటంకం తొలగిపోయింది.</p></div>
+</div>
+<p style="font-weight:700;color:#E9D48A">BMVS పాఠం: Plan రాయడం అంటే పని చేసినట్టు కాదు — కానీ అమలుకు దారి తెరుస్తుంది.</p>
+</section><div class="bdg"><img src="../assets/logo41_round.png" alt=""><img src="../assets/logobmm_round.png" alt=""></div></div></div><div class="sw"><div class="sc"><section id="cases">
+<p class="eyebrow">REAL EXAMPLES · 3 CASE STUDIES</p>
+<h2>గొప్పవాళ్ల రహస్యం టాలెంట్ కాదు — వ్యవస్థ</h2>
+<div class="cards" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+<div class="card rise" style="--i:0"><h3>E. Sreedharan</h3><p>1964 తుఫానులో ధ్వంసమైన Pamban బ్రిడ్జి — నెలల గడువు, కేవలం 46 రోజుల్లో పునరుద్ధరణ. Delhi Metro target dates లోపు.</p><p class="muted">Deadline + రోజువారీ tracking</p></div>
+<div class="card rise" style="--i:1"><h3>Dr. A.P.J. Abdul Kalam</h3><p>1979లో SLV-3 విఫలం — బాధ్యత తీసుకుని, లోపాలను review చేసి, 1980లో Rohini ను కక్ష్యలోకి.</p><p class="muted">Review loop లేకుండా విజయం రాదు</p></div>
+<div class="card rise" style="--i:2"><h3>Benjamin Franklin</h3><p>ఉదయం "What good shall I do this day?" · రాత్రి "What good have I done today?" + 13 virtues weekly chart.</p><p class="muted">Morning plan + Evening review</p></div>
+</div>
+</section><div class="bdg"><img src="../assets/logo41_round.png" alt=""><img src="../assets/logobmm_round.png" alt=""></div></div></div><div class="sw"><div class="sc"><section id="fire" class="gold">
+<p class="eyebrow">BMVS FRAMEWORK · F.I.R.E. ACTION SYSTEM</p>
+<h2>మీలోని అగ్నిని రోజువారీ అమలుగా మార్చే 4 అడుగులు</h2>
+<div class="cards4">
+<div class="card rise" style="--i:0"><p class="letter">F</p><h3>Frame</h3><p>90-day goal → 2–3 projects → verb తో Next Action</p></div>
+<div class="card rise" style="--i:1"><p class="letter">I</p><h3>If–Then</h3><p>సమయం + స్థలం; Brahma Muhurtham block మొదటి MIT కి</p></div>
+<div class="card rise" style="--i:2"><p class="letter">R</p><h3>Run &amp; Record</h3><p>పని చేసి వెంటనే Habit Tracker లో ✔ — నమోదు లేని పని జరగనట్టే</p></div>
+<div class="card rise" style="--i:3"><p class="letter">E</p><h3>Evaluate</h3><p>రోజూ 10 ని. Daily Review · ఆదివారం 45 ని. Weekly Review</p></div>
+</div>
+<p style="font-weight:700;font-size:36px">Rule: ఒక్క అడుగు మిస్ అయినా ఫర్వాలేదు — <span class="en" style="color:#0B1F45">Never miss twice.</span></p>
+</section><div class="bdg"><img src="../assets/logo41_round.png" alt=""><img src="../assets/logobmm_round.png" alt=""></div></div></div><div class="sw"><div class="sc"><section id="review">
+<p class="eyebrow">EVALUATE · REVIEW ప్రశ్నలు</p>
+<h2>ప్రతి రాత్రి, ప్రతి ఆదివారం — 4 ప్రశ్నలు</h2>
+<div class="cards4">
+<div class="card rise" style="--i:0"><p class="letter">1</p><h3>ఏం జరిగింది?</h3></div>
+<div class="card rise" style="--i:1"><p class="letter">2</p><h3>ఏం ఆగింది?</h3></div>
+<div class="card rise" style="--i:2"><p class="letter">3</p><h3>ఎందుకు?</h3></div>
+<div class="card rise" style="--i:3"><p class="letter">4</p><h3>తర్వాత Next Action ఏమిటి?</h3></div>
+</div>
+<p class="muted">Habit Tracker లో ప్రతి ✔ ఒక ఓటు — మీ కొత్త identity కి. Brahma Muhurtham లో మొదటి MIT పూర్తి చేస్తే రోజంతా గెలుపుతో మొదలవుతుంది.</p>
+</section><div class="bdg"><img src="../assets/logo41_round.png" alt=""><img src="../assets/logobmm_round.png" alt=""></div></div></div><div class="sw"><div class="sc"><section id="live" class="dark">
+<p class="eyebrow">EXERCISE · "నా ACTION CARD" · 10 నిమిషాలు</p>
+<h2>పెన్ను తీయండి — మీ Action Card రాయండి</h2>
+<div class="cards">
+<div class="card rise" style="--i:0"><p><b>(2 నిమి.)</b> ఒక్క 90-day goal: ______</p><p><b>(3 నిమి.)</b> 2–3 projects + ప్రతి దానికి verb-తో Next Action: ______</p></div>
+<div class="card rise" style="--i:1"><p><b>(3 నిమి.)</b> రేపటి మొదటి Next Action కి IF–THEN + ఒక అడ్డంకి IF–THEN: ______</p><p><b>(2 నిమి.)</b> Zoom chat లో మీ ఒక IF–THEN post చేయండి — public commitment.</p></div>
+</div>
+</section><div class="bdg"><img src="../assets/logo41_round.png" alt=""><img src="../assets/logobmm_round.png" alt=""></div></div></div><div class="sw"><div class="sc"><section id="challenge">
+<p class="eyebrow">7-DAY MINI CHALLENGE · 11–17 DEC</p>
+<h2>ఒక వారం — F.I.R.E. ని అలవాటుగా మార్చండి</h2>
+<ul style="font-size:30px">
+<li class="rise" style="--i:0"><b>Day 1:</b> Action Card పూర్తి చేసి desk / phone wallpaper గా పెట్టండి</li>
+<li class="rise" style="--i:1"><b>Day 2:</b> మనసులోని అన్ని పనులను ఒకే list లో capture (Brain Dump)</li>
+<li class="rise" style="--i:2"><b>Day 3:</b> ప్రతి MIT కి IF–THEN; మొదటి MIT 9 AM లోపు పూర్తి</li>
+<li class="rise" style="--i:3"><b>Day 4:</b> ఒక అడ్డంకి (phone, TV, ఆలస్యం) కి IF–THEN వాడి గెలవండి</li>
+<li class="rise" style="--i:4"><b>Day 5:</b> రాత్రి 10-నిమిషాల Daily Review + రేపటి 3 Next Actions</li>
+<li class="rise" style="--i:5"><b>Day 6:</b> accountability partner తో progress share · <b>Day 7:</b> 45-ని. Weekly Review, completion %</li>
+</ul>
+</section><div class="bdg"><img src="../assets/logo41_round.png" alt=""><img src="../assets/logobmm_round.png" alt=""></div></div></div><div class="sw"><div class="sc"><section id="assign">
+<p class="eyebrow">ASSIGNMENT BLOCK · DAY 32</p>
+<h2>రేపటి session లోపు</h2>
+<div class="cards">
+<div class="card rise" style="--i:0"><h3>Task</h3><p>F.I.R.E. Action Card: 90-day goal, 2–3 projects, verb-తో Next Actions, ప్రతి దానికి IF–THEN + ఒక అడ్డంకి IF–THEN. రేపు ఉదయం మొదటి MIT పూర్తి.</p></div>
+<div class="card rise" style="--i:1"><h3>Proof</h3><p>Action Card ఫోటో + MIT పూర్తి proof — BMVS group లో; Habit Tracker లో ✔. గడువు: 12 Dec 8:00 PM ముందు.</p></div>
+<div class="card rise" style="--i:2"><h3>Reflection (ఒక వాక్యం)</h3><p>"నేను ఏం నేర్చుకున్నాను? నా Next Action జరిగిందా, జరగలేదా — ఎందుకు?"</p></div>
+<div class="card rise" style="--i:3"><h3>Tomorrow’s Bridge</h3><p>Day 33 — Phase 5 BECOME CONSISTENT: Discipline Is Greater Than Motivation. Motivation లేని రోజు కూడా ఈ system ను నడపడం.</p></div>
+</div>
+</section><div class="bdg"><img src="../assets/logo41_round.png" alt=""><img src="../assets/logobmm_round.png" alt=""></div></div></div><div class="sw"><div class="sc cl"><section id="close" class="dark" style="justify-content:center;align-items:center;text-align:center">
+<p class="eyebrow">BELIEVE → BEHAVE → BEING → BECOME</p>
+<h1 class="rise" style="--i:0;font-size:76px">Frame + If–Then + Run &amp; Record + Evaluate = అమలు</h1>
+<p class="big rise" style="--i:1;font-size:96px">THE FIRE WITHIN YOU</p>
+<p class="muted">VISION 2050 · పవన్ చారి, Founder &amp; Mentor, BMVS</p>
+</section><div class="bdg"><img src="../assets/logo41_round.png" alt=""><img src="../assets/logobmm_round.png" alt=""></div><img class="pst" src="../assets/poster.jpg" alt="BMVS poster"></div></div><div class="n">14 slides</div>
+<script>function fit(){for(const w of document.querySelectorAll('.sw')){w.firstChild.style.transform='scale('+(w.clientWidth/1920)+')'}}addEventListener('resize',fit);fit();</script></body></html>

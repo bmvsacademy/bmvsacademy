@@ -1,0 +1,20 @@
+/* BMVS OFFICIAL BRAND COLOURS - master reference
+   Brahma Muhurtham Vijethala Samooham (BMVS) · Founder & Mentor Pavan Chary · effective 16 Dec 2026
+   Use these variables everywhere; do not hardcode colours in components.
+   Royal Gold  #D4AF37  premium headings, achievements, certificates, founder accents, highlights
+   Royal Blue  #0F3D91  main backgrounds, platform interface, presentations, educational content
+   White       #FFFFFF  main typography, clean backgrounds, documents
+   Saffron     #FF9933  (RGB 255,153,51) BMVS flag, spiritual/meditation accents, mission identity,
+                        small highlights, selected CTA accents. No other orange/saffron shade.
+   BMVS flag: Saffron #FF9933 field, "BMVS" in bold White #FFFFFF, no lotus.
+   Readability: Gold and Saffron are about 2.1:1 on white, so never use them for small text on white.
+   Use them on Royal Blue (4.7:1+) or as borders, dots and fills. The two helpers below are
+   readability shades only, not new brand colours. */
+:root{
+  --bmvs-gold:#D4AF37;
+  --bmvs-royal-blue:#0F3D91;
+  --bmvs-white:#FFFFFF;
+  --bmvs-saffron:#FF9933;
+  --bmvs-gold-deep:#8A6D10;  /* Gold-family text on white backgrounds (4.9:1) */
+  --bmvs-blue-deep:#0B1F45;  /* darker Royal Blue for gradients and footers */
+}

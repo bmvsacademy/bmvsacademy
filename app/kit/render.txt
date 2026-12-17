@@ -1,0 +1,22 @@
+"""BMVS poster renderer. Usage: python3 render.py config.json out.jpg
+config.json keys: DAYLABEL, PHASE, KICKER, TOPIC (may contain <br>), TOPICSIZE (e.g. 72),
+HOOK1 (white line), HOOK2 (light line), TIME (e.g. 8:00 PM), DATE (e.g. MON · 07 DEC 2026), PROGRAM.
+Output: 1080x1350 JPEG (4:5)."""
+import json, sys, pathlib
+from playwright.sync_api import sync_playwright
+
+base = pathlib.Path(__file__).parent.resolve()
+cfg = json.loads(pathlib.Path(sys.argv[1]).read_text())
+html = (base / "template.html").read_text()
+for k, v in cfg.items():
+    html = html.replace("{" + k + "}", str(v))
+tmp = base / "_render.html"
+tmp.write_text(html)
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox", "--allow-file-access-from-files"])
+    pg = b.new_page(viewport={"width": 1080, "height": 1350})
+    pg.goto(tmp.as_uri())
+    pg.wait_for_timeout(600)
+    pg.screenshot(path=sys.argv[2], type="jpeg", quality=92)
+    b.close()
+print("ok", sys.argv[2])
