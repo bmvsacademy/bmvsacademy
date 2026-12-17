@@ -1,0 +1,298 @@
+/* BMVS members app: move members from the old Claude app (Founder only).
+   Step 1: Founder downloads "Backup" JSON from the old app's Founder tab and uploads it here.
+           Each old member is saved as legacy/{oldId} (Founder-only area).
+   Step 2: When a member signs in to the new app with Google, the Founder links
+           their old record to the new login with one tap. Their habits, payments,
+           referrals, access, attendance and speaker/poll entries move to the new id. */
+(function () {
+  'use strict';
+  var db = null;
+  function fs() { return db || (db = firebase.firestore()); }
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function idsOf(v) { if (!v || typeof v !== 'object') return {}; return (v.ids && typeof v.ids === 'object') ? v.ids : v; }
+  function clean(o) { return JSON.parse(JSON.stringify(o == null ? null : o)); }
+  function normName(s) { return String(s || '').toLowerCase().replace(/[^a-zఀ-౿]/g, ''); }
+  function digits(s) { return String(s || '').replace(/\D/g, '').slice(-10); }
+
+  window.bmvsMigrateCard = function () {
+    if (!document.body.classList.contains('bmvs-owner')) return '';
+    return '<div class="card" style="border:2px solid var(--blue2)"><h3 class="m" style="margin-top:0">పాత app నుండి members ని కలపడం</h3>' +
+      '<p class="mut" style="line-height:1.6">పాత Claude app లో Founder tab లో <b>⬇ Full member backup (JSON)</b> నొక్కి file save చేయండి. ఇక్కడ ఆ file upload చేయండి. ' +
+      'తర్వాత ప్రతి member Google తో login అయ్యాక, వారి పాత record ని ఒక్క tap తో కలపండి.</p>' +
+      '<button class="btn" type="button" onclick="bmvsMigrateOpen()">తెరవండి</button></div>';
+  };
+
+  var ov = null;
+  function ensureOv() {
+    if (ov) return ov;
+    var st = document.createElement('style');
+    st.textContent = '#bmvsMig{position:fixed;inset:0;z-index:9990;background:#f4f6fc;overflow:auto;font:14px Inter,"Noto Sans Telugu",sans-serif;color:#13204a}' +
+      '#bmvsMig .w{max-width:640px;margin:0 auto;padding:16px 14px 80px}#bmvsMig h2{font:800 18px Montserrat,Inter,sans-serif;color:#0b1f5c;margin:6px 0 12px}' +
+      '#bmvsMig .c{background:#fff;border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}' +
+      '#bmvsMig .row{border-top:1px solid #e5e8f2;padding:10px 0}#bmvsMig .row:first-child{border-top:0}' +
+      '#bmvsMig select,#bmvsMig input[type=file]{width:100%;padding:9px;border-radius:9px;border:1px solid #b9c2dd;margin:6px 0;font:14px Inter,sans-serif;box-sizing:border-box}' +
+      '#bmvsMig button{background:#0b1f5c;color:#fff;border:0;border-radius:9px;padding:9px 14px;font:600 14px Inter,"Noto Sans Telugu",sans-serif;cursor:pointer}' +
+      '#bmvsMig button.g{background:#d4af37;color:#0b1f5c}#bmvsMig button.x{background:#e5e8f2;color:#13204a}' +
+      '#bmvsMig .mut{color:#5b6378;font-size:13px;line-height:1.5}#bmvsMig .ok{color:#1b7a3a;font-weight:600}#bmvsMig .er{color:#a12020}';
+    document.head.appendChild(st);
+    ov = document.createElement('div'); ov.id = 'bmvsMig'; ov.style.display = 'none';
+    document.body.appendChild(ov);
+    return ov;
+  }
+  window.bmvsMigrateOpen = function () { ensureOv().style.display = 'block'; draw(); };
+  window.bmvsMigrateClose = function () { if (ov) ov.style.display = 'none'; };
+
+  var parsed = null, msg = '';
+  function draw() {
+    ov.innerHTML = '<div class="w"><button class="x" onclick="bmvsMigrateClose()">← వెనక్కి</button>' +
+      '<h2>పాత app members ని కలపడం</h2>' +
+      '<div class="c"><b>① పాత app backup file upload</b><p class="mut">పాత app → Founder → ⬇ Full member backup (JSON) నొక్కి వచ్చిన .json file ఎంచుకోండి. ఈ file ఎవరికీ పంపకండి.</p>' +
+      '<input type="file" id="bmvsMigFile" accept=".json,application/json"><div id="bmvsMigParse" class="mut">' + (msg || '') + '</div></div>' +
+      '<div class="c"><b>② కలపాల్సిన members</b><div id="bmvsMigList" class="mut">Loading…</div></div>' +
+      '<div class="c"><b>③ పాత UTRs ని UTR register లో పెట్టడం</b><p class="mut">కొత్త app లో ఒక UTR ఒక్కసారే నమోదు అవుతుంది. పాత చెల్లింపుల UTRs ని register లో పెడితే, ఎవరూ వాటిని మళ్ళీ వాడలేరు. ' +
+      'ముందు <b>Check</b> నొక్కండి (ఏమీ save కాదు). Duplicate UTRs list చూసి, తర్వాత <b>Register లో పెట్టు</b> నొక్కండి. ఏ member చెల్లింపు నమోదూ మారదు, తొలగించబడదు.</p>' +
+      '<button type="button" onclick="bmvsUtrBackfill(false)">Check</button> <button type="button" class="g" onclick="bmvsUtrBackfill(true)">Register లో పెట్టు</button>' +
+      '<div id="bmvsUtrOut" class="mut" style="margin-top:8px"></div></div></div>';
+    document.getElementById('bmvsMigFile').onchange = onFile;
+    loadList();
+  }
+
+  function onFile(e) {
+    var f = e.target.files && e.target.files[0]; if (!f) return;
+    var out = document.getElementById('bmvsMigParse');
+    var r = new FileReader();
+    r.onload = function () {
+      try {
+        var B = JSON.parse(r.result);
+        var W = B.warriors || {};
+        if (!W || typeof W !== 'object' || !Object.keys(W).length) throw new Error('no members');
+        parsed = B;
+        var n = Object.keys(W).filter(function (k) { return W[k] && W[k].name; }).length;
+        out.innerHTML = '<span class="ok">' + n + ' members దొరికారు.</span> ' + (B.taken ? 'Backup: ' + esc(String(B.taken).slice(0, 10)) : '') +
+          '<br><button class="g" style="margin-top:8px" onclick="bmvsMigrateImport()">కొత్త app లో save చేయండి</button>';
+      } catch (x) { parsed = null; out.innerHTML = '<span class="er">ఈ file పాత app backup లా లేదు. మళ్ళీ ఎంచుకోండి.</span>'; }
+    };
+    r.readAsText(f);
+  }
+
+  window.bmvsMigrateImport = function () {
+    if (!parsed) return;
+    var B = parsed, W = B.warriors || {}, V = B.vint || {}, R = B.vref || {}, S = B.speakers || {}, P = B.offlinepoll || {}, C = B.config || {};
+    // Members with a profile name, plus anyone who recorded a payment claim without a name
+    // (their payments and UTRs must not be lost; the name comes from the payment claim).
+    var ids = Object.keys(W).filter(function (k) { return W[k] && W[k].name; });
+    Object.keys(V).forEach(function (k) { if (ids.indexOf(k) < 0 && V[k] && Array.isArray(V[k].pay) && V[k].pay.length) ids.push(k); });
+    function payName(k) { var p = (V[k] && V[k].pay) || []; for (var i = p.length - 1; i >= 0; i--) if (p[i] && p[i].nm) return String(p[i].nm); return ''; }
+    var out = document.getElementById('bmvsMigParse'); out.textContent = 'Save అవుతోంది…';
+    var batch = fs().batch(), ops = 0, batches = [batch];
+    function put(ref, data, opt) { if (ops >= 450) { batch = fs().batch(); batches.push(batch); ops = 0; } batch.set(ref, clean(data), opt || {}); ops++; }
+    ids.forEach(function (id) {
+      put(fs().doc('legacy/' + id), {
+        name: String((W[id] || {}).name || payName(id) || ''), city: String((W[id] || {}).city || ''), mob: digits((V[id] || {}).mob),
+        w: W[id] || { name: payName(id) }, vint: V[id] || null, vref: R[id] || null, sp: S[id] || null, op: P[id] || null,
+        at: Date.now(), linked: ''
+      }, { merge: true });
+    });
+    put(fs().doc('config/legacymeta'), {
+      access: idsOf(C.access), payok: idsOf(C.payok), attendance: (C.attendance && C.attendance.days) || C.attendance || {},
+      speakerok: idsOf(C.speakerok), wid: C.wid || null, importedAt: Date.now(), count: ids.length
+    });
+    // Settings with no member ids can be copied as they are, only if the new app has none yet.
+    var copies = [['offer', C.offer], ['founder', C.founder], ['offlinepoll', C.offlinepoll]];
+    Promise.all(copies.map(function (p) { return fs().doc('config/' + p[0]).get(); }).concat([fs().doc('config/widmeta').get()])).then(function (snaps) {
+      var ws = snaps.pop();
+      snaps.forEach(function (s, i) { var v = copies[i][1]; if (!s.exists && v && typeof v === 'object' && Object.keys(v).length) put(fs().doc('config/' + copies[i][0]), v); });
+      // Warrior IDs: keep every old number (keyed by the old id until the member is linked),
+      // so the new app never gives the same BMVS-W number to anyone else.
+      if (C.wid && C.wid.ids) {
+        Object.keys(C.wid.ids).forEach(function (oid) {
+          put(fs().doc('members/' + oid), { acc: false, legacy: true, wid: C.wid.ids[oid], joined: (C.wid.dates || {})[oid] || '' }, { merge: true });
+        });
+        put(fs().doc('config/widmeta'), { next: Math.max(+C.wid.next || 0, +((ws.exists && ws.data().next) || 0)) });
+      }
+      return Promise.all(batches.map(function (b) { return b.commit(); }));
+    }).then(function () {
+      msg = '<span class="ok">✓ ' + ids.length + ' పాత members save అయ్యారు. ఇప్పుడు క్రింద కలపండి.</span>' +
+        (C.wid && C.wid.ids ? ' <span class="ok">Warrior IDs ' + Object.keys(C.wid.ids).length + ' కూడా వచ్చాయి.</span>' : ' <span class="er">ఈ backup లో Warrior IDs లేవు. కొత్త backup తీసి మళ్ళీ upload చేయండి.</span>');
+      parsed = null; draw();
+    }).catch(function (x) { out.innerHTML = '<span class="er">Save కాలేదు: ' + esc(x && x.code || x) + '</span>'; });
+  };
+
+  var CACHE = null;
+  function loadList() {
+    var box = document.getElementById('bmvsMigList');
+    Promise.all([fs().collection('legacy').get(), fs().collection('users').get(), fs().doc('config/idmap').get()]).then(function (r) {
+      var L = r[0].docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
+      var U = r[1].docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
+      var map = (r[2].exists && r[2].data().map) || {};
+      var used = {}; Object.keys(map).forEach(function (o) { used[map[o]] = o; });
+      CACHE = { L: L, U: U, map: map };
+      if (!L.length) { box.innerHTML = 'ఇంకా పాత members లేరు. ముందు ① లో backup upload చేయండి.'; return; }
+      var free = U.filter(function (u) { return !used[u.id]; });
+      var todo = L.filter(function (l) { return !map[l.id]; }), done = L.filter(function (l) { return map[l.id]; });
+      var h = '<p>' + todo.length + ' మంది కలపాలి · ' + done.length + ' మంది కలిశారు · కొత్త logins ' + U.length + '</p>';
+      todo.sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); }).forEach(function (l) {
+        var best = '';
+        free.forEach(function (u) {
+          if (best) return;
+          if ((l.mob && digits(u.phone) === l.mob) || (normName(u.name) && normName(u.name) === normName(l.name))) best = u.id;
+        });
+        var days = Object.keys((l.w && l.w.d) || {}).length;
+        h += '<div class="row"><b>' + esc(l.name) + '</b> <span class="mut">' + esc(l.city) + (l.mob ? ' · ' + esc(l.mob.slice(0, 2)) + '******' + esc(l.mob.slice(-2)) : '') + ' · ' + days + ' రోజుల record</span>' +
+          '<select id="sel_' + esc(l.id) + '"><option value="">— కొత్త login ఎంచుకోండి —</option>' +
+          free.map(function (u) { return '<option value="' + esc(u.id) + '"' + (u.id === best ? ' selected' : '') + '>' + esc((u.name || 'పేరు లేదు') + ' · ' + (u.email || u.phone || u.id.slice(0, 6))) + '</option>'; }).join('') +
+          '</select><button onclick="bmvsMigrateLink(\'' + esc(l.id) + '\')">కలపండి</button> <span id="st_' + esc(l.id) + '" class="mut"></span></div>';
+      });
+      if (done.length) h += '<p style="margin-top:14px"><b>కలిసినవారు</b></p>' + done.map(function (l) {
+        var u = U.filter(function (x) { return x.id === map[l.id]; })[0] || {};
+        return '<div class="row ok">✓ ' + esc(l.name) + ' → ' + esc(u.email || u.name || map[l.id].slice(0, 6)) + '</div>';
+      }).join('');
+      if (!free.length && todo.length) h += '<p class="mut">ఇంకా ఎవరూ కొత్త app లో login అవ్వలేదు. Members Google తో login అయ్యాక ఇక్కడ కనిపిస్తారు.</p>';
+      box.innerHTML = h;
+    }).catch(function (x) { box.innerHTML = '<span class="er">Load కాలేదు: ' + esc(x && x.code || x) + '</span>'; });
+  }
+
+  function mergeWarrior(oldW, newW) {
+    var o = clean(oldW) || {}, n = clean(newW) || {};
+    var out = Object.assign({}, o);
+    Object.keys(n).forEach(function (k) { if (k !== 'd' && n[k] !== '' && n[k] != null) out[k] = n[k]; });
+    out.d = Object.assign({}, o.d || {}, n.d || {});
+    out.rv = Object.assign({}, o.rv || {}, n.rv || {});
+    out.at = Date.now();
+    return out;
+  }
+
+  window.bmvsMigrateLink = function (oldId) {
+    var sel = document.getElementById('sel_' + oldId), st = document.getElementById('st_' + oldId);
+    var nu = sel && sel.value; if (!nu) { st.textContent = 'ముందు కొత్త login ఎంచుకోండి.'; return; }
+    var L = CACHE.L.filter(function (x) { return x.id === oldId; })[0]; if (!L) return;
+    var U = CACHE.U.filter(function (x) { return x.id === nu; })[0] || {};
+    if (!window.confirm(L.name + ' పాత record ని ' + (U.email || U.name || 'ఈ login') + ' కి కలపాలా?')) return;
+    st.textContent = 'కలుపుతోంది…';
+    var refs = ['warriors/' + nu, 'vint/' + nu, 'vref/' + nu, 'speakers/' + nu, 'offlinepoll/' + nu,
+      'members/' + nu, 'payok/' + nu, 'attend/' + nu, 'config/speakerok', 'config/idmap', 'config/legacymeta', 'members/' + oldId, 'config/attmeta'];
+    Promise.all(refs.map(function (p) { return fs().doc(p).get(); }).concat([fs().collection('warriors/' + nu + '/days').get()])).then(function (s) {
+      var g = function (i) { return s[i].exists ? s[i].data() : null; };
+      var meta = g(10) || {}, daysSnap = s[13];
+      var b = fs().batch();
+      // profile + habit days (days go in yearly chunks)
+      var cur = g(0) || {}, curDays = {};
+      daysSnap.docs.forEach(function (x) { Object.assign(curDays, (x.data() || {}).d || {}); });
+      var mw = mergeWarrior(L.w, Object.assign({}, cur, { d: Object.assign({}, cur.d || {}, curDays) }));
+      var dd = mw.d || {}; delete mw.d;
+      b.set(fs().doc('warriors/' + nu), mw);
+      var groups = {};
+      Object.keys(dd).forEach(function (n) { var k = String(Math.floor((+n) / 366)); (groups[k] = groups[k] || {})[n] = dd[n]; });
+      Object.keys(groups).forEach(function (k) { b.set(fs().doc('warriors/' + nu + '/days/' + k), { d: groups[k] }); });
+      if (L.vint) {
+        var nv = g(1) || {}, ov2 = clean(L.vint), mv = Object.assign({}, ov2, nv);
+        mv.pay = [].concat(ov2.pay || [], nv.pay || []);
+        if (!mv.pay.length) delete mv.pay;
+        mv.at = Date.now();
+        b.set(fs().doc('vint/' + nu), mv);
+      }
+      if (L.vref) { var nr = g(2) || {}; b.set(fs().doc('vref/' + nu), { list: [].concat((L.vref.list || []), (nr.list || [])).slice(-50), at: Date.now() }); }
+      if (L.sp && !g(3)) b.set(fs().doc('speakers/' + nu), clean(L.sp));
+      if (L.op && !g(4)) b.set(fs().doc('offlinepoll/' + nu), Object.assign({ at: Date.now() }, clean(L.op)));
+      // verified payments: keys were oldId_time
+      var oldPay = meta.payok || {}, pk = Object.assign({}, (g(6) || {}).ids || {}), paid = false;
+      Object.keys(oldPay).forEach(function (k) { if (k.indexOf(oldId + '_') === 0 && oldPay[k]) { pk[k.slice(oldId.length + 1)] = true; paid = true; } });
+      if (paid) b.set(fs().doc('payok/' + nu), { ids: pk });
+      // access + permanent Warrior ID (same number, same joining date)
+      var om = g(11) || {}, nm = g(5) || {}, mem = { at: Date.now() };
+      if ((meta.access || {})[oldId] || paid || nm.acc) mem.acc = true;
+      var oldNo = om.wid || ((meta.wid || {}).ids || {})[oldId];
+      if (oldNo) { mem.wid = oldNo; mem.joined = om.joined || ((meta.wid || {}).dates || {})[oldId] || nm.joined || ''; }
+      b.set(fs().doc('members/' + nu), mem, { merge: true });
+      if (s[11].exists) b.delete(fs().doc('members/' + oldId));
+      // attendance: per-member copy + per-day lists
+      var oldAtt = meta.attendance || {}, myDays = Object.assign({}, (g(7) || {}).days || {}), held = ((g(12) || {}).held || []).slice();
+      Object.keys(oldAtt).forEach(function (day) {
+        var ids = oldAtt[day] || {};
+        if (Object.keys(ids).length && held.indexOf(+day) < 0) held.push(+day);
+        if (ids[oldId]) { myDays[day] = true; var up = {}; up[nu] = true; b.set(fs().doc('attendance/' + day), { n: +day, ids: up }, { merge: true }); }
+      });
+      if (Object.keys(myDays).length) b.set(fs().doc('attend/' + nu), { days: myDays });
+      b.set(fs().doc('config/attmeta'), { held: held.sort(function (x, y) { return x - y; }) });
+      var sok = idsOf(g(8)); if ((meta.speakerok || {})[oldId] || sok[oldId]) { sok[nu] = true; delete sok[oldId]; b.set(fs().doc('config/speakerok'), { ids: sok }); }
+      var map = (g(9) && g(9).map) || {}; map[oldId] = nu; b.set(fs().doc('config/idmap'), { map: map });
+      b.set(fs().doc('legacy/' + oldId), { linked: nu, linkedAt: Date.now() }, { merge: true });
+      return b.commit().then(function () { return fixRefs(oldId, nu); }).then(function () { return fixUtrOwner(oldId, nu); });
+    }).then(function () { st.innerHTML = '<span class="ok">✓ కలిశారు</span>'; setTimeout(loadList, 600); })
+      .catch(function (x) { st.innerHTML = '<span class="er">కాలేదు: ' + esc(x && x.code || x) + '</span>'; });
+  };
+
+  // ---------- Global UTR register: historical UTRs (Founder only) ----------
+  // Reads every old-app member (legacy/*), every vint/* and the current register, page by page,
+  // builds the plan with bmvsUtrPlan.plan() and, only when write is true, creates the missing
+  // utr/{UTR} documents. Existing register documents are never overwritten; claims never change.
+  function pagesOf(col) {
+    var out = [], P = 300;
+    function next(last) {
+      var q = fs().collection(col).orderBy(firebase.firestore.FieldPath.documentId()).limit(P);
+      if (last) q = q.startAfter(last);
+      return q.get().then(function (s) { s.docs.forEach(function (d) { out.push(d); }); return s.size === P ? next(s.docs[s.size - 1]) : out; });
+    }
+    return next(null);
+  }
+  var UTRRES = null;
+  window.bmvsUtrBackfill = function (write) {
+    var box = document.getElementById('bmvsUtrOut'); if (!box || !window.bmvsUtrPlan) return;
+    if (write && !UTRRES) { box.innerHTML = '<span class="er">ముందు Check నొక్కండి.</span>'; return; }
+    if (write && !window.confirm(UTRRES.toWrite.length + ' UTRs ని register లో పెట్టాలా?')) return;
+    box.textContent = write ? 'Register లో పెడుతోంది…' : 'Check చేస్తోంది…';
+    Promise.all([pagesOf('legacy'), pagesOf('vint'), pagesOf('utr')]).then(function (r) {
+      var src = [], ex = {};
+      r[0].forEach(function (d) { var x = d.data() || {}; if (x.vint && x.vint.pay) src.push({ owner: x.linked || ('legacy:' + d.id), label: x.name || d.id, src: 'legacy', pay: x.vint.pay }); });
+      r[1].forEach(function (d) { var x = d.data() || {}; if (x.pay) src.push({ owner: d.id, label: d.id, src: 'vint', pay: x.pay }); });
+      r[2].forEach(function (d) { ex[d.id] = d.data() || {}; });
+      var res = window.bmvsUtrPlan.plan(src, ex);
+      if (!write) { UTRRES = res; return res; }
+      var w = res.toWrite.slice(), n = 0;
+      function step() {
+        if (!w.length) return res;
+        var b = fs().batch();
+        w.splice(0, 400).forEach(function (x) { b.set(fs().doc('utr/' + x.k), Object.assign({ src: 'backfill', bt: Date.now() }, x.doc)); n++; });
+        return b.commit().then(step);
+      }
+      return step().then(function () { res.written = n; UTRRES = null; return res; });
+    }).then(function (res) {
+      var dupCount = res.dups.reduce(function (a, d) { return a + d.extra.length; }, 0);
+      var h = '<div>Claims with UTR: <b>' + res.claims + '</b> · వేర్వేరు UTRs: <b>' + res.utrs + '</b> · UTR లేని పాత claims: ' + res.noUtr + '</div>' +
+        '<div>Register లో కొత్తగా పెట్టాల్సినవి: <b>' + res.toWrite.length + '</b> · ఇప్పటికే ఉన్నవి: ' + res.already.length + '</div>' +
+        '<div>Duplicate claims: <b>' + dupCount + '</b> (' + res.dups.length + ' UTRs) · వేరే member పేరుతో register లో ఉన్నవి: <b>' + res.conflicts.length + '</b> · సరిగా లేని UTRs: ' + res.invalid.length + '</div>';
+      if (res.written != null) h += '<div class="ok">✓ ' + res.written + ' UTRs register లో పెట్టాం.</div>';
+      if (res.dups.length || res.conflicts.length || res.invalid.length) {
+        h += res.dups.slice(0, 50).map(function (d) {
+          return '<div class="row"><b>' + esc(d.k) + '</b>: ' + esc(d.keep.label) + ' (మొదటిది, ₹' + esc(d.keep.a) + ')' + d.extra.map(function (x) { return ' · ' + esc(x.label) + ' ₹' + esc(x.a); }).join('') + (d.sameMember ? ' <span class="mut">(అదే member మళ్ళీ)</span>' : ' <span class="er">(వేర్వేరు members)</span>') + '</div>';
+        }).join('');
+        var url = 'data:text/csv;charset=utf-8,' + encodeURIComponent(window.bmvsUtrPlan.csv(res));
+        h += '<a href="' + url + '" download="BMVS-UTR-duplicates.csv">⬇ Duplicate report (CSV)</a>';
+      }
+      box.innerHTML = h;
+    }).catch(function (x) { box.innerHTML = '<span class="er">కాలేదు: ' + esc(x && x.code || x) + '</span>'; });
+  };
+  // After linking an old member, their register entries move from legacy:<oldId> to the new uid.
+  function fixUtrOwner(oldId, nu) {
+    return fs().collection('utr').where('uid', '==', 'legacy:' + oldId).get().then(function (s) {
+      if (!s.size) return null;
+      var b = fs().batch(); s.docs.forEach(function (d) { b.update(d.ref, { uid: nu }); }); return b.commit();
+    }).catch(function () { return null; });
+  }
+
+  // Members who were referred by this person point to the old id: point them to the new one.
+  function fixRefs(oldId, nu) {
+    return Promise.all([fs().collection('warriors').where('ref', '==', oldId).get(), fs().collection('legacy').get()]).then(function (r) {
+      var b = fs().batch(), n = 0;
+      r[0].docs.forEach(function (d) { b.update(d.ref, { ref: nu }); n++; });
+      r[1].docs.forEach(function (d) { var w = d.data().w; if (w && w.ref === oldId) { b.update(d.ref, { 'w.ref': nu }); n++; } });
+      return n ? b.commit() : null;
+    });
+  }
+
+  // Save each new login's name, email and phone so the Founder can match people.
+  window.bmvsSaveProfile = function (u) {
+    if (!u) return Promise.resolve();
+    return fs().doc('users/' + u.uid).set({ name: u.displayName || '', email: (u.email || '').toLowerCase(), phone: u.phoneNumber || '', last: Date.now() }, { merge: true }).catch(function () {});
+  };
+})();

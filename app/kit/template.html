@@ -1,0 +1,42 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+:root{--bmvs-gold:#D4AF37;--bmvs-royal-blue:#0F3D91;--bmvs-white:#FFFFFF;--bmvs-saffron:#FF9933;--bmvs-gold-deep:#8A6D10;--bmvs-blue-deep:#0B1F45} /* BMVS official brand colours, 16 Dec 2026 */
+
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:Poppins,Montserrat,sans-serif;color:#fff;
+ background:radial-gradient(ellipse 620px 620px at 820px 600px,rgba(120,150,230,.55),rgba(20,50,130,0) 70%),
+ repeating-conic-gradient(from 0deg at 820px 600px,rgba(255,255,255,.07) 0deg 4deg,rgba(255,255,255,0) 4deg 12deg),
+ linear-gradient(180deg,var(--bmvs-blue-deep) 0%,var(--bmvs-royal-blue) 45%,var(--bmvs-blue-deep) 100%)}
+.frame{position:absolute;inset:18px;border:3px solid var(--bmvs-gold);border-radius:26px}
+.side{position:absolute;top:68px;width:152px;height:152px;border-radius:50%;box-shadow:0 0 0 3px var(--bmvs-gold),0 8px 24px rgba(0,0,0,.5)}
+.l{left:55px}.r{right:55px}
+.emb{position:absolute;top:42px;left:440px;width:200px;height:200px;border-radius:50%;filter:drop-shadow(0 8px 20px rgba(0,0,0,.5))}
+.day{position:absolute;top:262px;left:56px;display:flex;align-items:center;gap:16px}
+.pill{background:var(--bmvs-gold);color:var(--bmvs-blue-deep);font:700 31px Poppins;padding:9px 26px;border-radius:40px;letter-spacing:1px}
+.phase{color:var(--bmvs-gold);font:600 24px Poppins;letter-spacing:3px;text-transform:uppercase}
+.left{position:absolute;left:57px;top:350px;width:560px}
+.kicker{color:#cfd9f2;font:600 23px Poppins;letter-spacing:5px;text-transform:uppercase}
+.topic{margin-top:8px;font:700 {TOPICSIZE}px/1.13 Poppins;color:var(--bmvs-gold);filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
+.rule{width:120px;height:4px;background:var(--bmvs-gold);border-radius:2px;margin:30px 0 26px}
+.hook{font:500 28px/1.45 Poppins;color:#c9d6f5}.hook b{color:#fff;font-weight:500;display:block}
+.photo{position:absolute;left:622px;top:330px;width:404px;height:522px;border:7px solid var(--bmvs-gold);border-radius:202px 202px 26px 26px;overflow:hidden;box-shadow:0 0 50px rgba(212,175,55,.55)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.name{position:absolute;left:600px;width:450px;top:872px;text-align:center}
+.name b{display:block;font:700 33px Poppins;letter-spacing:2px}.name span{display:block;margin-top:4px;color:var(--bmvs-gold);font:600 19px Poppins;letter-spacing:3px}
+.session{position:absolute;left:57px;right:57px;top:968px;height:218px;border:3px solid var(--bmvs-gold);border-radius:22px;background:rgba(8,22,60,.82);display:flex;align-items:center;padding:0 42px}
+.time{font:700 76px/1 Poppins;color:var(--bmvs-gold);white-space:nowrap}.time small{display:block;margin-top:14px;font:600 22px Poppins;color:#cfd9f2;letter-spacing:4px}
+.vbar{width:3px;height:150px;background:var(--bmvs-saffron);margin:0 38px}
+.live{display:inline-block;background:#e0262b;color:#fff;font:700 22px Poppins;letter-spacing:3px;padding:5px 18px;border-radius:6px}
+.prog{margin-top:16px;font:700 31px Poppins}.mid{margin-top:8px;font:600 26px Poppins;color:var(--bmvs-gold);letter-spacing:1px}
+.foot{position:absolute;left:0;right:0;top:1226px;text-align:center;font:700 26px Poppins;letter-spacing:6px;color:var(--bmvs-gold)}
+.soc{position:absolute;left:0;right:0;top:1272px;text-align:center;font:500 24px Poppins;letter-spacing:1px;color:#dfe6f7}.soc b{color:#fff}
+</style></head><body>
+<div class="frame"></div>
+<img class="side l" src="assets/logo41_round.png"><img class="emb" src="assets/emblem_round.png"><img class="side r" src="assets/logobmm_round.png">
+<div class="day"><div class="pill">{DAYLABEL}</div><div class="phase">{PHASE}</div></div>
+<div class="left"><div class="kicker">{KICKER}</div><div class="topic">{TOPIC}</div><div class="rule"></div><div class="hook"><b>{HOOK1}</b>{HOOK2}</div></div>
+<div class="photo"><img src="assets/founder.jpg"></div>
+<div class="name"><b>PAVAN CHARY</b><span>FOUNDER &amp; MENTOR · BMVS™</span></div>
+<div class="session"><div class="time">{TIME}<small>{DATE}</small></div><div class="vbar"></div><div><div class="live">● LIVE ON ZOOM</div><div class="prog">{PROGRAM}</div><div class="mid">Meeting ID: 815 9086 4547</div></div></div>
+<div class="foot">EDUCATE · EVALUATE · ELEVATE</div>
+<div class="soc"><img src="assets/social.png" style="height:42px;vertical-align:middle;margin-right:14px">Follow <b>@bmvs_academy</b></div>
+</body></html>
