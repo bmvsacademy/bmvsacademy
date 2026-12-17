@@ -190,14 +190,17 @@
             if (ctx.owner) {
               return db.collection('members').onSnapshot(function (sn) {
                 var ids = {}, w = {}, dt = {}, all = {};
-                sn.docs.forEach(function (x) { var v = x.data() || {}; all[x.id] = 1; if (v.acc) ids[x.id] = true; if (v.wid) { w[x.id] = v.wid; dt[x.id] = v.joined || ''; } });
+                var tiers = {};
+                sn.docs.forEach(function (x) { var v = x.data() || {}; all[x.id] = 1; if (v.acc) ids[x.id] = true; if (v.tier) tiers[x.id] = v.tier; if (v.wid) { w[x.id] = v.wid; dt[x.id] = v.joined || ''; } });
+                window.BMVS_TIERS = tiers;   // Founder view: which members are on which tier
                 ctx.wid = { ids: w, dates: dt }; ctx.mset = all;
                 emitWid(); next(vdoc('access', { ids: ids }));   // Warrior IDs first, so the app never numbers someone twice
               }, err || noop);
             }
             return db.doc('members/' + me).onSnapshot(function (d) {
               var v = d.exists ? d.data() : {};
-              mine = { wid: v.wid || '', joined: v.joined || '', acc: !!v.acc };
+              mine = { wid: v.wid || '', joined: v.joined || '', acc: !!v.acc, tier: v.tier || '', exp: +v.exp || 0 };
+              window.BMVS_MINE = mine;   // tier + expiry (set only by the Founder; rules enforce it too)
               ctx.member = mine.acc;
               next(vdoc('access', { ids: mine.acc ? (function () { var o = {}; o[me] = true; return o; })() : {} }));
               emitWid(); refreshAgg(ctx);
