@@ -62,6 +62,7 @@
         '<button class="p" id="bmvsCopy">Link copy చేయండి</button>';
     }
     html += '<button class="g" id="bmvsGoogle">' + G_SVG + '<span>Google తో Login అవ్వండి</span></button>';
+    html += '<a href="https://www.bmvsacademy.com/" target="_blank" rel="noopener" style="display:block;margin-top:12px;color:#D4AF37;font-weight:700;font-size:14px">🌐 BMVS Website: bmvsacademy.com →</a>';
     if (window.BMVS_EMAIL_LOGIN) {
       html += '<div style="margin-top:8px;font-size:13px;color:#c9d4f5">లేదా email, password తో</div>' +
         '<input id="bmvsNm" placeholder="మీ పేరు (కొత్త account కి)" style="display:none">' +
