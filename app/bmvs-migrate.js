@@ -138,10 +138,12 @@
           if ((l.mob && digits(u.phone) === l.mob) || (normName(u.name) && normName(u.name) === normName(l.name))) best = u.id;
         });
         var days = Object.keys((l.w && l.w.d) || {}).length;
+        var me = (firebase.auth().currentUser || {}).uid, hint = best && free.filter(function (u) { return u.id === best; })[0];
+        // Nothing is pre-selected: the Founder always picks the login by hand (a wrong merge is hard to undo).
         h += '<div class="row"><b>' + esc(l.name) + '</b> <span class="mut">' + esc(l.city) + (l.mob ? ' · ' + esc(l.mob.slice(0, 2)) + '******' + esc(l.mob.slice(-2)) : '') + ' · ' + days + ' రోజుల record</span>' +
           '<select id="sel_' + esc(l.id) + '"><option value="">— కొత్త login ఎంచుకోండి —</option>' +
-          free.map(function (u) { return '<option value="' + esc(u.id) + '"' + (u.id === best ? ' selected' : '') + '>' + esc((u.name || 'పేరు లేదు') + ' · ' + (u.email || u.phone || u.id.slice(0, 6))) + '</option>'; }).join('') +
-          '</select><button onclick="bmvsMigrateLink(\'' + esc(l.id) + '\')">కలపండి</button> <span id="st_' + esc(l.id) + '" class="mut"></span></div>';
+          free.map(function (u) { return '<option value="' + esc(u.id) + '">' + (u.id === me ? '⚠ మీ Founder login · ' : '') + esc((u.name || 'పేరు లేదు') + ' · ' + (u.email || u.phone || u.id.slice(0, 6))) + '</option>'; }).join('') +
+          '</select>' + (hint ? '<div class="mut">సూచన (పేరు/phone match): ' + esc((hint.name || '') + ' · ' + (hint.email || '')) + '</div>' : '') + '<button onclick="bmvsMigrateLink(\'' + esc(l.id) + '\')">కలపండి</button> <span id="st_' + esc(l.id) + '" class="mut"></span></div>';
       });
       if (done.length) h += '<p style="margin-top:14px"><b>కలిసినవారు</b></p>' + done.map(function (l) {
         var u = U.filter(function (x) { return x.id === map[l.id]; })[0] || {};
@@ -167,7 +169,8 @@
     var nu = sel && sel.value; if (!nu) { st.textContent = 'ముందు కొత్త login ఎంచుకోండి.'; return; }
     var L = CACHE.L.filter(function (x) { return x.id === oldId; })[0]; if (!L) return;
     var U = CACHE.U.filter(function (x) { return x.id === nu; })[0] || {};
-    if (!window.confirm(L.name + ' పాత record ని ' + (U.email || U.name || 'ఈ login') + ' కి కలపాలా?')) return;
+    if (!window.confirm(L.name + ' పాత record ని ' + (U.name || '') + ' (' + (U.email || 'ఈ login') + ') కి కలపాలా? ఇది తిరిగి మార్చడం కష్టం.')) return;
+    if (nu === (firebase.auth().currentUser || {}).uid && !window.confirm('⚠ ఇది మీ స్వంత Founder login. "' + L.name + '" మీ స్వంత పాత record అయితేనే OK నొక్కండి. వేరే member అయితే Cancel నొక్కండి.')) return;
     st.textContent = 'కలుపుతోంది…';
     var refs = ['warriors/' + nu, 'vint/' + nu, 'vref/' + nu, 'speakers/' + nu, 'offlinepoll/' + nu,
       'members/' + nu, 'payok/' + nu, 'attend/' + nu, 'config/speakerok', 'config/idmap', 'config/legacymeta', 'members/' + oldId, 'config/attmeta'];
