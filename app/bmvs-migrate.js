@@ -150,7 +150,14 @@
         return '<div class="row ok">✓ ' + esc(l.name) + ' → ' + esc(u.email || u.name || map[l.id].slice(0, 6)) + '</div>';
       }).join('');
       if (!free.length && todo.length) h += '<p class="mut">ఇంకా ఎవరూ కొత్త app లో login అవ్వలేదు. Members Google తో login అయ్యాక ఇక్కడ కనిపిస్తారు.</p>';
-      box.innerHTML = h;
+      box.innerHTML = '<div id="bmvsPairs" class="mut"></div>' + h;
+      PAIRS = [];
+      findPairs(todo, free).then(function (ps) {
+        PAIRS = ps; var pb = document.getElementById('bmvsPairs'); if (!pb) return;
+        pb.innerHTML = ps.length ? '<div class="c" style="border:2px solid #d4af37;margin:0 0 10px"><b>Phone + పేరు match: ' + ps.length + ' మంది</b>' +
+          ps.map(function (p) { return '<div class="row">' + esc(p.l.name) + ' → ' + esc((p.wn || p.u.name || '') + ' · ' + (p.u.email || '')) + '</div>'; }).join('') +
+          '<button class="g" onclick="bmvsMigrateLinkAll()">అందరినీ కలపండి</button></div>' : '';
+      }).catch(function () {});
     }).catch(function (x) { box.innerHTML = '<span class="er">Load కాలేదు: ' + esc(x && x.code || x) + '</span>'; });
   }
 
@@ -164,17 +171,18 @@
     return out;
   }
 
-  window.bmvsMigrateLink = function (oldId) {
-    var sel = document.getElementById('sel_' + oldId), st = document.getElementById('st_' + oldId);
-    var nu = sel && sel.value; if (!nu) { st.textContent = 'ముందు కొత్త login ఎంచుకోండి.'; return; }
-    var L = CACHE.L.filter(function (x) { return x.id === oldId; })[0]; if (!L) return;
+  window.bmvsMigrateLink = function (oldId, nuArg, quiet) {
+    var sel = document.getElementById('sel_' + oldId), st = document.getElementById('st_' + oldId) || { set textContent(v) {}, set innerHTML(v) {} };
+    var nu = nuArg || (sel && sel.value); if (!nu) { st.textContent = 'ముందు కొత్త login ఎంచుకోండి.'; return Promise.resolve(false); }
+    var L = CACHE.L.filter(function (x) { return x.id === oldId; })[0]; if (!L || CACHE.map[oldId]) return Promise.resolve(false);
     var U = CACHE.U.filter(function (x) { return x.id === nu; })[0] || {};
-    if (!window.confirm(L.name + ' పాత record ని ' + (U.name || '') + ' (' + (U.email || 'ఈ login') + ') కి కలపాలా? ఇది తిరిగి మార్చడం కష్టం.')) return;
-    if (nu === (firebase.auth().currentUser || {}).uid && !window.confirm('⚠ ఇది మీ స్వంత Founder login. "' + L.name + '" మీ స్వంత పాత record అయితేనే OK నొక్కండి. వేరే member అయితే Cancel నొక్కండి.')) return;
+    if (!quiet && !window.confirm(L.name + ' పాత record ని ' + (U.name || '') + ' (' + (U.email || 'ఈ login') + ') కి కలపాలా? ఇది తిరిగి మార్చడం కష్టం.')) return;
+    if (!quiet) {} else if (nu === (firebase.auth().currentUser || {}).uid) return Promise.resolve(false);
+    if (!quiet && nu === (firebase.auth().currentUser || {}).uid && !window.confirm('⚠ ఇది మీ స్వంత Founder login. "' + L.name + '" మీ స్వంత పాత record అయితేనే OK నొక్కండి. వేరే member అయితే Cancel నొక్కండి.')) return;
     st.textContent = 'కలుపుతోంది…';
     var refs = ['warriors/' + nu, 'vint/' + nu, 'vref/' + nu, 'speakers/' + nu, 'offlinepoll/' + nu,
       'members/' + nu, 'payok/' + nu, 'attend/' + nu, 'config/speakerok', 'config/idmap', 'config/legacymeta', 'members/' + oldId, 'config/attmeta'];
-    Promise.all(refs.map(function (p) { return fs().doc(p).get(); }).concat([fs().collection('warriors/' + nu + '/days').get()])).then(function (s) {
+    return Promise.all(refs.map(function (p) { return fs().doc(p).get(); }).concat([fs().collection('warriors/' + nu + '/days').get()])).then(function (s) {
       var g = function (i) { return s[i].exists ? s[i].data() : null; };
       var meta = g(10) || {}, daysSnap = s[13];
       var b = fs().batch();
@@ -221,8 +229,45 @@
       var map = (g(9) && g(9).map) || {}; map[oldId] = nu; b.set(fs().doc('config/idmap'), { map: map });
       b.set(fs().doc('legacy/' + oldId), { linked: nu, linkedAt: Date.now() }, { merge: true });
       return b.commit().then(function () { return fixRefs(oldId, nu); }).then(function () { return fixUtrOwner(oldId, nu); });
-    }).then(function () { st.innerHTML = '<span class="ok">✓ కలిశారు</span>'; setTimeout(loadList, 600); })
-      .catch(function (x) { st.innerHTML = '<span class="er">కాలేదు: ' + esc(x && x.code || x) + '</span>'; });
+    }).then(function () { CACHE.map[oldId] = nu; st.innerHTML = '<span class="ok">✓ కలిశారు</span>'; if (!quiet) setTimeout(loadList, 600); return true; })
+      .catch(function (x) { st.innerHTML = '<span class="er">కాలేదు: ' + esc(x && x.code || x) + '</span>'; return false; });
+  };
+
+  // ---------- One-tap linking: phone AND name both match (Pavan, 17 Dec) ----------
+  // A pair is offered only when: the new login's phone (vint.mob or login phone) equals exactly one
+  // unlinked old record's phone, that phone belongs to exactly one new login, and the names share a word.
+  // The Founder sees the list and links them all with one tap; everything else stays for manual linking.
+  // His own login is never in this list (he links his own old record by hand).
+  function words(s) { return String(s || '').toLowerCase().split(/[^a-z\u0c00-\u0c7f]+/).filter(function (w) { return w.length >= 3; }); }
+  function findPairs(todo, free) {
+    var meU = (firebase.auth().currentUser || {}).uid;
+    var lmob = {}; todo.forEach(function (l) { if (l.mob && l.mob.length === 10) (lmob[l.mob] = lmob[l.mob] || []).push(l); });
+    var mobs = Object.keys(lmob); if (!mobs.length) return Promise.resolve([]);
+    var chunks = []; for (var i = 0; i < mobs.length; i += 30) chunks.push(mobs.slice(i, i + 30));
+    var freeIds = {}; free.forEach(function (u) { if (u.id !== meU) freeIds[u.id] = u; });
+    return Promise.all(chunks.map(function (c) { return fs().collection('vint').where('mob', 'in', c).get(); })).then(function (rs) {
+      var byMob = {};
+      function add(m, uid) { m = digits(m); if (m.length !== 10 || !lmob[m] || !freeIds[uid]) return; (byMob[m] = byMob[m] || {})[uid] = 1; }
+      rs.forEach(function (r) { r.docs.forEach(function (d) { add((d.data() || {}).mob, d.id); }); });
+      free.forEach(function (u) { if (u.phone) add(u.phone, u.id); });
+      var cands = [];
+      Object.keys(byMob).forEach(function (m) { var us = Object.keys(byMob[m]); if (us.length === 1 && lmob[m].length === 1) cands.push({ l: lmob[m][0], u: freeIds[us[0]] }); });
+      return Promise.all(cands.map(function (p) { return fs().doc('warriors/' + p.u.id).get().then(function (w) { p.wn = (w.exists && w.data().name) || ''; return p; }); }));
+    }).then(function (cands) {
+      return cands.filter(function (p) { var a = words(p.l.name), b = words(p.u.name + ' ' + p.wn); return a.some(function (w) { return b.indexOf(w) >= 0; }); });
+    });
+  }
+  var PAIRS = [];
+  window.bmvsMigrateLinkAll = function () {
+    var box = document.getElementById('bmvsPairs'); if (!PAIRS.length || !box) return;
+    if (!window.confirm(PAIRS.length + ' మందిని (phone + పేరు match) వాళ్ల కొత్త login కి కలపాలా? ఇది తిరిగి మార్చడం కష్టం.')) return;
+    var list = PAIRS.slice(), ok = 0, i = 0;
+    box.innerHTML = 'కలుపుతోంది… 0 / ' + list.length;
+    (function next() {
+      if (i >= list.length) { box.innerHTML = '<span class="ok">✓ ' + ok + ' / ' + list.length + ' మంది కలిశారు.</span>'; setTimeout(loadList, 800); return; }
+      var p = list[i++];
+      window.bmvsMigrateLink(p.l.id, p.u.id, true).then(function (r) { if (r) ok++; box.innerHTML = 'కలుపుతోంది… ' + i + ' / ' + list.length; next(); });
+    })();
   };
 
   // ---------- Global UTR register: historical UTRs (Founder only) ----------
