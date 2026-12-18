@@ -52,7 +52,7 @@
     var html = '<div class="bx"><img class="em" src="kit/assets/emblem_round.png" alt="BMVS">' +
       '<h1>BMVS Warriors</h1><div class="sub">EDUCATE · EVALUATE · ELEVATE</div>';
     if (mode === 'setup') {
-      html += '<p class="tag">App సిద్ధమవుతోంది. త్వరలో తెరుచుకుంటుంది 🙏</p></div>';
+      html += '<p class="tag" style="line-height:1.6"><b>Discipline Decides Destiny</b><br>Win the Morning<br>Win the Life</p></div>';
       box.innerHTML = html; box.style.display = 'flex'; return;
     }
     html += '<p class="tag">ఇక చాలు... ఈ రోజు సాధనే మీ Evidence</p>';
@@ -247,7 +247,7 @@
   /* ---------- start ---------- */
   function start() {
     if (!document.getElementById('bmvsLoginCss')) { var st = document.createElement('style'); st.id = 'bmvsLoginCss'; st.textContent = css; document.head.appendChild(st); }
-    if (!configured || !window.firebase) { showLogin('setup'); return; }
+    if (!configured || !window.firebase) { showLogin('setup'); if (configured && (start.tries = (start.tries || 0) + 1) < 8) setTimeout(start, 1500); return; }
     firebase.initializeApp(C);
     auth = firebase.auth();
     db = firebase.firestore();
