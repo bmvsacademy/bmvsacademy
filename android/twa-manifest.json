@@ -1,0 +1,42 @@
+{
+  "packageId": "com.bmvsacademy.app",
+  "host": "www.bmvsacademy.com",
+  "name": "BMVS Warriors",
+  "launcherName": "BMVS",
+  "display": "standalone",
+  "themeColor": "#0F3D91",
+  "themeColorDark": "#0B1F45",
+  "navigationColor": "#0F3D91",
+  "navigationColorDark": "#0B1F45",
+  "navigationDividerColor": "#0F3D91",
+  "navigationDividerColorDark": "#0B1F45",
+  "backgroundColor": "#0F3D91",
+  "enableNotifications": true,
+  "startUrl": "/app/",
+  "iconUrl": "https://www.bmvsacademy.com/app/assets/icon-512.png",
+  "maskableIconUrl": "https://www.bmvsacademy.com/app/assets/icon-maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./bmvs-upload-key.jks",
+    "alias": "bmvs"
+  },
+  "appVersionCode": 1,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://www.bmvsacademy.com/app/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://www.bmvsacademy.com/app/",
+  "minSdkVersion": 24,
+  "orientation": "portrait",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "displayOverride": []
+}

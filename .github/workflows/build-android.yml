@@ -1,0 +1,34 @@
+name: Build BMVS Android app
+on:
+  push:
+    branches: [android]
+    paths: ['android/**', '.github/workflows/build-android.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - name: Build unsigned release bundle and APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon bundleRelease assembleRelease
+          ls -la app/build/outputs/bundle/release app/build/outputs/apk/release
+      - name: Save the build to the android-build branch
+        run: |
+          mkdir -p /tmp/out
+          cp android/app/build/outputs/bundle/release/*.aab /tmp/out/bmvs-unsigned.aab
+          cp android/app/build/outputs/apk/release/*.apk /tmp/out/bmvs-unsigned.apk
+          echo "${GITHUB_SHA}" > /tmp/out/SOURCE_COMMIT.txt
+          git config user.name "bmvs-build"
+          git config user.email "bmvs-build@users.noreply.github.com"
+          git checkout --orphan android-build
+          git rm -rf --quiet .
+          cp /tmp/out/* .
+          git add bmvs-unsigned.aab bmvs-unsigned.apk SOURCE_COMMIT.txt
+          git commit -m "Android build from ${GITHUB_SHA}"
+          git push -f origin android-build
