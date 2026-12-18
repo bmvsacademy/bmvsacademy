@@ -279,13 +279,13 @@
     return next();
   };
 
-  window.bmvsMigrateLink = function (oldId, nuArg, quiet) {
+  window.bmvsMigrateLink = function (oldId, nuArg, quiet, allowSelf) {
     var sel = document.getElementById('sel_' + oldId), st = document.getElementById('st_' + oldId) || { set textContent(v) {}, set innerHTML(v) {} };
     var nu = nuArg || (sel && sel.value); if (!nu) { st.textContent = 'ముందు కొత్త login ఎంచుకోండి.'; return Promise.resolve(false); }
     var L = CACHE.L.filter(function (x) { return x.id === oldId; })[0]; if (!L || CACHE.map[oldId]) return Promise.resolve(false);
     var U = CACHE.U.filter(function (x) { return x.id === nu; })[0] || {};
     if (!quiet && !window.confirm(L.name + ' పాత record ని ' + (U.name || '') + ' (' + (U.email || 'ఈ login') + ') కి కలపాలా? ఇది తిరిగి మార్చడం కష్టం.')) return;
-    if (!quiet) {} else if (nu === (firebase.auth().currentUser || {}).uid) return Promise.resolve(false);
+    if (!quiet) {} else if (nu === (firebase.auth().currentUser || {}).uid && !allowSelf) return Promise.resolve(false);
     if (!quiet && nu === (firebase.auth().currentUser || {}).uid && !window.confirm('⚠ ఇది మీ స్వంత Founder login. "' + L.name + '" మీ స్వంత పాత record అయితేనే OK నొక్కండి. వేరే member అయితే Cancel నొక్కండి.')) return;
     st.textContent = 'కలుపుతోంది…';
     var refs = ['warriors/' + nu, 'vint/' + nu, 'vref/' + nu, 'speakers/' + nu, 'offlinepoll/' + nu,
@@ -379,6 +379,48 @@
       window.bmvsMigrateLink(p.l.id, p.u.id, true).then(function (r) { if (r) ok++; box.innerHTML = 'కలుపుతోంది… ' + i + ' / ' + list.length; next(); });
     })();
   };
+
+  // ---------- Automatic linking (runs quietly in the Founder's app) ----------
+  // When old members log in to the new app, their old record is linked automatically if it is safe:
+  // the phone number matches exactly one old record and one new login, and the names share a word.
+  // The Founder's own old record (his number, his name) goes to his own login. Unclear ones stay
+  // in the Founder tab list for him. Reads only logins since the last run, so it stays cheap.
+  var FOUNDER_MOB = '7794824135';
+  function autoLink() {
+    if (!window.claude || !window.firebase) return;
+    window.claude.use('user').then(function (u) { return u.isOwner(); }).then(function (own) {
+      if (!own) return;
+      var k = 'bmvsAutoLinkAt', last = 0;
+      try { last = +localStorage.getItem(k) || 0; } catch (e) {}
+      if (Date.now() - last < 10 * 60000) return;
+      try { localStorage.setItem(k, String(Date.now())); } catch (e) {}
+      var since = last ? last - 86400000 : 0, me = (firebase.auth().currentUser || {}).uid;
+      return Promise.all([fs().collection('legacy').get(), since ? fs().collection('users').where('last', '>=', since).get() : fs().collection('users').get(), fs().doc('config/idmap').get()]).then(function (r) {
+        var L = r[0].docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
+        var U = r[1].docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
+        var map = (r[2].exists && r[2].data().map) || {}, used = {};
+        Object.keys(map).forEach(function (o) { used[map[o]] = o; });
+        var todo = L.filter(function (l) { return !map[l.id]; });
+        if (!todo.length) return;
+        if (!U.some(function (u) { return u.id === me; })) U.push({ id: me });
+        CACHE = { L: L, U: U, map: map };
+        var jobs = [];
+        if (!used[me]) {
+          var mine = todo.filter(function (l) { return l.mob === FOUNDER_MOB && /pavan/i.test(String(l.name || '')); });
+          if (mine.length === 1) jobs.push({ o: mine[0].id, n: me, self: true });
+        }
+        var free = U.filter(function (u) { return !used[u.id] && u.id !== me; });
+        return findPairs(todo, free).then(function (ps) {
+          ps.forEach(function (p) { if (!jobs.some(function (j) { return j.o === p.l.id || j.n === p.u.id; })) jobs.push({ o: p.l.id, n: p.u.id }); });
+          var i = 0;
+          function next() { if (i >= jobs.length) return Promise.resolve(); var j = jobs[i++]; return window.bmvsMigrateLink(j.o, j.n, true, !!j.self).catch(function () {}).then(next); }
+          return next();
+        });
+      });
+    }).catch(function (e) { window.BMVS_AUTOLINK_ERR = String(e && (e.code || e.message) || e); });
+  }
+  if (window.BMVS_AUTH && window.BMVS_AUTH.then) window.BMVS_AUTH.then(function () { setTimeout(autoLink, 6000); });
+  window.bmvsAutoLink = function () { try { localStorage.removeItem('bmvsAutoLinkAt'); } catch (e) {} autoLink(); };
 
   // ---------- Global UTR register: historical UTRs (Founder only) ----------
   // Reads every old-app member (legacy/*), every vint/* and the current register, page by page,

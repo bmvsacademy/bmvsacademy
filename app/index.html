@@ -138,6 +138,7 @@ footer b{color:var(--gold2)}
 .top .hx{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
 .hr1{display:flex;align-items:center;gap:10px;min-width:0}
 .hf{flex:none;width:42px;height:42px;border-radius:50%;border:2px solid var(--bmvs-gold);display:block;object-fit:cover}
+.hme{flex:none;width:42px;height:42px;border-radius:50%;border:2px solid var(--bmvs-saffron);margin-left:-6px;background:var(--bmvs-royal-blue);color:#fff;font:800 18px Montserrat,sans-serif;display:flex;align-items:center;justify-content:center;overflow:hidden}.hme[hidden]{display:none}.hme img{width:100%;height:100%;object-fit:cover;display:block}
 .htt{flex:1 1 auto;min-width:0;line-height:1.25}
 .htt>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hs1{font:700 9.5px Montserrat,sans-serif;letter-spacing:.06em;color:var(--bmvs-gold)}
@@ -156,7 +157,7 @@ nav{padding:4px max(2vw,6px);gap:2px}
 nav button{font-size:13px;padding:6px 11px;min-height:38px;border-radius:7px}
 .tick{font-size:12.5px}.tick .tr{padding:5px 0}
 @media(prefers-reduced-motion:reduce){.tick .tr{padding:5px 12px}}
-@media(min-width:700px){.hf{width:56px;height:56px}.top .htt h1{font-size:24px}.hs1{font-size:11px}.top .hd{font-size:14px}.top .htt .w{font-size:13px}.top .ring{width:76px;height:76px}.top .ring .c b{font-size:18px}.top .ring .c span{font-size:10px}.top .cdl,.top .cdl b{font-size:14px}.cddt{font-size:13px}nav button{font-size:14px}}
+@media(min-width:700px){.hf{width:56px;height:56px}.hme{width:56px;height:56px;font-size:24px}.top .htt h1{font-size:24px}.hs1{font-size:11px}.top .hd{font-size:14px}.top .htt .w{font-size:13px}.top .ring{width:76px;height:76px}.top .ring .c b{font-size:18px}.top .ring .c span{font-size:10px}.top .cdl,.top .cdl b{font-size:14px}.cddt{font-size:13px}nav button{font-size:14px}}
 
 /* COLOUR SAFETY NET (16 Dec 2026): app always uses the light BMVS palette (White background, Royal Blue text), even when the phone or Claude app is in dark mode.
    Light boxes always get dark text; dark gradient cards keep their own white text (set inline on the card). */
@@ -166,7 +167,7 @@ html,body{background:var(--bg);color:var(--ink)}
 </style>
 </head>
 <body>
-<div class="top"><div class="hx"><div class="hr1"><img class="hf" src="assets/bmvs-official-logo.jpg" alt="BMVS official logo"><div class="htt"><div class="hs1">BMVS · BRAHMA MUHURTHAM VIJETHALA SAMOOHAM</div><h1>BMVS Habit Tracker</h1><div class="hd" id="dd"></div><div class="w" id="who">Loading…</div></div><div class="ring" id="ring" aria-hidden="true"></div></div>
+<div class="top"><div class="hx"><div class="hr1"><img class="hf" src="assets/bmvs-official-logo.jpg" alt="BMVS official logo"><span class="hme" id="hme" hidden></span><div class="htt"><div class="hs1">BMVS · BRAHMA MUHURTHAM VIJETHALA SAMOOHAM</div><h1>BMVS Habit Tracker</h1><div class="hd" id="dd"></div><div class="w" id="who">Loading…</div></div><div class="ring" id="ring" aria-hidden="true"></div></div>
 <div class="cd" id="cd" aria-live="off"></div>
 </div></div>
 <nav id="nav"><button data-v="ven" aria-current="true">🏠 Home</button><button data-v="today">✅ Habit Tracker</button><button data-v="post">🖼 Posters</button><button data-v="med">🧘 ధ్యానం</button><button data-v="lib">📚 Chapters</button><button data-v="rec">🎥 Recordings</button><button data-v="poll">🗳 Offline</button><button data-v="spk">🎤 Speakers</button><button data-v="grid">Habit Grid</button><button data-v="board">Warriors</button><button data-v="pay">💳 చెల్లింపు</button><button data-v="grow">🌱 Growth</button><button data-v="me">🪪 Warrior ID</button><button data-v="founder">Founder</button></nav>
@@ -252,7 +253,8 @@ function dd(){const e=document.getElementById('dd');if(!e)return;const bd=dayNo(
  if(c){const n=dayNo(c[1]);ch=`<span title="${c[0]} · ${dateOf(c[1],1)} – ${dateOf(c[1],c[2])}">🔥 ${c[2]} Days <b>${n}/${c[2]}</b></span>`}
  else{const nx=CHL.find(([,s])=>dayNo(s)<1);if(nx)ch=`<span title="${nx[0]} · ${dateOf(nx[1],1)} నుండి">🔥 ${nx[2]} Days <b>${1-dayNo(nx[1])} రోజుల్లో</b></span>`}
  e.innerHTML=`<span title="BMVS స్థాపన 06 Oct 2025 నుండి">🕉 BMVS Day <b>${bd}/${totDays()}</b></span>${ch?' · '+ch:''}`}
-function who(){dd();$('#who').textContent=W.name?`Warrior ${W.name} · BMVS Day ${dLab(W,Math.max(0,stats(W).cur))} · ${new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}`:'Set up your profile to begin'}
+function hme(){const h=$('#hme');if(!h)return;if(!W.name){h.hidden=true;return}h.hidden=false;h.title=W.name;if(avOK(W)){if(h.dataset.ph!==W.ph){h.dataset.ph=W.ph;h.textContent='';const i=document.createElement('img');i.alt=W.name;i.src=W.ph;h.appendChild(i)}}else{h.dataset.ph='';h.textContent=W.name.charAt(0).toUpperCase()}}
+function who(){dd();try{hme()}catch(e){}$('#who').textContent=W.name?`Warrior ${W.name} · BMVS Day ${dLab(W,Math.max(0,stats(W).cur))} · ${new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}`:'Set up your profile to begin'}
 
 function banner(){if(state==='ok'&&writable)return'';if(state==='wait')return'<div class="ban">Connecting… your ticks will save once connected.</div>';if(state==='ro')return'<div class="ban">You can view but not save. Ask Pavan Sir to give you <b>Contributor</b> access.</div>';return'<div class="ban">Save కావడం లేదు. Internet ఉందో చూసి, login అయి app ని మళ్ళీ తెరవండి.</div>'+joinCard(false)}
 
