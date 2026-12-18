@@ -67,7 +67,8 @@
       html += '<div style="margin-top:8px;font-size:13px;color:#c9d4f5">లేదా email, password తో</div>' +
         '<input id="bmvsNm" placeholder="మీ పేరు (కొత్త account కి)" style="display:none">' +
         '<input id="bmvsEm" type="email" autocomplete="email" placeholder="Email">' +
-        '<input id="bmvsPw" type="password" autocomplete="current-password" placeholder="Password (కనీసం 6 అక్షరాలు)">' +
+        '<div style="position:relative"><input id="bmvsPw" type="password" autocomplete="current-password" placeholder="Password (కనీసం 6 అక్షరాలు)" style="padding-right:48px">' +
+        '<button type="button" id="bmvsPwEye" aria-label="Password చూపించు" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:20px;width:40px;height:40px;cursor:pointer;padding:0;margin:0;box-shadow:none">👁</button></div>' +
         '<button class="p" id="bmvsEmIn">Login</button>' +
         '<div style="display:flex;gap:8px"><button class="p" id="bmvsEmNew" style="background:#e9edf9;font-size:14px">కొత్త account</button>' +
         '<button class="p" id="bmvsEmReset" style="background:#e9edf9;font-size:14px">Password మర్చిపోయారా?</button></div>';
@@ -127,6 +128,11 @@
   function wireEmail() {
     var newMode = false;
     function vals() { return { e: (el('bmvsEm').value || '').trim(), p: el('bmvsPw').value || '' }; }
+    el('bmvsPwEye').onclick = function () {
+      var i = el('bmvsPw'), show = i.type === 'password';
+      i.type = show ? 'text' : 'password'; this.textContent = show ? '🙈' : '👁';
+      this.setAttribute('aria-label', show ? 'Password దాచు' : 'Password చూపించు');
+    };
     el('bmvsEmIn').onclick = function () {
       showErr(''); var v = vals();
       if (!v.e || v.p.length < 6) { showErr('Email, 6 అక్షరాల password పెట్టండి.'); return; }
