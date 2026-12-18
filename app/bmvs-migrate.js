@@ -80,7 +80,7 @@
     var B = parsed, W = B.warriors || {}, V = B.vint || {}, R = B.vref || {}, S = B.speakers || {}, P = B.offlinepoll || {}, C = B.config || {};
     // Members with a profile name, plus anyone who recorded a payment claim without a name
     // (their payments and UTRs must not be lost; the name comes from the payment claim).
-    var ids = Object.keys(W).filter(function (k) { return W[k] && W[k].name; });
+    var ids = Object.keys(W).filter(function (k) { return W[k] && typeof W[k] === 'object'; });   // every old record, even without a name
     Object.keys(V).forEach(function (k) { if (ids.indexOf(k) < 0 && V[k] && Array.isArray(V[k].pay) && V[k].pay.length) ids.push(k); });
     function payName(k) { var p = (V[k] && V[k].pay) || []; for (var i = p.length - 1; i >= 0; i--) if (p[i] && p[i].nm) return String(p[i].nm); return ''; }
     var out = document.getElementById('bmvsMigParse'); out.textContent = 'Save అవుతోంది…';
@@ -135,6 +135,14 @@
       var lmin = 0, ln = 0;
       L.forEach(function (l) { if (map[l.id]) return; var d = (l.w && l.w.d) || {}; Object.keys(d).forEach(function (k) { lmin += +((d[k] || {}).med) || 0; }); if (l.w && l.w.name) ln++; });
       fs().doc('config/legacymed').set({ min: lmin, n: ln, at: Date.now() }).catch(function () {});
+      // Close-the-old-app check: totals of everything saved from the old app backup
+      var T = { rec: L.length, days: 0, min: 0, ticks: 0, mit: 0, pay: 0, ph: 0 };
+      L.forEach(function (l) { var d = (l.w && l.w.d) || {}; if (l.w && l.w.ph) T.ph++; T.pay += ((l.vint && l.vint.pay) || []).length;
+        Object.keys(d).forEach(function (k) { var x = d[k] || {}; T.days++; T.min += +x.med || 0; T.ticks += (x.h || []).filter(Boolean).length; T.mit += (x.mit || []).length; }); });
+      var chk = '<div class="c" style="border:2px solid #0F3D91;margin:0 0 10px"><b>పాత app data check (కొత్త app లో save అయినవి)</b>' +
+        '<div class="row">Members records: <b>' + T.rec + '</b> · రోజులు: <b>' + T.days + '</b> · ధ్యాన నిమిషాలు: <b>' + Math.round(T.min) + '</b></div>' +
+        '<div class="row">Habit ticks: <b>' + T.ticks + '</b> · MIT: <b>' + T.mit + '</b> · Payments: <b>' + T.pay + '</b> · Photos: <b>' + T.ph + '</b></div>' +
+        '<div class="row">కలిశారు: <b>' + L.filter(function (l) { return map[l.id]; }).length + '</b> · ఇంకా కలపాలి: <b>' + L.filter(function (l) { return !map[l.id]; }).length + '</b></div></div>';
       if (!L.length) { box.innerHTML = 'ఇంకా పాత members లేరు. ముందు ① లో backup upload చేయండి.'; return; }
       var free = U.filter(function (u) { return !used[u.id]; });
       var todo = L.filter(function (l) { return !map[l.id]; }), done = L.filter(function (l) { return map[l.id]; });
@@ -159,7 +167,7 @@
       }).join('');
       if (!free.length && todo.length) h += '<p class="mut">ఇంకా ఎవరూ కొత్త app లో login అవ్వలేదు. Members Google తో login అయ్యాక ఇక్కడ కనిపిస్తారు.</p>';
       if (done.length) h = '<p><button class="g" onclick="bmvsResyncLinked()">ఇప్పటికే కలిపిన ' + done.length + ' మందికి పాత app తాజా data కలపండి</button> <button class="g" onclick="bmvsFixOldMinutes()">పాత minutes చూపించు</button> <span id="bmvsFixMin" class="mut"></span></p>' + h;
-      box.innerHTML = '<div id="bmvsPairs" class="mut"></div>' + h;
+      box.innerHTML = chk + '<div id="bmvsPairs" class="mut"></div>' + h;
       PAIRS = [];
       findPairs(todo, free).then(function (ps) {
         PAIRS = ps; var pb = document.getElementById('bmvsPairs'); if (!pb) return;
