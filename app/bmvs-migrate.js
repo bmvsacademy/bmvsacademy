@@ -131,6 +131,10 @@
       var map = (r[2].exists && r[2].data().map) || {};
       var used = {}; Object.keys(map).forEach(function (o) { used[map[o]] = o; });
       CACHE = { L: L, U: U, map: map };
+      // Collective meditation total: keep the minutes of old members who are not linked yet in one small doc
+      var lmin = 0, ln = 0;
+      L.forEach(function (l) { if (map[l.id]) return; var d = (l.w && l.w.d) || {}; Object.keys(d).forEach(function (k) { lmin += +((d[k] || {}).med) || 0; }); if (l.w && l.w.name) ln++; });
+      fs().doc('config/legacymed').set({ min: lmin, n: ln, at: Date.now() }).catch(function () {});
       if (!L.length) { box.innerHTML = 'ఇంకా పాత members లేరు. ముందు ① లో backup upload చేయండి.'; return; }
       var free = U.filter(function (u) { return !used[u.id]; });
       var todo = L.filter(function (l) { return !map[l.id]; }), done = L.filter(function (l) { return map[l.id]; });

@@ -86,8 +86,12 @@
     Promise.all([
       aggregate(ctx, null, [{ alias: 'n', count: {} }, { alias: 'min', sum: { field: { fieldPath: 'mt' } } }]),
       aggregate(ctx, eq('md', tk), [{ alias: 'tdP', count: {} }, { alias: 'tdM', sum: { field: { fieldPath: 'mtd' } } }]),
-      aggregate(ctx, eq('tk', tk), [{ alias: 'tickN', count: {} }, { alias: 'tickS', sum: { field: { fieldPath: 'ts' } } }])
+      aggregate(ctx, eq('tk', tk), [{ alias: 'tickN', count: {} }, { alias: 'tickS', sum: { field: { fieldPath: 'ts' } } }]),
+      // minutes of old-app members not yet linked (one small doc kept by the Founder's app)
+      firebase.firestore().doc('config/legacymed').get().then(function (d) { return d.exists ? (d.data() || {}) : {}; }).catch(function () { return {}; })
     ]).then(function (r) {
+      var lm = r[3] || {};
+      r[0].min = (+r[0].min || 0) + (+lm.min || 0); r[0].n = (+r[0].n || 0) + (+lm.n || 0);
       window.BMVS_AGG = Object.assign({ at: Date.now(), day: tk }, r[0], r[1], r[2]);
       if (window.bmvsRerender) window.bmvsRerender();
     }).catch(noop).then(function () { aggBusy = false; });
