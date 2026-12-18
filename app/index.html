@@ -152,6 +152,7 @@ footer b{color:var(--gold2)}
 .cdnm{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
 .cddt{flex:none;white-space:nowrap;font-size:12px;color:rgba(255,255,255,.8)}
 .top .cdl b{flex:none;min-width:4.2em;text-align:right;white-space:nowrap;font:800 13px Montserrat,sans-serif;color:var(--bmvs-gold);font-variant-numeric:tabular-nums}
+.top .cdlist{position:relative}.cdm{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px}.cdm[hidden]{display:none}.cdt{flex:1 1 140px;max-width:230px;text-align:center;padding:5px 8px;border-radius:8px;background:rgba(11,31,69,.85);border:1px solid var(--bmvs-gold)}.cdt span{display:block;font-size:11px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cdt b{display:block;font:800 17px Montserrat,sans-serif;color:var(--bmvs-gold);font-variant-numeric:tabular-nums;animation:cdblink 1.2s ease-in-out infinite}.cdt.sf{border-color:var(--bmvs-saffron)}.cdt.sf b{color:var(--bmvs-saffron)}@keyframes cdblink{0%,100%{opacity:1}50%{opacity:.45}}@media(prefers-reduced-motion:reduce){.cdt b{animation:none}}@media(min-width:1000px){.cdm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;width:440px;flex-wrap:nowrap}}
 /* compact tabs + slim ticker */
 nav{padding:4px max(2vw,6px);gap:2px}
 nav button{font-size:13px;padding:6px 11px;min-height:38px;border-radius:7px}
@@ -696,10 +697,16 @@ const CDWD=['ఆది','సోమ','మంగళ','బుధ','గురు','�
 function cdBox(c,now){const [ic,nm,sub,at]=c,t=Date.parse(at),dl=istDay(t)-istDay(now),d=new Date(t+19800000);
  const dt=`${CDWD[d.getUTCDay()]} ${d.getUTCDate()} ${CDMO[d.getUTCMonth()]}`,left=dl<=0?'ఈ రోజే!':dl===1?'1 day':`${dl} days`;
  return`<div class="cdl" title="${nm} · ${sub}"><span class="cdnm">${ic} ${nm}</span><span class="cddt">${dt}</span><b>${left}</b></div>`}
+const CDT=[['🎓 41 Days Challenge Graduation','2026-12-20T20:00:00+05:30',0],['💎 ₹999 Founding offer · 31 Dec 2026 ముగింపు','2026-12-31T23:59:59+05:30',1]];let CDH='';
+const p2=n=>String(n).padStart(2,'0');
+function cdTimers(e,now){const l=e.querySelector('.cdlist');if(!l)return;let m=l.querySelector('.cdm');
+ if(!m){m=document.createElement('div');m.className='cdm';m.innerHTML=CDT.map(([n],i)=>`<div class="cdt${i?' sf':''}" data-i="${i}"><span>${n}</span><b></b></div>`).join('');l.appendChild(m)}
+ let any=false;CDT.forEach(([n,at,days],i)=>{const x=m.querySelector(`[data-i="${i}"]`),s=Math.floor((Date.parse(at)-now)/1000);if(s<=0){x.hidden=true;return}any=true;x.hidden=false;
+  const h=Math.floor(s/3600),mi=Math.floor(s%3600/60),se=s%60,t=days?`${Math.floor(h/24)} రోజులు ${p2(h%24)}:${p2(mi)}:${p2(se)}`:`${h} గం ${p2(mi)}:${p2(se)}`;const b=x.querySelector('b');if(b.textContent!==t)b.textContent=t});m.hidden=!any}
 function cdTick(){const e=document.getElementById('cd');if(!e)return;const now=Date.now();
  const up=CD.filter(c=>istDay(Date.parse(c[3]))>=istDay(now));
  if(!up.length){e.style.display='none';return}e.style.display='';
- const h=`<div class="cdlist">${up.map(c=>cdBox(c,now)).join('')}</div>`;if(e.innerHTML!==h)e.innerHTML=h}
+ const h=`<div class="cdlist">${up.map(c=>cdBox(c,now)).join('')}</div>`;if(CDH!==h){CDH=h;e.innerHTML=h}try{cdTimers(e,now)}catch(_){}}
 cdTick();setInterval(cdTick,1000);
 
 function mzFinish(mins){const m=Math.max(1,mins||Math.round((Date.now()-MT)/60000)),cur=dayNo(W.start);MT=null;MD=0;try{localStorage.removeItem('bmvs_mt');localStorage.removeItem('bmvs_md')}catch(_){}
