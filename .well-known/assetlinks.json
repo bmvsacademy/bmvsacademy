@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.bmvsacademy.app",
+    "sha256_cert_fingerprints": [
+      "F7:28:B5:1B:73:AD:B7:35:90:65:97:EE:EB:60:09:6A:52:A8:59:2D:A8:C9:EB:E8:91:1F:F5:1E:43:C3:A9:E7"
+    ]
+  }
+}]
