@@ -84,13 +84,15 @@
     Object.keys(V).forEach(function (k) { if (ids.indexOf(k) < 0 && V[k] && Array.isArray(V[k].pay) && V[k].pay.length) ids.push(k); });
     function payName(k) { var p = (V[k] && V[k].pay) || []; for (var i = p.length - 1; i >= 0; i--) if (p[i] && p[i].nm) return String(p[i].nm); return ''; }
     var out = document.getElementById('bmvsMigParse'); out.textContent = 'Save అవుతోంది…';
+    fs().doc('config/idmap').get().then(function (ms) { var MAP = (ms.exists && ms.data().map) || {}; importWith(MAP); }).catch(function () { importWith({}); });
+    function importWith(MAP) {
     var batch = fs().batch(), ops = 0, batches = [batch];
     function put(ref, data, opt) { if (ops >= 450) { batch = fs().batch(); batches.push(batch); ops = 0; } batch.set(ref, clean(data), opt || {}); ops++; }
     ids.forEach(function (id) {
       put(fs().doc('legacy/' + id), {
         name: String((W[id] || {}).name || payName(id) || ''), city: String((W[id] || {}).city || ''), mob: digits((V[id] || {}).mob),
         w: W[id] || { name: payName(id) }, vint: V[id] || null, vref: R[id] || null, sp: S[id] || null, op: P[id] || null,
-        at: Date.now(), linked: ''
+        at: Date.now(), linked: MAP[id] || ''
       }, { merge: true });
     });
     put(fs().doc('config/legacymeta'), {
@@ -106,6 +108,7 @@
       // so the new app never gives the same BMVS-W number to anyone else.
       if (C.wid && C.wid.ids) {
         Object.keys(C.wid.ids).forEach(function (oid) {
+          if (MAP[oid]) return;   // already linked: its Warrior ID lives on the new login
           put(fs().doc('members/' + oid), { acc: false, legacy: true, wid: C.wid.ids[oid], joined: (C.wid.dates || {})[oid] || '' }, { merge: true });
         });
         put(fs().doc('config/widmeta'), { next: Math.max(+C.wid.next || 0, +((ws.exists && ws.data().next) || 0)) });
@@ -116,6 +119,7 @@
         (C.wid && C.wid.ids ? ' <span class="ok">Warrior IDs ' + Object.keys(C.wid.ids).length + ' కూడా వచ్చాయి.</span>' : ' <span class="er">ఈ backup లో Warrior IDs లేవు. కొత్త backup తీసి మళ్ళీ upload చేయండి.</span>');
       parsed = null; draw();
     }).catch(function (x) { out.innerHTML = '<span class="er">Save కాలేదు: ' + esc(x && x.code || x) + '</span>'; });
+    }
   };
 
   var CACHE = null;
@@ -150,7 +154,7 @@
         return '<div class="row ok">✓ ' + esc(l.name) + ' → ' + esc(u.email || u.name || map[l.id].slice(0, 6)) + '</div>';
       }).join('');
       if (!free.length && todo.length) h += '<p class="mut">ఇంకా ఎవరూ కొత్త app లో login అవ్వలేదు. Members Google తో login అయ్యాక ఇక్కడ కనిపిస్తారు.</p>';
-      if (done.length) h = '<p><button class="g" onclick="bmvsFixOldMinutes()">ఇప్పటికే కలిపిన ' + done.length + ' మంది పాత minutes చూపించు</button> <span id="bmvsFixMin" class="mut"></span></p>' + h;
+      if (done.length) h = '<p><button class="g" onclick="bmvsResyncLinked()">ఇప్పటికే కలిపిన ' + done.length + ' మందికి పాత app తాజా data కలపండి</button> <button class="g" onclick="bmvsFixOldMinutes()">పాత minutes చూపించు</button> <span id="bmvsFixMin" class="mut"></span></p>' + h;
       box.innerHTML = '<div id="bmvsPairs" class="mut"></div>' + h;
       PAIRS = [];
       findPairs(todo, free).then(function (ps) {
@@ -197,6 +201,41 @@
       });
     });
   }
+  // Re-sync: after a fresh old-app backup is uploaded in step 1, copy anything new from the old app
+  // (new days, payments, attendance) into members who are already linked. A day already in the
+  // new app is kept as it is (the member's newer entry wins); only missing days are added.
+  function resyncOne(oldId, nu) {
+    return Promise.all([fs().doc('legacy/' + oldId).get(), fs().collection('warriors/' + nu + '/days').get(), fs().doc('vint/' + nu).get(),
+      fs().doc('config/legacymeta').get(), fs().doc('attend/' + nu).get(), fs().doc('config/attmeta').get()]).then(function (r) {
+      if (!r[0].exists) return 0;
+      var L = r[0].data() || {}, od = ((L.w || {}).d) || {}, cur = {}, chunks = {}, add = 0, b = fs().batch(), ops = 0;
+      r[1].docs.forEach(function (x) { chunks[x.id] = Object.assign({}, (x.data() || {}).d || {}); Object.assign(cur, (x.data() || {}).d || {}); });
+      Object.keys(od).forEach(function (n) { if (cur[n] == null && od[n] && typeof od[n] === 'object') { var k = String(Math.floor((+n) / 366)); (chunks[k] = chunks[k] || {})[n] = clean(od[n]); add++; } });
+      if (add) Object.keys(chunks).forEach(function (k) { b.set(fs().doc('warriors/' + nu + '/days/' + k), { d: chunks[k] }); ops++; });
+      if (add) { b.set(fs().doc('warriors/' + nu), { at: Date.now() }, { merge: true }); ops++; }
+      if (L.vint && Array.isArray(L.vint.pay)) {
+        var nv = r[2].exists ? (r[2].data() || {}) : {}, have = {}, pay = (nv.pay || []).slice();
+        pay.forEach(function (p) { have[JSON.stringify([p && p.at, p && p.a, p && p.u])] = 1; });
+        var more = L.vint.pay.filter(function (p) { return !have[JSON.stringify([p && p.at, p && p.a, p && p.u])]; });
+        if (more.length) { b.set(fs().doc('vint/' + nu), { pay: pay.concat(clean(more)), at: Date.now() }, { merge: true }); ops++; add += more.length; }
+      }
+      var att = ((r[3].exists && r[3].data().attendance) || {}), my = Object.assign({}, (r[4].exists && r[4].data().days) || {}), held = ((r[5].exists && r[5].data().held) || []).slice(), na = 0;
+      Object.keys(att).forEach(function (day) { var ids = att[day] || {}; if (Object.keys(ids).length && held.indexOf(+day) < 0) held.push(+day);
+        if (ids[oldId] && !my[day]) { my[day] = true; na++; var up = {}; up[nu] = true; b.set(fs().doc('attendance/' + day), { n: +day, ids: up }, { merge: true }); ops++; } });
+      if (na) { b.set(fs().doc('attend/' + nu), { days: my }); b.set(fs().doc('config/attmeta'), { held: held.sort(function (x, y) { return x - y; }) }); ops += 2; add += na; }
+      if (!ops) return 0;
+      return b.commit().then(function () { return rebuildBoard(nu).catch(function () {}); }).then(function () { return add; });
+    });
+  }
+  window.bmvsResyncLinked = function () {
+    var st = document.getElementById('bmvsFixMin'); if (st) st.textContent = 'పాత app తాజా data కలుపుతోంది…';
+    var map = (CACHE && CACHE.map) || {}, ids = Object.keys(map), i = 0, tot = 0, ppl = 0;
+    function next() {
+      if (i >= ids.length) { if (st) st.innerHTML = '<span class="ok">\u2713 ' + ppl + ' మందికి ' + tot + ' కొత్త entries కలిశాయి.</span>'; return Promise.resolve(tot); }
+      var o = ids[i++]; return resyncOne(o, map[o]).then(function (n) { if (n) { tot += n; ppl++; } }, function () {}).then(next);
+    }
+    return next();
+  };
   window.bmvsFixOldMinutes = function () {
     var st = document.getElementById('bmvsFixMin'); if (st) st.textContent = 'సరిచేస్తోంది…';
     var ids = []; Object.keys((CACHE && CACHE.map) || {}).forEach(function (o) { var nu = CACHE.map[o]; if (nu && ids.indexOf(nu) < 0) ids.push(nu); });
