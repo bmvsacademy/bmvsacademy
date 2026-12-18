@@ -140,7 +140,7 @@
       L.forEach(function (l) { var d = (l.w && l.w.d) || {}; if (l.w && l.w.ph) T.ph++; T.pay += ((l.vint && l.vint.pay) || []).length;
         Object.keys(d).forEach(function (k) { var x = d[k] || {}; T.days++; T.min += +x.med || 0; T.ticks += (x.h || []).filter(Boolean).length; T.mit += (x.mit || []).length; }); });
       var chk = '<div class="c" style="border:2px solid #0F3D91;margin:0 0 10px"><b>పాత app data check (కొత్త app లో save అయినవి)</b>' +
-        '<div class="row">Members records: <b>' + T.rec + '</b> · రోజులు: <b>' + T.days + '</b> · ధ్యాన నిమిషాలు: <b>' + Math.round(T.min) + '</b></div>' +
+        '<div class="row">Members records: <b>' + T.rec + '</b> · అందరి tick రోజులు (మొత్తం): <b>' + T.days + '</b> · ధ్యాన నిమిషాలు: <b>' + Math.round(T.min) + '</b></div>' +
         '<div class="row">Habit ticks: <b>' + T.ticks + '</b> · MIT: <b>' + T.mit + '</b> · Payments: <b>' + T.pay + '</b> · Photos: <b>' + T.ph + '</b></div>' +
         '<div class="row">కలిశారు: <b>' + L.filter(function (l) { return map[l.id]; }).length + '</b> · ఇంకా కలపాలి: <b>' + L.filter(function (l) { return !map[l.id]; }).length + '</b></div></div>';
       if (!L.length) { box.innerHTML = 'ఇంకా పాత members లేరు. ముందు ① లో backup upload చేయండి.'; return; }
