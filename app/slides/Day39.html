@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="te"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BMVS Day 39 — Personal Productivity &amp; Life Management System — Slides</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Noto+Sans+Telugu:wght@400;700;900&display=swap" rel="stylesheet">
+<style>:root{--bmvs-gold:#D4AF37;--bmvs-royal-blue:#0F3D91;--bmvs-white:#FFFFFF;--bmvs-saffron:#FF9933;--bmvs-gold-deep:#8A6D10;--bmvs-blue-deep:#0B1F45} /* BMVS official brand colours, 16 Dec 2026 */
+body { font-family: 'Noto Sans Telugu', 'Montserrat', Arial, sans-serif; color: #14213D; }
+section { padding: 128px; background: #FBF8EF; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px; }
+section.dark { background: linear-gradient(160deg,var(--bmvs-royal-blue),var(--bmvs-blue-deep)); color: #F4EEDC; }
+section.gold { background: var(--bmvs-gold); color: var(--bmvs-blue-deep); }
+.eyebrow::before { content:""; display:inline-block; width:14px; height:14px; border-radius:50%; background:var(--bmvs-saffron); margin-right:14px; vertical-align:middle; }
+.eyebrow { font-family: 'Montserrat', Arial, sans-serif; font-weight: 800; font-size: 28px; letter-spacing: 4px; color: var(--bmvs-gold-deep); margin: 0; }
+section.dark .eyebrow { color: var(--bmvs-gold); }
+section.gold .eyebrow { color: var(--bmvs-blue-deep); }
+h1 { font-family: 'Noto Sans Telugu', 'Montserrat', sans-serif; font-weight: 900; font-size: 96px; line-height: 1.2; margin: 0; }
+h2 { font-family: 'Noto Sans Telugu', 'Montserrat', sans-serif; font-weight: 900; font-size: 64px; line-height: 1.2; margin: 0; }
+h3 { font-family: 'Noto Sans Telugu', 'Montserrat', sans-serif; font-weight: 700; font-size: 40px; line-height: 1.3; margin: 0; }
+p { font-size: 32px; line-height: 1.5; margin: 0; }
+.en { font-family: 'Montserrat', Arial, sans-serif; font-weight: 700; color: var(--bmvs-royal-blue); }
+section.dark .en { color: var(--bmvs-gold); }
+.muted { color: #4A5568; }
+section.dark .muted { color: #C9D3E6; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.cards4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.card { background: #FFFFFF; border: 3px solid var(--bmvs-gold); border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 12px; }
+section.dark .card { background: var(--bmvs-blue-deep); border-color: var(--bmvs-gold); }
+.letter { font-family: 'Montserrat', Arial, sans-serif; font-weight: 900; font-size: 64px; line-height: 1; color: var(--bmvs-gold); margin: 0; }
+.big { font-family: 'Montserrat', Arial, sans-serif; font-weight: 900; font-size: 160px; line-height: 1; color: var(--bmvs-gold); margin: 0; }
+.pill { background: var(--bmvs-gold); color: var(--bmvs-blue-deep); font-family: 'Montserrat', Arial, sans-serif; font-weight: 800; font-size: 28px; padding: 10px 28px; border-radius: 999px; margin: 0; }
+ul { font-size: 32px; line-height: 1.5; margin: 0; padding-left: 40px; }
+li { margin-bottom: 12px; }
+.row { display: flex; gap: 28px; align-items: center; }
+.rise { animation: rise 600ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+
+html,body{margin:0;background:#525866}
+.wrap{display:grid;gap:10px;padding:10px;justify-items:center}
+.sw{width:100%;max-width:1200px;aspect-ratio:16/9;position:relative;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.sc{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.sc>section{width:1920px;height:1080px;overflow:hidden}
+.bdg{position:absolute;top:28px;right:40px;display:flex;gap:14px;z-index:2}.bdg img{width:96px;height:96px}
+.sc.cv>section{padding-right:760px}.cvr{position:absolute;right:90px;top:150px;width:600px;display:grid;justify-items:center;gap:36px}.cvr .emb{width:600px;border-radius:24px;border:3px solid var(--bmvs-gold)}.cvr .fnd{width:380px;height:380px}
+.sc.cl>section{padding-right:760px}.pst{position:absolute;right:110px;top:110px;height:860px;border:4px solid var(--bmvs-gold);border-radius:20px}
+.n{color:#fff;font:600 13px Montserrat,sans-serif;text-align:center;padding:6px}
+</style></head><body><div class="wrap"><div class="sw"><div class="sc cv"><section id="cover" class="dark" style="justify-content:center;gap:28px">
+<p class="eyebrow">BMVS · 41 DAYS TRANSFORMATION CHALLENGE · PHASE 5</p>
+<h1 class="rise" style="--i:0;font-size:84px">DAY 39/41 · Personal Productivity</h1>
+<h2 class="rise en" style="--i:1;font-size:56px">&amp; Life Management System</h2>
+<p class="rise muted" style="--i:2">శుక్ర 18 Dec 2026 · Become Consistent</p>
+<div class="row rise" style="--i:3;margin-top:24px"><p class="pill">EDUCATE • EVALUATE • ELEVATE</p><p class="pill">THE FIRE WITHIN YOU</p></div>
+<p class="muted" style="font-size:28px">పవన్ చారి · Founder &amp; Mentor, BMVS</p>
+</section><div class="bdg"><img src="../assets/logo41_round.png" alt=""><img src="../assets/logobmm_round.png" alt=""></div><div class="cvr"><img class="emb" src="../assets/emblem.jpg" alt="BMVS emblem"><img class="fnd" src="../assets/founder_round.png" alt="Pavan Chari"></div></div></div><div class="sw"><div class="sc"><section id="flow">
+<p class="eyebrow">ఈ రోజు ఎక్కడ ఉన్నాం</p>
+<h2>Self-leadership → ఒక Life Management System</h2>
+<div class="cards4">
+<div class="card rise" style="--i:0"><p class="letter">37</p><h3>Relationships &amp; Family Leadership</h3><p class="muted">ఇంట్లో నాయకత్వం</p></div>
+<div class="card rise" style="--i:1"><p class="letter">38</p><h3>Leadership &amp; Influence</h3><p class="muted">ముందు మనల్ని మనం నడిపించుకోవాలి</p></div>
+<div class="card rise" style="--i:2;background:#0B1F45;color:#F4EEDC"><p class="letter">39</p><h3>Personal Productivity</h3><p style="color:#E9D48A">ఈ రోజు</p></div>
+<div class="card rise" style="--i:3"><p class="letter">40</p><h3>Transformation Audit</h3><p class="muted">రేపు</p></div>
+</div>
+<p style="font-size:36px;font-weight:700">పనులు, సమయం, ఆరోగ్యం, కుటుంబం, డబ్బు — అన్నీ ఒకే సిస్టమ్‌లో.</p>
+</section><div class="bdg"><img src="../assets/logo41_round.png" alt=""><img src="../assets/logobmm_round.png" alt=""></div></div></div><div class="sw"><div class="sc"><section id="define" class="dark">
+<p class="eyebrow">PRODUCTIVITY అంటే ఏమిటి?</p>
+<h2>ఎక్కువ పనులు కాదు — సరైన పనులు</h2>
+<div class="cards"><div class="card rise" style="--i:0"><h3>✗ ఇది కాదు</h3><p>రోజంతా busyగా ఉండటం, ఎక్కువ పనులు చేయడం, ప్రతి message కి వెంటనే స్పందించడం.</p></div><div class="card rise" style="--i:1"><h3>✓ ఇదే Productivity</h3><p><b>సరైన పనులు</b>, <b>సరైన సమయంలో</b>, <b>ప్రశాంతమైన మనసుతో</b> చేయడం.</p></div></div>
+<p style="font-weight:700;color:#E9D48A">Motivation వస్తుంది, పోతుంది. System మాత్రమే రోజూ నిలబడుతుంది — Discipline &gt; Motivation (Day 33).</p>
+</section><div class="bdg"><img src="../assets/logo41_round.png" alt=""><img src="../assets/logobmm_round.png" alt=""></div></div></div><div class="sw"><div class="sc"><section id="capture">
+<p class="eyebrow">CONCEPT 1 · CAPTURE SYSTEM</p>
+<h2>మెదడు ఆలోచించడానికి — గుర్తుపెట్టుకోవడానికి కాదు</h2>
+<div class="cards"><div class="card rise" style="--i:0"><h3>ఏంటి</h3><p>మనసులో తిరుగుతున్న ప్రతి పని, ఐడియా, promise, payment reminder ను <b>ఒకే చోట</b> (ఒక notebook లేదా ఒక app) వెంటనే రాసేయడం.</p></div><div class="card rise" style="--i:1"><h3>ఎందుకు</h3><p>పూర్తికాని పనులు మనసులో మళ్ళీ మళ్ళీ గుర్తొస్తూ focus ను తినేస్తాయి. రాసి, plan చేసిన క్షణం ఆ ఒత్తిడి తగ్గుతుంది.</p></div></div>
+<p class="muted">Practice: ఒక <b>"Master List"</b> పెట్టుకోండి · రాత్రి పడుకునే ముందు 5 నిమిషాల <b>"Brain Dump"</b>.</p>
+</section><div class="bdg"><img src="../assets/logo41_round.png" alt=""><img src="../assets/logobmm_round.png" alt=""></div></div></div><div class="sw"><div class="sc"><section id="mit" class="gold">
+<p class="eyebrow">CONCEPT 2 · WEEKLY REVIEW + DAILY MIT PLANNING</p>
+<h2>ప్లాన్ చేయని రోజు ఇతరుల ప్లాన్‌కి వెళ్తుంది</h2>
+<div class="cards"><div class="card rise" style="--i:0"><h3>Weekly Review</h3><p>ప్రతి ఆదివారం మొత్తం జీవితాన్ని review చేయండి. Day 29 లో నేర్చుకున్న MIT-5 ఇక్కడ ఒక system అవుతుంది.</p></div><div class="card rise" style="--i:1"><h3>Daily MIT</h3><p>ప్రతి రాత్రి రేపటి 3–5 MIT (Most Important Tasks) నిర్ణయించండి — "ఎప్పుడు, ఎక్కడ, ఎలా" ముందే.</p></div></div>
+<div class="card rise" style="--i:2"><h3 class="en">If–Then Rule</h3><p>"ఉదయం 5:30 కి ధ్యానం అయిపోగానే, quotation పూర్తి చేస్తాను."</p></div>
+</section><div class="bdg"><img src="../assets/logo41_round.png" alt=""><img src="../assets/logobmm_round.png" alt=""></div></div></div><div class="sw"><div class="sc"><section id="areas">
+<p class="eyebrow">CONCEPT 3 · LIFE AREAS BALANCE</p>
+<h2>ఒక్క area గెలిచి, మిగతావి ఓడిపోవడం విజయం కాదు</h2>
+<div class="cards" style="grid-template-columns:repeat(7,minmax(0,1fr));gap:18px"><div class="card rise" style="--i:0;padding:22px;align-items:center;text-align:center"><p class="letter" style="font-size:56px">H</p><h3 style="font-size:28px">ఆరోగ్యం</h3></div><div class="card rise" style="--i:1;padding:22px;align-items:center;text-align:center"><p class="letter" style="font-size:56px">M</p><h3 style="font-size:28px">మనసు / ఆధ్యాత్మికత</h3></div><div class="card rise" style="--i:2;padding:22px;align-items:center;text-align:center"><p class="letter" style="font-size:56px">F</p><h3 style="font-size:28px">కుటుంబం</h3></div><div class="card rise" style="--i:3;padding:22px;align-items:center;text-align:center"><p class="letter" style="font-size:56px">W</p><h3 style="font-size:28px">వృత్తి / వ్యాపారం</h3></div><div class="card rise" style="--i:4;padding:22px;align-items:center;text-align:center"><p class="letter" style="font-size:56px">₹</p><h3 style="font-size:28px">డబ్బు</h3></div><div class="card rise" style="--i:5;padding:22px;align-items:center;text-align:center"><p class="letter" style="font-size:56px">L</p><h3 style="font-size:28px">నేర్చుకోవడం</h3></div><div class="card rise" style="--i:6;padding:22px;align-items:center;text-align:center"><p class="letter" style="font-size:56px">S</p><h3 style="font-size:28px">సమాజ సేవ</h3></div></div>
+<p>Business కోసం ఆరోగ్యాన్ని, డబ్బు కోసం కుటుంబాన్ని పణంగా పెడితే ఆ విజయం నిలవదు. BMVS Billionaire Mindset = <b>ధర్మబద్ధమైన, సమగ్రమైన విజయం</b>.</p>
+<p class="muted">Practice: ప్రతి వారం ప్రతి area కి కనీసం ఒక చిన్న action calendar లో block చేయండి (ఉదా: ఆదివారం కుటుంబంతో 2 గంటలు, phone లేకుండా).</p>
+</section><div class="bdg"><img src="../assets/logo41_round.png" alt=""><img src="../assets/logobmm_round.png" alt=""></div></div></div><div class="sw"><div class="sc"><section id="science" class="dark">
+<p class="eyebrow">SCIENCE · 2 STUDIES</p>
+<h2>Plan రాసిన క్షణం మనసు ప్రశాంతం</h2>
+<div class="cards"><div class="card rise" style="--i:0"><h3>Masicampo &amp; Baumeister (2011)</h3><p>పూర్తికాని లక్ష్యాలు మనసులో మళ్ళీ మళ్ళీ గుర్తొచ్చి focus తగ్గిస్తాయి; ఒక specific plan రాసుకున్న వెంటనే ఆ అంతరాయం గణనీయంగా తగ్గింది.<br><b>పాఠం: Capture + Plan = ప్రశాంత మనసు.</b></p></div><div class="card rise" style="--i:1"><h3>Gollwitzer &amp; Sheeran (2006)</h3><p>94 studies, 8,000+ మంది — "If–Then" implementation intentions రాసుకున్నవారు లక్ష్యాన్ని చేరడంలో medium-to-large effect (d ≈ 0.65).<br><b>పాఠం: ఎప్పుడు, ఎక్కడ, ఎలా అని ముందే నిర్ణయించిన MIT నే పూర్తవుతుంది.</b></p></div></div>
+</section><div class="bdg"><img src="../assets/logo41_round.png" alt=""><img src="../assets/logobmm_round.png" alt=""></div></div></div><div class="sw"><div class="sc"><section id="cases">
+<p class="eyebrow">REAL EXAMPLES · 3 CASE STUDIES</p>
+<h2>వ్యక్తిగత క్రమశిక్షణ → System → విజయం</h2>
+<div class="cards" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="card rise" style="--i:0"><h3>Benjamin Franklin</h3><p style="font-size:28px">బడి మానేసిన సబ్బుల వ్యాపారి కొడుకు. రోజును గంటల వారీగా రాసుకున్నారు — ఉదయం "What good shall I do this day?", రాత్రి "What good have I done to-day?"</p></div><div class="card rise" style="--i:1"><h3>N. R. Narayana Murthy · Infosys</h3><p style="font-size:28px">1981లో ₹10,000 తో ఆరుగురు సహచరులతో ప్రారంభం. సమయపాలన, data ఆధారిత నిర్ణయాలు, స్పష్టమైన విలువలు — system-based పని తీరు.</p></div><div class="card rise" style="--i:2"><h3>Bill Gates · Microsoft</h3><p style="font-size:28px">సంవత్సరానికి రెండుసార్లు "Think Week" — ఒంటరిగా చదవడం, ఆలోచించడం, భవిష్యత్ ప్రణాళిక.</p></div></div>
+<p style="font-weight:700">Weekly / Quarterly Review పెద్ద నిర్ణయాలకు పునాది. డబ్బు కాదు — system, విలువలే పెంచుతాయి.</p>
+</section><div class="bdg"><img src="../assets/logo41_round.png" alt=""><img src="../assets/logobmm_round.png" alt=""></div></div></div><div class="sw"><div class="sc"><section id="five-c" class="dark">
+<p class="eyebrow">BMVS FRAMEWORK · 5C LIFE SYSTEM</p>
+<h2>మీ జీవితానికి Operating System</h2>
+<div class="cards" style="grid-template-columns:repeat(5,minmax(0,1fr));gap:20px"><div class="card rise" style="--i:0;padding:24px"><p class="letter">C</p><h3 style="font-size:32px">1 · Capture</h3><p style="font-size:24px">పట్టుకో — ప్రతి పని, ఐడియా, promise వెంటనే Master List లో. మనసు storage కాదు, factory.</p></div><div class="card rise" style="--i:1;padding:24px"><p class="letter">C</p><h3 style="font-size:32px">2 · Clarify</h3><p style="font-size:24px">స్పష్టం చెయ్ — ఏ Life Area? తర్వాతి physical action? 2 నిమిషాల పని అయితే ఇప్పుడే.</p></div><div class="card rise" style="--i:2;padding:24px"><p class="letter">C</p><h3 style="font-size:32px">3 · Calendar</h3><p style="font-size:24px">సమయం కేటాయించు — రేపటి 3–5 MIT లకు If–Then time block; Brahma Muhurtham లో అత్యంత ముఖ్యమైన పని.</p></div><div class="card rise" style="--i:3;padding:24px"><p class="letter">C</p><h3 style="font-size:32px">4 · Complete</h3><p style="font-size:24px">పూర్తి చెయ్ — ఒక్కసారి ఒక్క పనే; phone దూరంగా; MIT అయ్యేవరకు కొత్త పని వద్దు.</p></div><div class="card rise" style="--i:4;padding:24px"><p class="letter">C</p><h3 style="font-size:32px">5 · Check</h3><p style="font-size:24px">సమీక్షించు — రాత్రి 5 ని. Daily Review, ఆదివారం 30 ని. Weekly Review.</p></div></div>
+</section><div class="bdg"><img src="../assets/logo41_round.png" alt=""><img src="../assets/logobmm_round.png" alt=""></div></div></div><div class="sw"><div class="sc"><section id="eee" class="gold">
+<p class="eyebrow">EDUCATE → EVALUATE → ELEVATE</p>
+<h2>5C ను ప్రతి వారం మెరుగుపరచండి</h2>
+<div class="cards" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="card rise" style="--i:0"><h3><span class="en">Educate</span></h3><p>5C LIFE SYSTEM నేర్చుకో</p></div><div class="card rise" style="--i:1"><h3><span class="en">Evaluate</span></h3><p>ప్రతి వారం 7 Life Areas కి score చేసుకో</p></div><div class="card rise" style="--i:2"><h3><span class="en">Elevate</span></h3><p>ప్రతి వారం ఒక్క మెరుగుదల</p></div></div>
+<p style="font-size:36px;font-weight:700">"నేను waterproofing site, cleaning team, BMVS training — అన్నీ ఒకే రోజు నడపాలంటే Master List లేకుండా అసాధ్యం. మీకూ అంతే."</p>
+</section><div class="bdg"><img src="../assets/logo41_round.png" alt=""><img src="../assets/logobmm_round.png" alt=""></div></div></div><div class="sw"><div class="sc"><section id="exercise">
+<p class="eyebrow">LIVE EXERCISE · BRAIN DUMP TO MIT · 10 ని.</p>
+<h2>పెన్ను, పేపర్ తీసుకోండి</h2>
+<div class="cards4">
+<div class="card rise" style="--i:0"><p class="letter">4′</p><h3>Brain Dump</h3><p>మనసులో ఉన్న ప్రతి పని, టెన్షన్, promise — కనీసం 20 items</p></div>
+<div class="card rise" style="--i:1"><p class="letter">3′</p><h3>Life Area</h3><p>ప్రతి item పక్కన అక్షరం: H · M · F · W · ₹ · L · S</p></div>
+<div class="card rise" style="--i:2"><p class="letter">2′</p><h3>3 MIT</h3><p>రేపటి కోసం 3 MIT — ప్రతిదానికీ If–Then వాక్యం</p></div>
+<div class="card rise" style="--i:3"><p class="letter">1′</p><h3>Zoom chat</h3><p>"నా రేపటి MIT #1 = ..."</p></div>
+</div>
+</section><div class="bdg"><img src="../assets/logo41_round.png" alt=""><img src="../assets/logobmm_round.png" alt=""></div></div></div><div class="sw"><div class="sc"><section id="challenge">
+<p class="eyebrow">7-DAY MINI CHALLENGE · 5C LIFE SYSTEM</p>
+<h2>ఒక వారం — మీ జీవితాన్ని system తో నడపండి</h2>
+<ul style="font-size:30px">
+<li class="rise" style="--i:0"><b>Day 1:</b> Master List ప్రారంభించండి; రాత్రి 5 నిమిషాల Brain Dump</li>
+<li class="rise" style="--i:1"><b>Day 2:</b> ప్రతి item కి Life Area + తదుపరి physical action రాయండి</li>
+<li class="rise" style="--i:2"><b>Day 3:</b> రేపటి 3 MIT కి If–Then time blocks పెట్టండి</li>
+<li class="rise" style="--i:3"><b>Day 4:</b> 2-Minute Rule: 2 నిమిషాల్లో అయ్యే పనులన్నీ వెంటనే పూర్తి చేయండి</li>
+<li class="rise" style="--i:4"><b>Day 5:</b> Brahma Muhurtham లో MIT #1 — phone లేకుండా 60 నిమిషాలు</li>
+<li class="rise" style="--i:5"><b>Day 6:</b> 7 Life Areas లో బలహీనమైన area కి ఒక action (ఉదా: కుటుంబంతో 1 గంట)</li>
+<li class="rise" style="--i:6"><b>Day 7:</b> 30 నిమిషాల Weekly Review: ఏం జరిగింది, ఏం జరగలేదు, ఎందుకు; వచ్చే వారం ప్లాన్</li>
+</ul>
+</section><div class="bdg"><img src="../assets/logo41_round.png" alt=""><img src="../assets/logobmm_round.png" alt=""></div></div></div><div class="sw"><div class="sc"><section id="assign">
+<p class="eyebrow">ASSIGNMENT BLOCK · DAY 39</p>
+<h2>రేపటి session లోపు</h2>
+<div class="cards"><div class="card rise" style="--i:0"><h3>Task</h3><p style="font-size:29px">ఒక పేజీ "5C LIFE SYSTEM": (1) 20+ items Master List, ప్రతి దానికి Life Area అక్షరం; (2) రేపటి 3 MIT — If–Then + time block; (3) 7 Life Areas కు 1–10 score.</p></div><div class="card rise" style="--i:1"><h3>Proof</h3><p style="font-size:29px">ఆ పేజీ ఫోటోను BMVS WhatsApp group లో పోస్ట్ చేసి, MIT #1 పూర్తయిందా లేదా ఒక లైన్‌లో రాయండి. గడువు: రేపటి 8:00 PM సెషన్ ముందు.</p></div><div class="card rise" style="--i:2"><h3>Reflection (ఒక వాక్యం)</h3><p style="font-size:29px">"నేను ఏం నేర్చుకున్నాను? నా MIT ఎందుకు జరిగింది / ఎందుకు జరగలేదు?"</p></div><div class="card rise" style="--i:3"><h3>Tomorrow’s Bridge</h3><p style="font-size:29px">Day 40 — Personal Transformation Audit: ఈ రోజు ఇచ్చిన 7 Life Areas score ఆ audit కు ప్రారంభ బిందువు.</p></div></div>
+</section><div class="bdg"><img src="../assets/logo41_round.png" alt=""><img src="../assets/logobmm_round.png" alt=""></div></div></div><div class="sw"><div class="sc cl"><section id="close" class="dark" style="justify-content:center;align-items:center;text-align:center">
+<p class="eyebrow">BELIEVE → BEHAVE → BEING → BECOME</p>
+<h1 class="rise" style="--i:0;font-size:72px">System తో నడిచే వారియర్ ఆగడు</h1>
+<p class="big rise" style="--i:1;font-size:96px">THE FIRE WITHIN YOU</p>
+<p class="muted">VISION 2050 · పవన్ చారి, Founder &amp; Mentor, BMVS</p>
+</section><div class="bdg"><img src="../assets/logo41_round.png" alt=""><img src="../assets/logobmm_round.png" alt=""></div><img class="pst" src="../assets/poster.jpg" alt="BMVS poster"></div></div><div class="n">14 slides</div>
+<script>function fit(){for(const w of document.querySelectorAll('.sw')){w.firstChild.style.transform='scale('+(w.clientWidth/1920)+')'}}addEventListener('resize',fit);fit();</script></body></html>
