@@ -393,7 +393,6 @@
       var k = 'bmvsAutoLinkAt', last = 0;
       try { last = +localStorage.getItem(k) || 0; } catch (e) {}
       if (Date.now() - last < 10 * 60000) return;
-      try { localStorage.setItem(k, String(Date.now())); } catch (e) {}
       var since = last ? last - 86400000 : 0, me = (firebase.auth().currentUser || {}).uid;
       return Promise.all([fs().collection('legacy').get(), since ? fs().collection('users').where('last', '>=', since).get() : fs().collection('users').get(), fs().doc('config/idmap').get()]).then(function (r) {
         var L = r[0].docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
@@ -416,6 +415,7 @@
           function next() { if (i >= jobs.length) return Promise.resolve(); var j = jobs[i++]; return window.bmvsMigrateLink(j.o, j.n, true, !!j.self).catch(function () {}).then(next); }
           return next();
         });
+      }).then(function () { try { localStorage.setItem(k, String(Date.now())); } catch (e) {}
       });
     }).catch(function (e) { window.BMVS_AUTOLINK_ERR = String(e && (e.code || e.message) || e); });
   }
