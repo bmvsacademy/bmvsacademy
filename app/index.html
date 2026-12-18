@@ -254,7 +254,8 @@ function dd(){const e=document.getElementById('dd');if(!e)return;const bd=dayNo(
  else{const nx=CHL.find(([,s])=>dayNo(s)<1);if(nx)ch=`<span title="${nx[0]} · ${dateOf(nx[1],1)} నుండి">🔥 ${nx[2]} Days <b>${1-dayNo(nx[1])} రోజుల్లో</b></span>`}
  e.innerHTML=`<span title="BMVS స్థాపన 06 Oct 2025 నుండి">🕉 BMVS Day <b>${bd}/${totDays()}</b></span>${ch?' · '+ch:''}`}
 function hme(){const h=$('#hme');if(!h)return;if(!W.name){h.hidden=true;return}h.hidden=false;h.title=W.name;if(avOK(W)){if(h.dataset.ph!==W.ph){h.dataset.ph=W.ph;h.textContent='';const i=document.createElement('img');i.alt=W.name;i.src=W.ph;h.appendChild(i)}}else{h.dataset.ph='';h.textContent=W.name.charAt(0).toUpperCase()}}
-function who(){dd();try{hme()}catch(e){}$('#who').textContent=W.name?`Warrior ${W.name} · BMVS Day ${dLab(W,Math.max(0,stats(W).cur))} · ${new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}`:'Set up your profile to begin'}
+function adoptMe(x){if(!W||W.name||dirty||!x||!x.name)return false;W={...blank(),...JSON.parse(JSON.stringify(x))};sel=Math.max(1,dayNo(W.start));render();return true}
+function who(){dd();try{hme()}catch(e){}$('#who').textContent=W.name?`${owner?'Founder & Mentor':'Warrior'} ${W.name} · BMVS Day ${dLab(W,Math.max(0,stats(W).cur))} · ${new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}`:'Set up your profile to begin'}
 
 function banner(){if(state==='ok'&&writable)return'';if(state==='wait')return'<div class="ban">Connecting… your ticks will save once connected.</div>';if(state==='ro')return'<div class="ban">You can view but not save. Ask Pavan Sir to give you <b>Contributor</b> access.</div>';return'<div class="ban">Save కావడం లేదు. Internet ఉందో చూసి, login అయి app ని మళ్ళీ తెరవండి.</div>'+joinCard(false)}
 
@@ -1075,11 +1076,11 @@ document.addEventListener('focusout',()=>{if(dirty)flush()});
   db.collection('board').onSnapshot(sn=>{const o={};for(const d of sn.docs)o[d.id]=d.data();BO=o;bsync()},()=>{});
   db.collection('warriors').onSnapshot(snap=>{const o={},r={};for(const d of snap.docs){r[d.id]=d.data();o[d.id]=norm(r[d.id])}ALL=o;RAW=r;WARL=true;setTimeout(ensureWid,0);
   if(first&&!snap.metadata.fromCache){first=false;clearTimeout(tm);state=writable?'ok':'ro';if(o[me]){W={...blank(),...JSON.parse(JSON.stringify(o[me]))};if(!(snap.docs.find(d=>d.id===me)?.data()||{}).bv)setTimeout(queue,300)}sel=Math.max(1,dayNo(W.start));render();bsync();return}
-  reR()},()=>{clearTimeout(tm);state='none';render()})}
+  if(adoptMe(o[me]))return;reR()},()=>{clearTimeout(tm);state='none';render()})}
  else{let BO={},MY=null,MYRAW=null,gB=false,gM=false;
   const upd=()=>{const o={...BO};if(MY)o[me]=MY;else delete o[me];ALL=o;
    if(first){if(!gB||!gM)return;first=false;clearTimeout(tm);state=writable?'ok':'ro';if(MY){W={...blank(),...JSON.parse(JSON.stringify(MY))};if(!(MYRAW||{}).bv)setTimeout(queue,300);else if(writable&&MYRAW.name&&(!BO[me]||(BO[me].at||0)<(MYRAW.at||0)))db.doc('board/'+me).set(bCard(MYRAW)).catch(()=>{})}sel=Math.max(1,dayNo(W.start));render();return}
-   reR()};
+   if(adoptMe(MY))return;reR()};
   db.collection('board').onSnapshot(sn=>{if(sn.metadata&&sn.metadata.fromCache&&!gB)return;const o={};for(const d of sn.docs)o[d.id]=norm(d.data());BO=o;gB=true;upd()},()=>{gB=true;upd()});
   db.doc('warriors/'+me).onSnapshot(d=>{if(d.metadata&&d.metadata.fromCache&&!gM)return;MYRAW=d.exists?d.data():null;MY=MYRAW?norm(MYRAW):null;gM=true;upd()},()=>{clearTimeout(tm);state='none';render()})}
 })();
