@@ -134,7 +134,8 @@
       // Collective meditation total: keep the minutes of old members who are not linked yet in one small doc
       var lmin = 0, ln = 0;
       L.forEach(function (l) { if (map[l.id]) return; var d = (l.w && l.w.d) || {}; Object.keys(d).forEach(function (k) { lmin += +((d[k] || {}).med) || 0; }); if (l.w && l.w.name) ln++; });
-      fs().doc('config/legacymed').set({ min: lmin, n: ln, at: Date.now() }).catch(function () {});
+      fs().doc('config/legacymed').set({ min: 0, n: 0, at: Date.now() }).catch(function () {});   // old minutes now sit on their board cards
+      legacyBoards(L, map).catch(function () {});
       // Close-the-old-app check: totals of everything saved from the old app backup
       var T = { rec: L.length, days: 0, min: 0, ticks: 0, mit: 0, pay: 0, ph: 0 };
       L.forEach(function (l) { var d = (l.w && l.w.d) || {}; if (l.w && l.w.ph) T.ph++; T.pay += ((l.vint && l.vint.pay) || []).length;
@@ -190,6 +191,25 @@
 
   // Board card (Founder view, totals, leaderboard) is rebuilt from the member's full record,
   // so old meditation minutes and days show at once, not only after the member opens the app.
+  // Board card built from a full record (profile + all days): totals, minutes and stats like the old app.
+  function makeCard(w, d, old) {
+    var dd = {}, mt = 0;
+    Object.keys(d || {}).forEach(function (n) {
+      var x = d[n]; if (!x || typeof x !== 'object') return;
+      dd[n] = { h: Array.isArray(x.h) ? x.h : [], na: !!x.na, med: x.med || '',
+        mit: (Array.isArray(x.mit) ? x.mit : []).filter(function (t) { return t && t.t; }).map(function (t) { return { t: '\u2022', d: !!t.d }; }) };
+      mt += +x.med || 0;
+    });
+    var c = { name: String(w.name), city: String(w.city || ''), ref: String(w.ref || ''), start: w.start || '2025-10-06', d: dd,
+      at: Math.max(0, (+w.at || Date.now()) - 1), mt: mt };   // 1 ms older, so the member's own app refreshes its stats on next open
+    ['bv', 'j', 's41'].forEach(function (k) { if (w[k]) c[k] = w[k]; });
+    if (typeof w.ph === 'string' && w.ph) c.ph = w.ph;
+    var st = null;
+    try { if (window.bmvsStats) st = window.bmvsStats(Object.assign({}, w, { d: clean(d || {}), dt: 0, st: null })); } catch (e) { st = null; }
+    if (st) c.st = clean(st); else if (old && old.st) c.st = old.st;
+    if (old && old.sk) c.sk = old.sk;
+    return c;
+  }
   function rebuildBoard(nu) {
     return window.claude.use('db').then(function (pdb) {
       return Promise.all([fs().doc('warriors/' + nu).get(), fs().collection('warriors/' + nu + '/days').get(), fs().doc('board/' + nu).get()]).then(function (r) {
@@ -197,20 +217,20 @@
         var w = r[0].data() || {}, d = {}, old = r[2].exists ? (r[2].data() || {}) : {};
         if (!w.name) return false;
         r[1].docs.forEach(function (x) { Object.assign(d, (x.data() || {}).d || {}); });
-        var dd = {}, mt = 0;
-        Object.keys(d).forEach(function (n) {
-          var x = d[n]; if (!x || typeof x !== 'object') return;
-          dd[n] = { h: Array.isArray(x.h) ? x.h : [], na: !!x.na, med: x.med || '',
-            mit: (Array.isArray(x.mit) ? x.mit : []).filter(function (t) { return t && t.t; }).map(function (t) { return { t: '\u2022', d: !!t.d }; }) };
-          mt += +x.med || 0;
-        });
-        var c = { name: String(w.name), city: String(w.city || ''), ref: String(w.ref || ''), start: w.start || '2025-10-06', d: dd,
-          at: Math.max(0, (+w.at || Date.now()) - 1), mt: mt };   // 1 ms older, so the member's own app refreshes its stats on next open
-        ['bv', 'j', 's41'].forEach(function (k) { if (w[k]) c[k] = w[k]; });
-        if (typeof w.ph === 'string' && w.ph) c.ph = w.ph;
-        if (old.st) c.st = old.st; if (old.sk) c.sk = old.sk;
-        return pdb.doc('board/' + nu).set(c).then(function () { return true; });
+        return pdb.doc('board/' + nu).set(makeCard(w, d, old)).then(function () { return true; });
       });
+    });
+  }
+  // Old members who have not logged in to the new app yet still show on the Warriors board,
+  // with their old days and minutes, under their old id until they are linked.
+  function legacyBoards(L, map) {
+    return window.claude.use('db').then(function (pdb) {
+      var todo = L.filter(function (l) { return !map[l.id] && l.w && l.w.name && (!l.bd || l.bd < (l.at || 0)); });
+      return Promise.all(todo.map(function (l) {
+        return pdb.doc('board/' + l.id).set(makeCard(l.w, l.w.d || {}, {})).then(function () {
+          return fs().doc('legacy/' + l.id).set({ bd: Date.now() }, { merge: true });
+        }, function () {});
+      }));
     });
   }
   // Re-sync: after a fresh old-app backup is uploaded in step 1, copy anything new from the old app
@@ -316,6 +336,7 @@
       var sok = idsOf(g(8)); if ((meta.speakerok || {})[oldId] || sok[oldId]) { sok[nu] = true; delete sok[oldId]; b.set(fs().doc('config/speakerok'), { ids: sok }); }
       var map = (g(9) && g(9).map) || {}; map[oldId] = nu; b.set(fs().doc('config/idmap'), { map: map });
       b.set(fs().doc('legacy/' + oldId), { linked: nu, linkedAt: Date.now() }, { merge: true });
+      b.delete(fs().doc('board/' + oldId));   // the old-id board card gives way to the member's own
       return b.commit().then(function () { return fixRefs(oldId, nu); }).then(function () { return fixUtrOwner(oldId, nu); })
         .then(function () { return rebuildBoard(nu).catch(function () {}); });
     }).then(function () { CACHE.map[oldId] = nu; st.innerHTML = '<span class="ok">✓ కలిశారు</span>'; if (!quiet) setTimeout(loadList, 600); return true; })

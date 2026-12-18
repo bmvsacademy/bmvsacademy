@@ -222,6 +222,7 @@ const pOf=w=>['Mission '+totDays(),totDays()];const pLen=w=>totDays();
 const gLen=w=>Math.max(30,dayNo(w?.start));
 const dLab=(w,n)=>n+'/'+totDays();
 function bCard(w){const o=pubW(w);try{o.st=stats(w);o.mt=medTot(w);o.sk=strike(me)}catch(_){}return o}
+window.bmvsStats=stats;
 function pubW(w){const d={};Object.entries(w.d||{}).forEach(([n,x])=>{if(!x||typeof x!=='object')return;d[n]={h:Array.isArray(x.h)?x.h:[],na:!!x.na,med:x.med||'',mit:(Array.isArray(x.mit)?x.mit:[]).filter(t=>t&&t.t).map(t=>({t:'•',d:!!t.d}))}});
  const o={name:String(w.name||''),city:String(w.city||''),ref:String(w.ref||''),start:w.start||ESTD,d,at:w.at||Date.now()};if(w.bv)o.bv=w.bv;if(w.j)o.j=w.j;if(w.s41)o.s41=w.s41;if(typeof w.ph==='string'&&w.ph)o.ph=w.ph;return o}
 function norm(w){if(!w||typeof w!=='object')return w;if(w.bv)return w;if(!w.start||w.start===ESTD)return{...w,start:ESTD,bv:1};const k=Math.round((pd(w.start)-pd(ESTD))/864e5),d={};Object.entries(w.d||{}).forEach(([n,v])=>{d[+n+k]=v});return{...w,d,start:ESTD,bv:1,j:k+1,s41:w.start}}
