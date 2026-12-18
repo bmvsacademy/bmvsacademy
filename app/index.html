@@ -620,16 +620,17 @@ function vMed(){const t=new Date();t.setHours(0,0,0,0);
  const today=L.map(([id,w])=>({id,n:w.name,m:medOn(w,t)})).filter(x=>x.m>0).sort((a,b)=>b.m-a.m);
  const totToday=today.reduce((a,b)=>a+b.m,0);let totAll=0,sess=0;
  L.forEach(([,w])=>Object.values(w.d||{}).forEach(x=>{const v=+(x?.med)||0;totAll+=v;if(v>0)sess++}));
+ {const G=window.BMVS_AGG;if(G&&+G.min>totAll)totAll=+G.min}
  const days=[];for(let i=6;i>=0;i--){const d=new Date(t);d.setDate(d.getDate()-i);let m=0,c=0;L.forEach(([,w])=>{const v=medOn(w,d);if(v>0){m+=v;c++}});days.push({d,m,c})}
  const mx=Math.max(1,...days.map(x=>x.m));
  const bars=days.map(x=>`<div style="display:grid;gap:4px;justify-items:center;align-content:end;height:150px"><b style="font-size:12px">${x.m}</b><div style="width:70%;max-width:36px;height:${Math.max(3,Math.round(x.m/mx*110))}px;background:var(--gold);border-radius:6px 6px 0 0"></div><span class="mut" style="font-size:11px;text-align:center">${x.d.toLocaleDateString('en-IN',{day:'2-digit',month:'short'})}<br>${x.c} 🧘</span></div>`).join('');
  const col=`<div class="card" style="border:3px solid var(--gold);background:light-dark(#fffaf0,#1d1a0d)"><span class="lv">సామూహిక ధ్యానం · COLLECTIVE</span>
- ${peakHtml(totAll,L.length)}
+ ${peakHtml(totAll,Math.max(L.length,+(window.BMVS_AGG&&window.BMVS_AGG.n)||0))}
  <p class="m" style="text-align:center;font-size:17px;margin:4px 0 12px">"సృష్టిలో ఒక వ్యక్తి ధ్యానం చేస్తే పులకరిస్తుంది… అలాంటి వ్యక్తుల సంఖ్య ఎంత ఎక్కువైతే అంత సృష్టి పరవశిస్తుంది." — పవన్ చారి</p>
  <div class="score"><div><b>${today.length} / ${L.length}</b><span>ఈ రోజు ధ్యానం చేసిన Warriors</span></div><div><b>${totToday}</b><span>ఈ రోజు సామూహిక నిమిషాలు</span></div><div><b>${totAll.toLocaleString('en-IN')}</b><span>ఇప్పటివరకు మొత్తం నిమిషాలు</span></div><div><b>${sess}</b><span>మొత్తం ధ్యాన sessions</span></div></div>
  <h3 class="m" style="margin:14px 0 4px;font-size:15px">గత 7 రోజులు — సామూహిక నిమిషాలు</h3><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;border-bottom:1px solid var(--line)">${bars}</div>
  <h3 class="m" style="margin:14px 0 6px;font-size:15px">ఈ రోజు ధ్యానం చేసినవారు 🙏</h3>${today.length?`<div style="display:flex;flex-wrap:wrap;gap:6px">${today.map(x=>`<span style="display:inline-flex;align-items:center;gap:4px">${av(ALL[x.id],26)}</span><span class="lv" style="${x.id===me?'':'background:light-dark(#eef2fb,#1b2846);color:var(--blue2)'}">🧘 ${esc(x.n)} · ${x.m} ని.</span>`).join('')}</div>`:'<p class="mut">ఈ రోజు ఇంకా ఎవరూ నమోదు చేయలేదు — మొదటివారు మీరే అవ్వండి.</p>'}</div>`;
- if(!W.name)return banner()+MMC+col+`<div class="ban">మీ వ్యక్తిగత tracker కోసం <b>My Profile</b> లో పేరు, వయసు పెట్టండి.</div>`;
+ if(!W.name)return banner()+MMC+`<div class="card" style="border-top:4px solid var(--blue2);text-align:center"><span class="lv" style="background:var(--blue2);color:#fff">నా ధ్యానం · INDIVIDUAL</span><p style="margin:10px 0"><button class="btn g" id="belltest">🔔 గంట శబ్దం వినండి</button></p><p class="mut" style="margin:0 0 10px">గంటతో ధ్యాన timer మొదలుపెట్టడానికి ముందు My Profile లో పేరు, వయసు Save చేయండి.</p><button class="btn" data-go="me">My Profile తెరవండి</button></div>`+col;
  const cur=dayNo(W.start),age=+W.age||0;let my=0,dn=0,hit=0,streak=0,best=0;
  for(let n=1;n<=cur;n++){const v=+(W.d?.[n]?.med)||0;my+=v;if(v>0)dn++;if(age&&v>=age)hit++;best=Math.max(best,v)}
  for(let n=cur;n>=1;n--){const v=+(W.d?.[n]?.med)||0;if(v>0)streak++;else if(n<cur)break}
