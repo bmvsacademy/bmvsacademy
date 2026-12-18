@@ -1,0 +1,7 @@
+{
+ "_about": "Daily feed for the BMVS members app. Scheduled runs add chapters and slides here; the app adds any day not already built in. chapters: [day, title, file in chapters/, size MB]. slides: {day: path under slides/}.",
+ "chapters": [
+  [39, "Personal Productivity & Life Management System", "BMVS_Day39_Personal_Productivity_Life_Management_System.pdf", 0.1]
+ ],
+ "slides": {"39": "slides/Day39.html"}
+}
