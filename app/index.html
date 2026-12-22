@@ -723,7 +723,16 @@ function vMed(){const t=new Date();t.setHours(0,0,0,0);const _hc=f108Btn()+hcCar
  <div class="score"><div><b>${tm}${age?` / ${age}`:''}</b><span>ఈ రోజు నిమిషాలు</span></div><div><b>${streak} రోజులు</b><span>Streak 🔥</span></div><div><b>${my.toLocaleString('en-IN')}</b><span>నా మొత్తం నిమిషాలు</span></div><div><b>${dn} / ${Math.max(0,cur-(W.j||1)+1)}</b><span>ధ్యానం చేసిన రోజులు</span></div><div><b>${hit}</b><span>Target చేరిన రోజులు</span></div><div><b>${best}</b><span>అత్యధికం (ఒక రోజు)</span></div></div>
  <h3 class="m" style="margin:14px 0 6px;font-size:15px">నా BMVS రోజులు</h3><div style="display:flex;flex-wrap:wrap;gap:5px">${dots}</div>
  <p class="mut" style="margin:8px 0 0">బంగారం = Target చేరింది · నీలం = ధ్యానం చేశారు · బూడిద = చేయలేదు. Today tab లో Meditation box లో కూడా నిమిషాలు మార్చవచ్చు.</p></div>`;
- return banner()+_hc+MMC+ind+col}
+ return banner()+_hc+MMC+ind+col+MNOTE}
+const MNOTE=`<div class="card" style="border:2px dashed var(--bmvs-gold)"><h3 class="m" style="margin-top:0">📝 Note: మీ ధ్యానం ధ్యాన శిఖరం లో లెక్కకు రావాలంటే</h3><ol style="margin:0;padding-left:20px;line-height:1.6">
+<li>Login అయి, My Profile సెట్ చేసి ఉండాలి.</li>
+<li>ధ్యానం మొదలుపెట్టే ముందు ఈ tab లో <b>▶ Start meditation</b> నొక్కండి. Timer నడుస్తున్న ప్రతి second లెక్కకు వస్తుంది.</li>
+<li>Phone lock చేసినా, వేరే app తెరిచినా timer ఆగదు, లెక్క పోదు. ప్రతి 5 నిమిషాలకు ఒకసారి, app మూసినప్పుడు కూడా save అవుతుంది.</li>
+<li>పూర్తయ్యాక app తెరిచి <b>■ End meditation</b> నొక్కండి. నిమిషం కంటే తక్కువ seconds కూడా దాచి ఉంచి తర్వాత కలుపుతుంది.</li>
+<li>YouTube (Om / Money Meditation) లేదా Zoom session లో ధ్యానం చేస్తే: ముందే ఇక్కడ timer Start చేసి, తర్వాత video / Zoom తెరవండి.</li>
+<li>Timer లేకుండా చేస్తే (ఎక్కడ చేసినా): <b>✅ Habit Tracker</b> tab లో Meditation box లో ఆ రోజు నిమిషాలు రాయండి. అవి కూడా లెక్కకు వస్తాయి.</li>
+<li>Internet లేకపోయినా పర్వాలేదు, internet వచ్చాక save అవుతుంది.</li></ol>
+<p class="mut" style="margin:8px 0 0;font-size:13px">Founder 108 గంటల Challenge, Members గంటల Challenge, ధ్యాన శిఖరం అన్నీ ఇదే లెక్క నుంచి వస్తాయి.</p></div>`;
 const MMV='https://youtu.be/CCH0ajiRoYs';
 const MMV2='https://youtu.be/ijfLsKg8jFY';
 const MMV3='https://youtu.be/cFZajvA83DA';
@@ -734,6 +743,14 @@ const APPURL='https://www.bmvsacademy.com/app/';
 const mobOf=id=>String((VI[id]||{}).mob||'').replace(/\D/g,'').slice(-10);
 const cB=(ph,nm,msg)=>{ph=String(ph||'').replace(/\D/g,'').slice(-10);if(ph.length!==10)return'<span class="mut" style="font-size:12px">📵 phone లేదు</span>';const t=encodeURIComponent(msg||`🙏 నమస్తే ${nm||''} గారు, BMVS నుండి పవన్ చారి. `);return`<span class="cb"><a href="tel:+91${ph}" aria-label="Call ${esc(nm||'')}">📞 Call</a><a class="w" href="https://wa.me/91${ph}?text=${t}" target="_blank" rel="noopener" aria-label="WhatsApp message">💬 WhatsApp</a><a class="w" href="https://wa.me/91${ph}" target="_blank" rel="noopener" title="Chat తెరుచుకుంటుంది — పైన 📞 నొక్కండి" aria-label="WhatsApp call">🟢 WA Call</a></span>`};
 let MD=0,MSEL=11,MLAST=null;try{MD=+localStorage.getItem('bmvs_md')||0}catch(_){}
+let MCK=null;try{MCK=+localStorage.getItem('bmvs_mck')||null}catch(_){}
+/* ప్రతి second లెక్క: last checkpoint నుంచి ఇప్పటి వరకు seconds ని ఈ రోజు ధ్యానం లో కలుపుతుంది; 60 కంటే తక్కువ seconds W.mcs లో carry */
+function medCredit(force,end){if(!MT||!W||!W.start)return 0;let e=end||Date.now();if(MD)e=Math.min(e,MT+MD*60000);const from=Math.max(MCK||MT,MT),sec=Math.floor((e-from)/1000);if(sec<=0)return 0;
+ const cur=dayNo(W.start);if(cur<1||state!=='ok'||!writable)return 0;const tot=(+W.mcs||0)+sec,m=Math.floor(tot/60);W.mcs=tot%60;if(m){const x=day(cur);x.med=String((+x.med||0)+m)}
+ MCK=from+sec*1000;try{localStorage.setItem('bmvs_mck',MCK)}catch(_){}if(m||force){queue();if(force&&typeof flush==='function')try{flush()}catch(_){}}return sec}
+setInterval(()=>{if(MT&&Date.now()-Math.max(MCK||MT,MT)>=300000)medCredit()},15000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&MT)medCredit(true)});
+window.addEventListener('pagehide',()=>{if(MT)medCredit(true)});
 let ACX=null;const acx=()=>{try{if(!ACX)ACX=new (window.AudioContext||window.webkitAudioContext)();if(ACX.state==='suspended')ACX.resume();return ACX}catch(_){return null}};
 function gong(a,t0,base,vol){const P=[[1,1,9],[2.76,.55,6],[5.4,.32,4],[8.93,.18,2.6],[13.34,.1,1.8],[1.003,.7,9]];const out=a.createGain();out.gain.value=vol;out.connect(a.destination);
  P.forEach(([r,amp,dec])=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=base*r;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(amp,t0+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+dec);o.connect(g).connect(out);o.start(t0);o.stop(t0+dec+.1)});
@@ -781,11 +798,11 @@ function cdTick(){const e=document.getElementById('cd');if(!e)return;const now=D
  const h=`<div class="cdlist">${up.map(c=>cdBox(c,now)).join('')}</div>`;if(CDH!==h){CDH=h;e.innerHTML=h}try{cdTimers(e,now)}catch(_){}}
 cdTick();setInterval(cdTick,1000);
 
-function mzFinish(mins){const m=Math.max(1,mins||Math.round((Date.now()-MT)/60000)),cur=dayNo(W.start);MT=null;MD=0;try{localStorage.removeItem('bmvs_mt');localStorage.removeItem('bmvs_md')}catch(_){}
- if(cur>=1){const x=day(cur);x.med=String((+x.med||0)+m);queue()}bell(528,3);
+function mzFinish(mins){const end=mins&&MT?MT+mins*60000:Date.now();medCredit(true,end);const ss=Math.max(0,Math.floor((end-MT)/1000)),m=Math.max(1,Math.round(ss/60)),mmss=Math.floor(ss/60)+' నిమిషాలు'+(ss%60?' '+(ss%60)+' సెకన్లు':'');MT=null;MCK=null;MD=0;try{localStorage.removeItem('bmvs_mt');localStorage.removeItem('bmvs_md');localStorage.removeItem('bmvs_mck')}catch(_){}
+ bell(528,3);
  const st=myStreak(),tot=allMin(),badge=[3,7,11,21,41].includes(st)?`<div class="lv" style="margin-top:8px">🏅 ${st} రోజుల Streak Badge!</div>`:'';MLAST={m,st,line:dayLine()};
- const z=mzEl();z.innerHTML=`${mzHead}<div><div style="font-size:52px">🙏</div><h2 class="m" style="margin:4px 0;color:#fff;font-size:26px">ధ్యానం పూర్తి</h2><div style="font:800 40px Montserrat;color:var(--bmvs-gold)">+${m} నిమిషాలు</div><div style="font:700 18px Montserrat;margin-top:6px">🔥 ${st} రోజుల Streak</div>${badge}
- <p style="margin:14px auto 0;max-width:420px;font-size:15px">BMVS సామూహిక ధ్యాన శిఖరానికి మీ ${m} నిమిషాలు చేరాయి.<br>ఇప్పుడు మొత్తం: <b style="color:var(--bmvs-gold)">${tot.toLocaleString('en-IN')}</b> నిమిషాలు</p></div>
+ const z=mzEl();z.innerHTML=`${mzHead}<div><div style="font-size:52px">🙏</div><h2 class="m" style="margin:4px 0;color:#fff;font-size:26px">ధ్యానం పూర్తి</h2><div style="font:800 34px Montserrat;color:var(--bmvs-gold)">+${mmss}</div><div style="font:700 18px Montserrat;margin-top:6px">🔥 ${st} రోజుల Streak</div>${badge}
+ <p style="margin:14px auto 0;max-width:420px;font-size:15px">BMVS సామూహిక ధ్యాన శిఖరానికి మీ ${mmss} చేరాయి.<br>ఇప్పుడు మొత్తం: <b style="color:var(--bmvs-gold)">${tot.toLocaleString('en-IN')}</b> నిమిషాలు</p></div>
  <p style="max-width:440px;font-size:17px;line-height:1.55;color:var(--bmvs-gold);margin:0">"${esc(MLAST.line)}"</p>
  <div style="display:grid;gap:8px;justify-items:center;width:100%;max-width:340px"><button class="btn" id="mzcard" style="width:100%">📤 Share my meditation card</button><a class="btn" id="mzwa" style="width:100%;background:#1f9d55" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn g" id="mzx" style="width:100%">Close</button></div>`;
  $('#mzwa').href='https://wa.me/?text='+encodeURIComponent(`🧘 ఈ రోజు ${m} నిమిషాలు ధ్యానం చేశాను — 🔥 ${st} రోజుల streak\n\n"${MLAST.line}"\n\nBMVS సామూహిక ధ్యానంలో మీరూ చేరండి 👇\n${APPURL}\n\n#BMVS #KeepTheFireWithinYouAlive`);
@@ -816,7 +833,7 @@ async function mzCard(){const b=$('#mzcard');if(b){b.disabled=true;b.textContent
  }catch(x){if(x?.name!=='AbortError')alert('Card share కాలేదు. మళ్ళీ ప్రయత్నించండి.')}
  if(b){b.disabled=false;b.textContent='📤 Share my meditation card'}}
 document.addEventListener('click',e=>{if(e.target.id==='belltest'){bell(432,1);return}const t=e.target.closest('[data-msel]');if(t){MSEL=+t.dataset.msel;render();return}const id=e.target.id;
- if(id==='mstart'){MT=Date.now();MD=MSEL;try{localStorage.setItem('bmvs_mt',MT);localStorage.setItem('bmvs_md',MD)}catch(_){}bell(432,1);mzRun()}
+ if(id==='mstart'){MT=Date.now();MCK=MT;MD=MSEL;try{localStorage.setItem('bmvs_mt',MT);localStorage.setItem('bmvs_md',MD);localStorage.setItem('bmvs_mck',MCK)}catch(_){}bell(432,1);mzRun()}
  else if(id==='mresume'){mzRun()}
  else if(id==='mzend'&&MT){mzFinish(0)}
  else if(id==='mzcard'){mzCard()}
