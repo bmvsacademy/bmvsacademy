@@ -263,7 +263,7 @@ function banner(){if(state==='ok'&&writable)return'';if(state==='wait')return'<d
 
 const tm12=t=>{if(!/^\d{2}:\d{2}$/.test(t||''))return'';let[h,m]=t.split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+String(m).padStart(2,'0')+' '+ap};
 function gcalUrl(t,h1,m1,h2,m2,det){const d=new Date(Date.now()+19800000+864e5),y=d.getUTCFullYear(),mo=String(d.getUTCMonth()+1).padStart(2,'0'),da=String(d.getUTCDate()).padStart(2,'0'),p=n=>String(n).padStart(2,'0'),D=y+mo+da;return'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(t)+'&dates='+D+'T'+p(h1)+p(m1)+'00/'+D+'T'+p(h2)+p(m2)+'00&ctz=Asia/Kolkata&recur='+encodeURIComponent('RRULE:FREQ=DAILY')+'&details='+encodeURIComponent(det+'\nhttps://www.bmvsacademy.com/app/')}
-function gcalCard(){const B=(t,u)=>`<a class="btn g" href="${u}" target="_blank" rel="noopener" style="flex:1;min-width:140px">${t}</a>`;return`<div class="card"><h3 class="m" style="margin-top:0">📅 Google Calendar reminders: రోజూ 7 AM, 7 PM, 10 PM</h3><p class="mut" style="margin:0 0 8px;font-size:13px">ఒక్కసారి మూడు buttons నొక్కి ప్రతిదానిలో Save నొక్కండి చాలు. ఆ తర్వాత Google Calendar రోజూ ఆ సమయాలకు దానంతట అదే గుర్తు చేస్తుంది. App మీ calendar ని చూడదు.</p><div style="display:flex;gap:6px;flex-wrap:wrap">${B('🌅 MOS · 7:00 AM',gcalUrl('BMVS MOS – 7:00 AM',7,0,7,15,'Morning Operating System habits app లో tick చేయండి.'))}${B('☀️ DOS · 7:00 PM',gcalUrl('BMVS DOS – 7:00 PM',19,0,19,15,'Day Operating System habits app లో tick చేయండి.'))}${B('🌙 NOS · 10:00 PM',gcalUrl('BMVS NOS – 10:00 PM · Report Submit',22,0,22,15,'Night Operating System habits tick చేసి Daily Report Submit చేయండి.'))}</div></div>`}
+function gcalCard(){const B=(t,u)=>`<a class="btn g" href="${u}" target="_blank" rel="noopener" style="flex:1;min-width:140px">${t}</a>`;return`<div class="card" id="gcal"><h3 class="m" style="margin-top:0">📅 Google Calendar reminders: రోజూ 7 AM, 7 PM, 10 PM</h3><p class="mut" style="margin:0 0 8px;font-size:13px">ఒక్కసారి మూడు buttons నొక్కి ప్రతిదానిలో Save నొక్కండి చాలు. ఆ తర్వాత Google Calendar రోజూ ఆ సమయాలకు దానంతట అదే గుర్తు చేస్తుంది. App మీ calendar ని చూడదు.</p><div style="display:flex;gap:6px;flex-wrap:wrap">${B('🌅 MOS · 7:00 AM',gcalUrl('BMVS MOS – 7:00 AM',7,0,7,15,'Morning Operating System habits app లో tick చేయండి.'))}${B('☀️ DOS · 7:00 PM',gcalUrl('BMVS DOS – 7:00 PM',19,0,19,15,'Day Operating System habits app లో tick చేయండి.'))}${B('🌙 NOS · 10:00 PM',gcalUrl('BMVS NOS – 10:00 PM · Report Submit',22,0,22,15,'Night Operating System habits tick చేసి Daily Report Submit చేయండి.'))}</div></div>`}
 let HSOPEN=false;/* 22 Dec: Pavan - habit times + own habits (stored only on the member's own record; BMVS score unchanged) */
 function myHabCard(n,x){const L=(Array.isArray(W.ch)?W.ch:[]).slice().sort((a,b)=>(a.tm||'99').localeCompare(b.tm||'99')),c=x.c||{},dn=L.filter(h=>c[h.id]).length,ht=W.ht||{};
  return`<div class="card" id="myhab"><div class="grp"><h3><span>⭐ నా సొంత Habits</span><span class="mut">${dn}/${L.length}</span></h3>${L.length?L.map(h=>`<label class="hb DOS ${c[h.id]?'done':''}"><input type="checkbox" data-ch="${esc(h.id)}" ${c[h.id]?'checked':''} ${x.na?'disabled':''}><span class="n">${esc(h.t)}${h.tm?`<small>⏰ ${tm12(h.tm)}</small>`:''}</span></label>`).join(''):'<p class="mut" style="margin:4px 0">మీకు కావలసిన habits క్రింద రాసి ➕ నొక్కండి (ఉదా: Walking 6 AM, Book reading 9 PM).</p>'}</div>
@@ -398,24 +398,60 @@ document.addEventListener('click',async e=>{const c=e.target.closest&&e.target.c
  if(e.target.id==='rcAdd'&&owner&&db){const g=i=>(document.getElementById(i).value||'').trim();const r={date:g('rcDate'),time:g('rcTime'),title:g('rcTitle'),url:g('rcUrl'),pw:g('rcPw'),free:document.getElementById('rcFree').checked};const m=document.getElementById('rcMsg');if(!/^https:\/\/[^\s]+$/.test(r.url)||!r.date){m.textContent='Date, https:// link రెండూ అవసరం.';return}try{const it=[...RECDB.filter(x=>x.url!==r.url),r];await db.doc('config/rec').set({items:it});RECDB=it;render()}catch(_){m.textContent='Save కాలేదు, మళ్ళీ ప్రయత్నించండి.'}return}
  const d=e.target.closest&&e.target.closest('[data-rcdel]');if(d&&owner&&db){if(!(await ask('ఈ recording ని list నుండి తీసేయాలా?')))return;const it=RECDB.filter(x=>x.url!==d.dataset.rcdel);try{await db.doc('config/rec').set({items:it});RECDB=it;render()}catch(_){}}});
 /* 22 Dec: Pavan - keyword search over what the app already has loaded (no extra reads) */
-function findIdx(){const o=[],T=(t,s,go,x)=>o.push({t:String(t||''),s:String(s||''),go,x:x||''});
+function findIdx(){const o=[],T=(t,s,go,x,a,k)=>o.push({t:String(t||''),s:String(s||''),go,x:x||'',a:a||'',k:k||''});
  const TA={ven:'హోమ్',today:'అలవాట్లు',post:'పోస్టర్లు',med:'ధ్యానం',lib:'అధ్యాయాలు',rec:'రికార్డింగ్స్',pay:'చెల్లింపు',me:'వారియర్ ID',grow:'ఎదుగుదల',spk:'వక్తలు',new:'కొత్తవి'};document.querySelectorAll('#nav button').forEach(b=>{if(b.dataset.v!=='find')T(b.textContent,'Tab'+(TA[b.dataset.v]?' · '+TA[b.dataset.v]:''),b.dataset.v)});
  H.forEach((h,i)=>T((i+1)+'. '+h[1],(GN[h[0]]||h[0])+(h[2]?' · '+h[2]:''),'today'));
  ((W&&Array.isArray(W.ch))?W.ch:[]).forEach(h=>T('⭐ '+h.t,'నా సొంత Habit'+(h.tm?' · '+tm12(h.tm):''),'today'));
  try{recAll().forEach(r=>T('🎥 '+(r.title||'Recording'),r.date+' · Recordings','rec',r.url))}catch(_){}
  (Array.isArray(PST)?PST:[]).forEach(g=>(g.items||[]).forEach(it=>T('🖼 '+(it.title||it.file),(g.label||g.date||'')+' · Posters','post')));
  (CH||[]).forEach(c=>T('📚 Day '+c[0]+' · '+c[1],'Chapters','lib'));
- [['ధ్యాన గంటల Challenge 108 hours meditation','Today / ధ్యానం','med'],['Razorpay payment చెల్లింపు ₹99 ₹999 Founding Membership','చెల్లింపు','pay'],['Daily Report Submit','Habit Tracker','today'],['Google Calendar reminders MOS DOS NOS','Habit Tracker','today'],['Warrior ID card certificate','Warrior ID','me'],['Zoom 8 PM session link','Home','ven']].forEach(a=>T(a[0],a[1],a[2]));
+ FEAT.forEach(a=>{if(a[4]&&!owner)return;T(a[0],a[1],a[2],'',a[3],a[5])});
  return o}
+/* 22 Dec: ప్రతి feature కి keywords (English, తెలుగు, తప్పు spellings). [title, where, view, anchor id, founderOnly, keywords] */
+const FEAT=[
+['📅 Google Calendar reminders (7 AM, 7 PM, 10 PM)','Habit Tracker','today','gcal',0,'google calendar calender calander kalendar క్యాలెండర్ కేలండర్ గూగుల్ reminder remainder reminders alarm alert గుర్తు రిమైండర్ notification నోటిఫికేషన్ mos dos nos time'],
+['✅ Daily Report Submit','Habit Tracker','today','rsub',0,'daily report submit రిపోర్ట్ సబ్మిట్ నివేదిక report send'],
+['⭐ నా సొంత Habits (custom habits)','Habit Tracker','today','chN',0,'custom own my habits సొంత అలవాట్లు habit add new కొత్త habit జోడించు'],
+['⚙️ Habit times (సమయాలు)','Habit Tracker','today','hsTog',0,'habit time times సమయం సమయాలు టైమ్ timing schedule'],
+['🧘 Meditation timer (ధ్యానం Timer)','Meditation','med','mstart',0,'meditation timer dhyanam dyanam dhyaanam ధ్యానం టైమర్ start meditate ధ్యాన'],
+['🏔 ధ్యాన శిఖరం (collective meditation peak)','Meditation','med','',0,'peak shikharam sikharam శిఖరం సామూహిక collective total minutes నిమిషాలు'],
+['📝 ధ్యానం Note: ఎలా చేస్తే లెక్కకు వస్తుంది','Meditation','med','',0,'note count counting లెక్క youtube zoom how instructions సూచనలు'],
+['🧘 ధ్యాన గంటల Challenge (108 / 41 / 30 / 21 / 11 hours)','Habit Tracker / Meditation','med','',0,'challenge hours 108 41 30 21 11 గంటలు ఛాలెంజ్ చాలెంజ్ meditation hours'],
+['👑 Founder 108 Hours Challenge','Founder','f108','',1,'founder 108 hours challenge ఫౌండర్ గంటలు'],
+['🔔 Bell sound · 🕉️ Om Meditation · 💰 Money Meditation','Meditation','med','',0,'bell gong గంట om ఓం money మనీ mantra మంత్ర youtube video'],
+['📤 Share my meditation card','Meditation','med','',0,'share card షేర్ కార్డ్ whatsapp status'],
+['💳 Payments: Razorpay ₹99, ₹999, PhonePe, UPI','Payments','pay','',0,'payment payments pay razorpay phonepe gpay paytm upi fees fee ₹99 99 ₹999 999 membership సభ్యత్వం చెల్లింపు చెల్లించు డబ్బు money utr founding'],
+['🖼 Posters','Posters','post','',0,'poster posters పోస్టర్ పోస్టర్లు image'],
+['🎥 Recordings (8 PM sessions)','Recordings','rec','',0,'recording recordings రికార్డింగ్ రికార్డింగ్స్ video videos zoom recording session'],
+['🔗 Zoom 8 PM session link','Home','ven','',0,'zoom జూమ్ meeting మీటింగ్ link లింక్ 8 pm 4 am session join'],
+['📚 Daily Chapters & Slides','Chapters','lib','',0,'chapter chapters slides అధ్యాయం స్లైడ్స్ book పుస్తకం'],
+['🪪 Warrior ID card','Warrior ID','me','',0,'warrior id card ఐడి కార్డ్ profile ప్రొఫైల్ photo ఫోటో name పేరు'],
+['🎓 Certificate','Warrior ID','me','',0,'certificate సర్టిఫికేట్ సర్టిఫికెట్ download'],
+['🤝 Refer (Invite friends)','Warrior ID','me','',0,'refer referral invite ఆహ్వానం రెఫర్ friends స్నేహితులు'],
+['🖼 My 8 Gratitudes — A3 Poster','Growth','grow','',0,'gratitude gratitudes కృతజ్ఞతలు 8 a3 poster mirror'],
+['🪜 Vision Ladder · 🌱 Growth','Growth','grow','',0,'vision ladder growth ఎదుగుదల విజన్ goals లక్ష్యాలు'],
+['🏆 Warriors board','Warriors','board','',0,'warriors board leaderboard వారియర్స్ ranking ర్యాంక్ members సభ్యులు'],
+['📊 Habit Grid','Habit Grid','grid','',0,'grid habit grid గ్రిడ్ progress'],
+['🗳 Offline meeting poll','Offline','poll','',0,'offline poll ఆఫ్‌లైన్ meeting vote ఓటు'],
+['🎤 Speakers','Speakers','spk','',0,'speaker speakers వక్తలు guest గెస్ట్ register'],
+["🆕 What's new",'What\'s new','new','',0,'whats new updates అప్‌డేట్స్ కొత్తవి changes మార్పులు'],
+['🔑 Give / remove access','Founder','founder','',1,'access యాక్సెస్ give remove verify payments founder'],
+['📥 Download all data to Excel (backup)','Founder','founder','',1,'excel backup download data csv బ్యాకప్'],
+['🚀 BMVS Groups CRM','Founder','founder','',1,'crm groups leads follow up'],
+['📋 Daily Report list (who submitted)','Founder','founder','',1,'report list submitted submit founder రిపోర్ట్'],
+['🔁 Old app members (పాత app నుండి members)','Founder','founder','',1,'old app migrate migration legacy పాత app members import backup json']];
+const lev=(a,b)=>{if(Math.abs(a.length-b.length)>2)return 9;const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]};
+function fMatch(w,h,toks){if(h.includes(w))return true;if(w.length<4)return false;const lim=w.length>=7?2:1;return toks.some(t=>t.length>=3&&(lev(w,t)<=lim||(t.length>w.length&&lev(w,t.slice(0,w.length))<=lim)))}
 function findRun(){const q=(($('#tq')||{}).value||'').toLowerCase().trim(),box=$('#fres');if(!box)return;if(!q){box.innerHTML='<p class="mut">పదం type చేయండి: ఉదా. meditation, ధ్యానం, Day 39, Zoom, payment.</p>';return}
- const ws=q.split(/\s+/).filter(Boolean),R=findIdx().filter(r=>{const h=(r.t+' '+r.s).toLowerCase();return ws.every(w=>h.includes(w))}).slice(0,40);
- box.innerHTML=R.length?R.map(r=>`<div style="display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><div style="min-width:0"><b style="display:block">${esc(r.t)}</b><span class="mut" style="font-size:12px">${esc(r.s)}</span></div>${r.x?`<a class="btn g" href="${esc(r.x)}" target="_blank" rel="noopener" style="flex:none">▶</a>`:`<button class="btn g" type="button" data-go="${esc(r.go)}" style="flex:none">Open</button>`}</div>`).join(''):'<p class="mut">ఏమీ దొరకలేదు. వేరే పదం ప్రయత్నించండి.</p>'}
+ const ws=q.split(/\s+/).filter(Boolean),R=findIdx().map(r=>{const h=(r.t+' '+r.s+' '+r.k).toLowerCase(),toks=h.split(/[^a-z0-9\u0c00-\u0c7f₹]+/).filter(Boolean),n=ws.filter(w=>fMatch(w,h,toks)).length;return{r,n,f:!!r.k}}).filter(o=>o.n===ws.length||(o.f&&o.n>0&&o.n>=Math.ceil(ws.length/2))).sort((a,b)=>(b.n-a.n)||(b.f-a.f)).map(o=>o.r).slice(0,40);
+ box.innerHTML=R.length?R.map(r=>`<div style="display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><div style="min-width:0"><b style="display:block">${esc(r.t)}</b><span class="mut" style="font-size:12px">${esc(r.s)}</span></div>${r.x?`<a class="btn g" href="${esc(r.x)}" target="_blank" rel="noopener" style="flex:none">▶</a>`:`<button class="btn g" type="button" data-go="${esc(r.go)}"${r.a?` data-anc="${esc(r.a)}"`:''} style="flex:none">Open</button>`}</div>`).join(''):'<p class="mut">ఏమీ దొరకలేదు. వేరే పదం ప్రయత్నించండి.</p>'}
 /* 22 Dec: Pavan - What's new list, from data/whatsnew.json (newest first); a dot until opened */
 let WN=null;function wnLoad(){fetch('data/whatsnew.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{WN=Array.isArray(j)?j:[];wnDot();if(view==='new')render()}).catch(()=>{WN=WN||[]})}
 function wnDot(){const b=document.getElementById('wnBtn');if(!b||!WN||!WN.length)return;let seen='';try{seen=localStorage.getItem('bmvs_wn')||''}catch(_){}b.innerHTML="🆕 What's new"+(WN[0].d>seen?' <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#d62828;vertical-align:middle"></span>':'')}
 function vNew(){if(WN===null){wnLoad();return'<div class="card mut">లోడ్ అవుతోంది…</div>'}if(WN.length){try{localStorage.setItem('bmvs_wn',WN[0].d)}catch(_){}setTimeout(wnDot,0)}
  return'<div class="card"><h2 class="m" style="margin:0 0 8px;font-size:20px">🆕 What\'s new · App లో కొత్తవి</h2>'+(WN.length?WN.map(g=>`<div style="margin:10px 0"><b style="color:var(--gold2)">${esc(g.t||g.d)}</b><ul style="margin:6px 0 0;padding-left:20px">${(g.items||[]).map(i=>`<li style="margin:4px 0">${esc(i)}</li>`).join('')}</ul></div>`).join(''):'<p class="mut">ఇంకా ఏమీ లేదు.</p>')+'</div>'}
 setTimeout(wnLoad,1500);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-anc]');if(!b)return;const id=b.dataset.anc;let n=0;const t=setInterval(()=>{const el=document.getElementById(id);if(el||++n>15){clearInterval(t);if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'center'})}},200)});
 function vFind(){if(PST===null||PST===undefined){try{fetch('posters/posters.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{PST=j;findRun()}).catch(()=>{})}catch(_){}}
  if(RECF===null){RECF=[];fetch('recordings/recordings.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{RECF=Array.isArray(j)?j:[];findRun()}).catch(()=>{})}
  setTimeout(findRun,0);return`<div class="card"><h2 class="m" style="margin:0 0 8px;font-size:20px">🔍 Search</h2><div id="fres"></div></div>`}
