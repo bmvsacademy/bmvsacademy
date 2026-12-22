@@ -3,7 +3,7 @@
   "d": "2026-12-22",
   "t": "22 Dec 2026",
   "items": [
-   "🔘 అన్ని buttons ఇప్పుడు స్పష్టంగా buttons లాగా కనిపిస్తాయి: gold అంచు, నీడ (shadow), ప్రతి button పక్కన 👆 నొక్కండి గుర్తు. ఉదా: Set / change habit times, MOS · DOS · NOS Calendar buttons",
+   "🔘 అన్ని buttons ఇప్పుడు స్పష్టంగా buttons లాగా కనిపిస్తాయి: ప్రతి button కి gold outline, నీడ (shadow), పక్కన 👆 నొక్కండి గుర్తు. Tabs కి కూడా outline. ఉదా: Set / change habit times, MOS · DOS · NOS Calendar buttons",
    "🔍 Search మెరుగు: \"google calendar\", \"క్యాలెండర్\", \"reminder\" లాంటి పదాలతో (spelling కొంచెం తప్పినా) ప్రతి feature దొరుకుతుంది. Open నొక్కితే నేరుగా ఆ card దగ్గరికి వెళ్తుంది",
    "⚠️ ధ్యానం tab Note లో: YouTube link మాత్రమే నొక్కితే లెక్కకు రాదు. ముందు ▶ Start meditation, తర్వాత video, చివర ■ End meditation",
    "⏱ ధ్యానం tab timer లో ప్రతి second ధ్యాన శిఖరం లో లెక్కకు వస్తుంది. Phone lock చేసినా, app మూసినా save అవుతుంది (ప్రతి 5 నిమిషాలకు ఒకసారి కూడా)",
