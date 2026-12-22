@@ -324,7 +324,7 @@ document.addEventListener('change',e=>{if(e.target.id!=='pph'||!e.target.files||
 const fmtD=x=>{const p=String(x||'').split('-');return p.length===3?(+p[2])+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+p[1]-1]+' '+p[0]:''};
 /* Permanent Warrior ID: BMVS-W0001... numbered by joining date, never changed or reused. Given by the founder's app to every member (access or verified payment). */
 async function ensureWid(){if(!owner||!db||!WIDL||WIDB||!WARL||ACC===null)return;const f={};Object.entries(PAYOK).forEach(([k,v])=>{if(!v)return;const i=k.lastIndexOf('_'),u=k.slice(0,i),at=+k.slice(i+1)||0;if(u&&(!(u in f)||at<f[u]))f[u]=at});
- const mem=new Set([...Object.keys(ACC||{}).filter(u=>(ACC||{})[u]),...Object.keys(f)]);mem.delete(me);for(const u of [...mem])if((window.BMVS_TIERS||{})[u]==='ori')mem.delete(u);
+ const mem=new Set([...Object.keys(ACC||{}).filter(u=>(ACC||{})[u]),...Object.keys(f)]);mem.delete(me);/* 22 Dec: Pavan - ₹99 కట్టిన ప్రతి ఒక్కరికీ Warrior ID (ori tier కూడా) */
  const jd=u=>{const w=ALL[u]||{},c=[];if(w.s41)c.push(w.s41);if(w.j)c.push(ymd(new Date(pd(ESTD).getTime()+(w.j-1)*864e5+432e5)));if(f[u])c.push(ymd(new Date(f[u])));return c.length?c.sort()[0]:ymd(new Date())};
  const miss=[...mem].filter(u=>!WID[u]&&ALL[u]&&ALL[u].name).map(u=>({u,d:jd(u),p:f[u]||9e15})).sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:(x.p-y.p)||String(ALL[x.u].name).toLowerCase().localeCompare(String(ALL[y.u].name).toLowerCase()));
  const dfix=Object.keys(WID).filter(u=>!WIDD[u]);if(!miss.length&&!dfix.length)return;
