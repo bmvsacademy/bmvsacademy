@@ -575,7 +575,7 @@ const VEN=[
 ['cl','Royal Glow Cleaning Services','నడుస్తోంది','Residential, toilet, full house deep cleaning'],
 ['tgs','Telangana Graduate Snacks','Mar 2027 పునఃప్రారంభం','Snacks — పాత customers తో మళ్ళీ'],
 ['mf','Troubleshooter Millet Foods','Jan 2027 ప్రారంభం','జొన్న, సజ్జ, రాగి, కొర్ర — millet food products'],
-['veg','Akshaya Pathra Vegetable Marts','Apr 2027 ప్రారంభం','తాజా కూరగాయల marts'],
+['veg','BMVS Fresh Mart','Apr 2027 ప్రారంభం','తాజా కూరగాయల marts'],
 ['farm','Agriculture Farms','Jun 2027 ప్రారంభం','వ్యవసాయం — Vegetables, Millet Foods కి supply'],
 ['rg','Rooftop Gardens','May 2027 ప్రారంభం','ఇంటి పైకప్పు తోటల setup & maintenance'],
 ['tech','Technology & Digital Services','త్వరలో','Websites, Apps, CRM, AI Automation — మీ business కి digital system']];
@@ -583,7 +583,7 @@ const GRP=[
 ['01','🎓','Education, Leadership & Transformation',['BMVS Academy','Coaching','NLP','Leadership Development'],['bmvs']],
 ['02','🏗️','Real Estate, Construction & Infrastructure',['BMVS Real Estate','High Value Renovations & Constructions'],['re','rc']],
 ['03','🛡️','Waterproofing & Facility Management',['RP Waterproofing Experts','Expert Waterproofing Services','Royal Glow Cleaning Services'],['rpw','wp','cl']],
-['04','🌾','Food, Agriculture & Retail',['Telangana Graduate Snacks','Troubleshooter Millet Foods','Akshaya Pathra Vegetable Marts','Agriculture Farms','Rooftop Gardens'],['tgs','mf','veg','farm','rg']],
+['04','🌾','Food, Agriculture & Retail',['Telangana Graduate Snacks','Troubleshooter Millet Foods','BMVS Fresh Mart','Agriculture Farms','Rooftop Gardens'],['tgs','mf','veg','farm','rg']],
 ['05','💻','Technology, AI & Digital Innovation',['Websites','Apps','CRM','AI Automation','Digital Solutions'],['tech']]];
 const ROLES=['Team member గా పని చేస్తాను','Venture owner / నడిపిస్తాను','Customer గా కొంటాను','Customers ని refer చేస్తాను'];
 function vVen(){const mine=VI[me]||{},can=state==='ok'&&writable&&!!me,refs=(VR[me]?.list)||[];
@@ -1260,7 +1260,7 @@ function vCore(){const t=new Date();t.setHours(0,0,0,0);const dn=Math.max(1,Math
   fl=`<div class="card"><h3 class="m" style="margin-top:0">👑 Founder · Core Committee list (${Object.keys(CORE_WID).length})</h3><p class="mut" style="margin:0 0 6px;font-size:13px">Zoom attendance 1 Oct – 21 Dec లో 41+ రోజులు హాజరైన Warriors.</p>${rows}</div>`}
  return`<div class="card" style="border:3px solid var(--bmvs-gold);text-align:center"><img src="assets/core-committee.png" alt="BMVS Core Committee" style="width:min(320px,80%);display:block;margin:0 auto 6px">${body}<p style="font:800 16px Montserrat;color:var(--gold2);margin:12px 0 0">Discipline Decides Destiny</p></div>${rank}${fl}`}
 /* 22 Dec: Pavan - All Services Under One Roof: customers + technicians. Booking / technician form -> BMVS CRM (website form hook), WhatsApp to Founder */
-const SVC=[['wp','🛡️','Waterproofing','Terrace, bathroom, walls · Expert Waterproofing Services',1],['cl','✨','Royal Glow Cleaning','Residential, toilet, full house deep cleaning',1],['rc','🏗️','Renovations & Construction','Renovation, Kerala model roofing, farm houses',0],['re','🏠','Real Estate','Plots, houses · Pavan Chary Real Estate',0],['tgs','🍪','Telangana Graduate Snacks','Snacks orders',0],['mf','🌾','Troubleshooter Millet Foods','Millet foods',0],['veg','🥬','Akshaya Pathra Vegetable Marts','Vegetables',0],['ins','🛡','Insurance','Life, health, vehicle insurance',0]];
+const SVC=[['wp','🛡️','Waterproofing','Terrace, bathroom, walls · Expert Waterproofing Services',1],['cl','✨','Royal Glow Cleaning','Residential, toilet, full house deep cleaning',1],['rc','🏗️','Renovations & Construction','Renovation, Kerala model roofing, farm houses',0],['re','🏠','Real Estate','Plots, houses · Pavan Chary Real Estate',0],['tgs','🍪','Telangana Graduate Snacks','Snacks orders',0],['mf','🌾','Troubleshooter Millet Foods','Millet foods',0],['veg','🥬','BMVS Fresh Mart','Vegetables',0],['ins','🛡','Insurance','Life, health, vehicle insurance',0]];
 let SVCSEL='',SVCMODE='';
 function vSvc(){let em='';try{em=(firebase.auth().currentUser||{}).email||''}catch(_){}const mem=hasAcc()===true,sel=SVC.find(x=>x[0]===SVCSEL);
  const tiles=SVC.map(x=>`<button class="btn" data-svc="${x[0]}" style="display:grid;gap:2px;min-height:96px;text-align:center;${x[4]?'':'opacity:.85'}"><span style="font-size:26px">${x[1]}</span><b style="font-size:14px">${x[2]}</b><span style="font-size:11px;font-weight:600">${x[4]?'Book now':'Coming soon · Enquire'}</span></button>`).join('');
