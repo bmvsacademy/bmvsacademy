@@ -3,6 +3,7 @@
   "d": "2026-12-22",
   "t": "22 Dec 2026",
   "items": [
+   "👥 Founder Dashboard కింద \"Logged-in members\" button: నొక్కితే login అయినవాళ్ల list, WhatsApp లాగా \"online now / last seen today 1:45 PM\", క్రింద email, phone, payment వివరాలు",
    "🔵 Buttons BMVS రంగుల్లో: లోపల Royal Blue పూర్తి రంగు, బయట Gold outline, తెల్ల అక్షరాలు, 👆 గుర్తు. Tabs కూడా Blue, తెరిచిన tab Gold",
    "👥 Founder tab లో \"Login అయినవాళ్లు\" list: పేరు, email, phone, చివరి login సమయం, చెల్లించారా / access ఉందా. ఈ రోజు ఎంతమంది login అయ్యారో కూడా. 50 చొప్పున, More తో ఇంకా",
    "🔘 అన్ని buttons ఇప్పుడు స్పష్టంగా buttons లాగా కనిపిస్తాయి: ప్రతి button కి gold outline, నీడ (shadow), పక్కన 👆 నొక్కండి గుర్తు. Tabs కి కూడా outline. ఉదా: Set / change habit times, MOS · DOS · NOS Calendar buttons",
