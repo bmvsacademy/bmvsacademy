@@ -3,6 +3,7 @@
   "d": "2026-12-22",
   "t": "22 Dec 2026",
   "items": [
+   "🎥 Recordings: Founder ఒక్క file తో 8 PM recordings అన్నీ ఒకేసారి జోడించే Import Recordings File button",
    "🐞 Fix: Home Services booking, Join as Technician forms లో Phone box లో photo code వచ్చే bug సరిచేశాం. ఇప్పుడు మీ WhatsApp నంబర్ మాత్రమే వస్తుంది",
    "🍲 Home Services లో కొత్త department: Caterings & Food (Coming soon · Enquire)",
    "👥 My Roles: ఒకే login తో Warrior, Customer, Technician మూడూ అవ్వచ్చు. My Profile / Home Services లో Become a Customer, Become a Technician, Become a Warrior buttons. పాత role, Warrior ID, payments, data అన్నీ అలాగే ఉంటాయి",
