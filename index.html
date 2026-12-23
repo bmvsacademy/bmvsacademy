@@ -541,6 +541,7 @@ var CONFIG = {
   facebook:        "https://www.facebook.com/profile.php?id=61597195460952",
   GA_ID:           ""                              // e.g. "G-XXXXXXXXXX" – leave empty until you have it
 };
+/* 23 Dec: Pavan - 9 Jan 2027 నుండి ₹999 = Warriors 30 Days Challenge page */if(Date.now()>Date.parse('2027-01-08T23:59:59+05:30'))CONFIG.pay999='https://rzp.io/rzp/TjSd2kSE';
 /* =================================================================== */
 document.querySelectorAll('[data-link]').forEach(function(a){
   var v = CONFIG[a.getAttribute('data-link')];
