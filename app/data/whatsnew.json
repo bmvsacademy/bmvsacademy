@@ -3,6 +3,7 @@
   "d": "2026-12-23",
   "t": "23 Dec 2026",
   "items": [
+   "🛡 Members profiles daily backup: Founder app తెరిచిన రోజు అందరి profiles (పేరు, వయసు, ఊరు, custom habits, photo) Founder-only చోట save, 7 రోజులు ఉంచుతాం. Founder tab లో download button. Profile load కాకముందు save జరగదు.",
    "🛠 Founder profile: వయసు, Dream, వృత్తి కూడా పాత app record నుంచి తిరిగి వచ్చాయి",
    "🛠 Founder profile fix: పేరు, ఊరు, start date, Founder photo తిరిగి వచ్చాయి (రోజువారీ ticks history సురక్షితంగా ఉంది)",
    "🎥 Header లోనే చిన్న 'Join Zoom' button: ఒక్క tap తో 4 AM / 8 PM Zoom session (login అయిన members కి)",

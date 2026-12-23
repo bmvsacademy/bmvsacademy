@@ -513,7 +513,38 @@
             return { board: r[0], warriors: r[1], vint: r[2], vref: r[3], members: r[4] };
           });
         },
-        // Referrer search by name (who introduced me to BMVS).
+        // 23 Dec: daily profile backup. Founder only. Reads warriors/* top-level docs page by page (day chunks are not read).
+        profilesAll: function () {
+          if (!ctx.owner) return Promise.reject({ code: 'permission-denied' });
+          var out = {};
+          function step(after) {
+            var q = db.collection('warriors').orderBy(firebase.firestore.FieldPath.documentId()).limit(300);
+            if (after) q = q.startAfter(after);
+            return q.get().then(function (sn) { sn.docs.forEach(function (x) { out[x.id] = x.data(); }); return sn.size === 300 ? step(sn.docs[sn.size - 1].id) : out; });
+          }
+          return step(null);
+        },
+        // Founder-only backup store (recm/* is Founder read/write only in the rules).
+        pbakSave: function (day, profiles) {
+          if (!ctx.owner) return Promise.reject({ code: 'permission-denied' });
+          var ids = Object.keys(profiles), parts = [], N = 30;
+          for (var i = 0; i < ids.length; i += N) { var o = {}; ids.slice(i, i + N).forEach(function (k) { o[k] = profiles[k]; }); parts.push(o); }
+          var b = db.batch();
+          parts.forEach(function (p, j) { b.set(db.doc('recm/pbak-' + day + '-' + String(j).padStart(3, '0')), { day: day, part: j, parts: parts.length, n: ids.length, at: Date.now(), p: p }); });
+          return b.commit().then(function () {
+            var cut = new Date(Date.parse(day + 'T00:00:00+05:30') - 7 * 864e5).toISOString().slice(0, 10);
+            return db.collection('recm').orderBy(firebase.firestore.FieldPath.documentId()).startAt('pbak-').endBefore('pbak-' + cut).limit(200).get().then(function (sn) {
+              if (!sn.size) return ids.length; var d = db.batch(); sn.docs.forEach(function (x) { d.delete(x.ref); }); return d.commit().then(function () { return ids.length; });
+            });
+          });
+        },
+        pbakLoad: function (day) {
+          if (!ctx.owner) return Promise.reject({ code: 'permission-denied' });
+          return db.collection('recm').orderBy(firebase.firestore.FieldPath.documentId()).startAt('pbak-' + day + '-').endAt('pbak-' + day + '-\uf8ff').get().then(function (sn) {
+            var out = {}; sn.docs.forEach(function (x) { Object.assign(out, (x.data() || {}).p || {}); }); return out;
+          });
+        },
+
         searchBoard: function (q) {
           q = String(q || '').toLowerCase().trim(); if (q.length < 2) return Promise.resolve([]);
           return db.collection('board').orderBy('nl').startAt(q).endAt(q + '').limit(10).get().then(function (sn) {
