@@ -1227,7 +1227,14 @@ function restoreMe(){if(!owner||!db||!me||!W||W.name||state!=='ok'||RESTBUSY)ret
   Object.entries(W.d||{}).forEach(([n,x])=>{if(has(x))d[n]=x});
   const ph=W.ph;W={...blank(),...W,name:c.name,city:c.city||W.city||'',ref:c.ref||W.ref||'',start:c.start||ESTD,bv:c.bv||1,d};if(c.j)W.j=c.j;if(c.s41)W.s41=c.s41;if(ph)W.ph=ph;else if(c.ph)W.ph=c.ph;
   sel=Math.max(1,dayNo(W.start));queue();setTimeout(()=>{try{render()}catch(_){}},0)}).catch(()=>{(RESTN++<4&&setTimeout(()=>{RESTBUSY=false;restoreMe()},15000))})}
-function gateNeed(){phFix();restoreMe();ownPh();return !!(me&&W&&state==='ok'&&!owner&&(!String(W.name||'').trim()||!String(W.city||'').trim()||(VIME&&!/^[6-9]\d{9}$/.test(mobOf(me)))))}
+/* 23 Dec: also bring back age / dream / work from the Founder's old-app record (legacy, Founder-only) if missing */
+let AGEBUSY=false;
+function restoreAge(){if(!owner||!db||!me||!W||!W.name||W.age||state!=='ok'||AGEBUSY)return;AGEBUSY=true;
+ db.collection('legacy').where('linked','==',me).limit(1).get().then(q=>q.docs[0]||db.doc('legacy/u_Nc0hZyNAGOHHYmX89OaItg').get()).then(sn=>{const L=sn&&sn.exists&&sn.data();const w=(L&&L.w)||{};
+  if(!L||W.age||String(w.name||L.name||'').trim().toLowerCase()!==String(W.name).trim().toLowerCase())return;let ch=false;
+  ['age','dream','work'].forEach(k=>{if(!W[k]&&w[k]){W[k]=String(w[k]);ch=true}});if(!W.city&&w.city){W.city=String(w.city);ch=true}
+  if(ch){queue();setTimeout(()=>{try{render()}catch(_){}},0)}}).catch(()=>{})}
+function gateNeed(){phFix();restoreMe();restoreAge();ownPh();return !!(me&&W&&state==='ok'&&!owner&&(!String(W.name||'').trim()||!String(W.city||'').trim()||(VIME&&!/^[6-9]\d{9}$/.test(mobOf(me)))))}
 function gateCard(){const cv=(id,d)=>{const e=document.getElementById(id);return e?e.value:d};let em='';try{em=(firebase.auth().currentUser||{}).email||''}catch(_){}
  return`<div class="card" style="border:3px solid var(--bmvs-gold);max-width:560px;margin:12px auto"><span class="lv">WELCOME · మీ వివరాలు</span><h2 class="m" style="margin:8px 0 4px">🙏 ${W.role==='cust'?'Customer':W.role==='tech'?'Technician':'Warrior'} గా join · మీ వివరాలు ఇవ్వండి</h2>
  <p class="mut" style="margin:0 0 10px">ఈ మూడు వివరాలు ఇచ్చాకే BMVS App తెరుచుకుంటుంది.</p>
