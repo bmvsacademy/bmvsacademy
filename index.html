@@ -128,27 +128,41 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2558076191380525&ev=PageView&noscript=1"/></noscript>
 <!-- End Meta Pixel Code -->
 <style>
-/* 23 Dec 2026 redesign (Pavan "Put it live"): BMVS ONE style */
-.hero{background:var(--blue)!important;color:#fff!important}
-.hero h1,.hero p,.hero .kicker{color:#fff!important}.hero h1 em{color:var(--gold)!important}
-.hero .kicker,.hero .e3{color:var(--gold)!important}
-.hero [style*="color:var(--blue)"]{color:#fff!important}
-.hero .hphoto img.f{border:4px solid var(--gold);border-radius:50%}
-.hlink{color:#fff;font-weight:700;align-self:center;text-decoration:underline}
+/* 23 Dec 2026: official, simple style (Pavan "Put it live") */
+body{background:#fff!important;color:#14213D}
+header{background:#fff!important;border-bottom:1px solid #E6E8EE!important;box-shadow:none!important}
+header .logo{font-size:1rem!important;letter-spacing:.12em!important}
+header .logo img{width:32px!important;height:32px!important}
+header nav a{font-weight:500!important;color:#14213D!important}
+header nav .navapp{background:none!important;color:#0F3D91!important;font-weight:600!important;padding:0!important;box-shadow:none!important;border-bottom:1px solid #D4AF37!important;border-radius:0!important}
+.hero{background:#fff!important;color:#14213D!important;padding:110px 0 100px!important;overflow:visible}
+.hero .hphoto,.hero .e3,.hero .tagl,.hero .live4{display:none!important}
+.hero .hgrid{display:block!important}
+.hero .kicker{border:0!important;background:none!important;padding:0!important;color:#9A7B12!important;font-size:.75rem!important;letter-spacing:.18em!important;font-weight:600!important}
+.hero .kicker::before{display:none!important}
+.hero h1{color:#14213D!important;font-weight:600!important;font-size:clamp(2.2rem,5vw,3.5rem)!important;line-height:1.12!important;letter-spacing:-.01em;max-width:780px;margin-top:22px!important}
+.hero p{color:#5A6478!important;font-size:1.15rem!important;line-height:1.75!important;max-width:620px;margin-top:22px!important}
+.hero .btns{margin-top:34px!important;gap:28px!important;align-items:center}
+.btn{border-radius:999px!important;box-shadow:none!important;font-weight:600!important}
+.btn-gold{background:#0F3D91!important;color:#fff!important}
+.hlink{color:#0F3D91!important;font-weight:600;text-decoration:none!important;border-bottom:1px solid #D4AF37;padding-bottom:2px}
+section{padding:90px 0!important}
+.alt{background:#F7F7F5!important}
+.card{box-shadow:none!important;border:1px solid #E6E8EE!important;border-radius:14px!important}
+.alt .card{background:#fff!important}
+h2{color:#14213D!important;font-weight:600!important;letter-spacing:-.005em}
+.num{color:#9A7B12!important;letter-spacing:.16em!important;font-weight:600!important}
+.price{color:#0F3D91!important;font-weight:600!important}
+.featured{border:1px solid #D4AF37!important}
+.ribbon{background:#D4AF37!important;color:#14213D!important;box-shadow:none!important}
 .grid3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-header nav .navapp{color:#fff!important;padding:8px 16px;margin-left:6px}
-.hero .hphoto,.hero .hphoto::before,.hero .hphoto::after{background:none!important;box-shadow:none!important}
-.hero .hphoto img.f{width:100%!important;height:auto!important;aspect-ratio:1/1!important;object-fit:contain!important;border-radius:50%!important}
 @media(max-width:700px){
  header nav{display:flex!important;margin-left:auto}
  header nav a:not(.navapp){display:none!important}
- header nav .navapp{padding:8px 14px;font-size:.9rem}
- .hero{padding:22px 0 30px!important}
- .hero .hphoto{max-width:130px!important;margin:0 auto 6px!important}
- .hero .hgrid{gap:14px!important}
- .hero h1{font-size:1.55rem!important;line-height:1.2!important;margin-top:10px!important}
- .hero .kicker{font-size:.62rem!important;letter-spacing:1px!important}
- .hero p{font-size:.95rem}
+ .hero{padding:64px 0 56px!important}
+ .hero h1{font-size:2.1rem!important}
+ .hero p{font-size:1rem!important}
+ section{padding:56px 0!important}
 }
 </style>
 </head>
@@ -176,14 +190,14 @@ header nav .navapp{color:#fff!important;padding:8px 16px;margin-left:6px}
     </div>
     <div>
       <div class="kicker">BRAHMA MUHURTHAM VIJETHALA SAMOOHAM</div>
-      <h1>YOUR FUTURE IS NOT AN ACCIDENT.<br>IT IS A RESULT OF YOUR <em>DAILY DISCIPLINE.</em></h1>
-      <p>బ్రహ్మ ముహూర్తం విజేతల సమూహం (BMVS) — Billionaire Mindset Mission. మనుషుల్లోని శక్తిని Educate, Evaluate, Elevate చేసే ఉద్యమం.</p>
-      <div style="font:800 1.05rem Montserrat,sans-serif;color:var(--blue);margin-top:10px">Discipline Decides Destiny · Win the Morning · Win the Life</div>
+      <h1>Discipline decides destiny.</h1>
+      <p>ప్రతి రోజు బ్రహ్మ ముహూర్తంలో 4 AM ధ్యానం, రాత్రి 8 PM Live session. సాధారణ మనుషులను క్రమశిక్షణ గల నాయకులుగా తీర్చిదిద్దే community. Win the Morning · Win the Life.</p>
+      <div class="tagl" style="font:800 1.05rem Montserrat,sans-serif;color:var(--blue);margin-top:10px">Discipline Decides Destiny · Win the Morning · Win the Life</div>
       <div class="e3" style="color:var(--gold2)">EDUCATE · EVALUATE · ELEVATE</div>
-      <div style="margin-top:10px;font-weight:700;color:var(--blue)">🧘 4:00 AM Brahma Muhurtham Meditation · 💻 8:00 PM Live Session — ప్రతి రోజు Zoom లో</div>
+      <div class="live4" style="margin-top:10px;font-weight:700;color:var(--blue)">🧘 4:00 AM Brahma Muhurtham Meditation · 💻 8:00 PM Live Session — ప్రతి రోజు Zoom లో</div>
       <div class="btns">
         <a class="btn btn-gold" href="#join" style="font-size:1.1rem;padding:15px 30px">Join BMVS</a>
-        <a class="hlink" data-link="membersApp" href="https://www.bmvsacademy.com/app/">Already a member? Open App →</a>
+        <a class="hlink" data-link="membersApp" href="https://www.bmvsacademy.com/app/">Open the BMVS ONE app</a>
       </div>
     </div>
   </div>
