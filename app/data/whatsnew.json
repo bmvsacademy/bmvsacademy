@@ -3,6 +3,7 @@
   "d": "2026-12-23",
   "t": "23 Dec 2026",
   "items": [
+   "🛠 Founder profile fix: పేరు, ఊరు, start date, Founder photo తిరిగి వచ్చాయి (రోజువారీ ticks history సురక్షితంగా ఉంది)",
    "🎥 Header లోనే చిన్న 'Join Zoom' button: ఒక్క tap తో 4 AM / 8 PM Zoom session (login అయిన members కి)",
    "👤 పైన 'Set up your profile' ఇప్పుడు button: నొక్కితే My Profile తెరుచుకుంటుంది",
    "🛠 Founder login లో buttons పని చేయకపోవడం fix: కొత్త photo మార్పు app ని మళ్ళీ మళ్ళీ refresh చేయకుండా ఒక్కసారే జరుగుతుంది",
