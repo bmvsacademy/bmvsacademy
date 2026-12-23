@@ -899,7 +899,7 @@ const CDWD=['ఆది','సోమ','మంగళ','బుధ','గురు','�
 function cdBox(c,now){const [ic,nm,sub,at]=c,t=Date.parse(at),dl=istDay(t)-istDay(now),d=new Date(t+19800000);
  const dt=`${CDWD[d.getUTCDay()]} ${d.getUTCDate()} ${CDMO[d.getUTCMonth()]}`,left=dl<=0?'ఈ రోజే!':dl===1?'1 day':`${dl} days`;
  return`<div class="cdl" title="${nm} · ${sub}"><span class="cdnm">${ic} ${nm}</span><span class="cddt">${dt}</span><b>${left}</b></div>`}
-const C90=Math.max(1,Math.min(90,Math.floor((Date.now()-Date.parse('2026-11-10T00:00:00+05:30'))/864e5)+1));const CDT=[['🎓 90 Days Challenge Graduation','2027-02-07T20:00:00+05:30',0],['💎 ₹999 Founding offer · 31 Dec 2026 ముగింపు','2026-12-31T23:59:59+05:30',1]];let CDH='';
+const C90=Math.max(1,Math.min(90,Math.floor((Date.now()-Date.parse('2026-11-10T00:00:00+05:30'))/864e5)+1));const CDT=[['🎓 90 Days Challenge Graduation','2027-02-07T20:00:00+05:30',1],['💎 ₹999 Founding offer · 31 Dec 2026 ముగింపు','2026-12-31T23:59:59+05:30',1]];let CDH='';
 const p2=n=>String(n).padStart(2,'0');
 function cdTimers(e,now){const l=e.querySelector('.cdlist');if(!l)return;let m=l.querySelector('.cdm');
  if(!m){m=document.createElement('div');m.className='cdm';m.innerHTML=CDT.map(([n],i)=>`<div class="cdt${i?' sf':''}" data-i="${i}"><span>${n}</span><b></b></div>`).join('');l.appendChild(m)}
