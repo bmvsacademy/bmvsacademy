@@ -132,7 +132,7 @@ fetch('../data/free-recordings.json',{cache:'no-store'}).then(function(r){return
 var ref=(new URLSearchParams(location.search).get('ref')||new URLSearchParams(location.search).get('utm_source')||'').slice(0,60);
 var opts=document.querySelectorAll('.opt');
 opts.forEach(function(o){o.addEventListener('click',function(){opts.forEach(function(x){x.classList.remove('on')});o.classList.add('on');o.querySelector('input').checked=true})});
-if(Date.now()>OFFER_END){var lo=document.querySelector('.opt[data-c="life"]');if(lo){lo.querySelector('.p').textContent='₹5,555';var s=lo.querySelector('s');if(s)s.remove();lo.querySelector('small').innerHTML='30 Days Challenge + BMVS App'}}
+/* 23 Dec: Pavan - 9 Jan నుండి Lifetime = ₹5,555 page */if(Date.now()>OFFER_END){PAY.life='https://rzp.io/rzp/lIi79nP';var lo=document.querySelector('.opt[data-c="life"]');if(lo){var bb=lo.querySelector('b');if(bb)bb.textContent='Lifetime Membership';lo.querySelector('.p').textContent='₹5,555';var s=lo.querySelector('s');if(s)s.remove();lo.querySelector('small').innerHTML='<b>Lifetime BMVS App</b> membership'}}
 document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
  var g=function(i){return(document.getElementById(i).value||'').trim()};var err=document.getElementById('err');
  var nm=g('nm'),ph=g('ph').replace(/[^\d+]/g,''),tw=g('tw'),c=(document.querySelector('input[name=c]:checked')||{}).value;
