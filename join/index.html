@@ -84,6 +84,7 @@ footer a{color:#fff}
       <label>మీరు ఏది తీసుకోవాలనుకుంటున్నారు?</label>
       <label class="opt" data-c="day"><input type="radio" name="c" value="day"><span><b>1 Day Access</b> · <span class="p">₹9</span><br><small>24 గంటలు పూర్తి BMVS ONE App (verify అయినప్పటి నుంచి) · ఒక రోజు ప్రయత్నించి చూడండి</small></span></label>
       <label class="opt" data-c="ori"><input type="radio" name="c" value="ori"><span><b>₹99 Orientation</b> · <span class="p">₹99</span><br><small>21 Dec నుంచి Speakers Week + శుక్ర 1 Jan 2027 రాత్రి 8 PM Orientation · Zoom · తెలుగులో<br><b>+ 12 నెలలు BMVS App membership</b> (8 Jan 2027 రాత్రి 11:59 లోపు చెల్లిస్తే)</small></span></label>
+      <label class="opt" data-c="d30" style="display:none"><input type="radio" name="c" value="d30"><span><b>Warriors 30 Days Challenge</b> · <span class="p">₹999</span><br><small>ఒక batch · 28 Online + 2 Offline · Warriors WhatsApp group</small></span></label>
       <label class="opt" data-c="life"><input type="radio" name="c" value="life"><span><b>Founding Membership</b> · <span class="p">₹999</span> <s>₹5,555</s><br><small>30 Days Challenge శని 2 Jan 2027 నుంచి + <b>Lifetime BMVS App access</b> · 🏅 Founding Warrior badge · <b>8 Jan 2027 వరకు మాత్రమే</b>, తర్వాత ₹5,555</small></span></label>
       <div class="err" id="err"></div>
       <button class="btn gold" type="submit" id="sb" style="width:100%;margin-top:6px">Next step →</button>
@@ -120,7 +121,7 @@ footer a{color:#fff}
 <script>
 (function(){
 var HOOK='https://hooks.zapier.com/hooks/catch/29784464/CTkOGtZxHKy9k5tm/';
-var PAY={day:'https://rzp.io/rzp/caMnnIfK',ori:'https://rzp.io/rzp/l8rQlaj',life:'https://rzp.io/rzp/5MIN0LB'};
+var PAY={day:'https://rzp.io/rzp/caMnnIfK',ori:'https://rzp.io/rzp/l8rQlaj',d30:'https://rzp.io/rzp/TjSd2kSE',life:'https://rzp.io/rzp/5MIN0LB'};
 var OFFER_END=Date.parse('2027-01-08T23:59:59+05:30');
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -132,20 +133,20 @@ fetch('../data/free-recordings.json',{cache:'no-store'}).then(function(r){return
 var ref=(new URLSearchParams(location.search).get('ref')||new URLSearchParams(location.search).get('utm_source')||'').slice(0,60);
 var opts=document.querySelectorAll('.opt');
 opts.forEach(function(o){o.addEventListener('click',function(){opts.forEach(function(x){x.classList.remove('on')});o.classList.add('on');o.querySelector('input').checked=true})});
-/* 23 Dec: Pavan - 9 Jan నుండి Lifetime = ₹5,555 page */if(Date.now()>OFFER_END){PAY.life='https://rzp.io/rzp/lIi79nP';var lo=document.querySelector('.opt[data-c="life"]');if(lo){var bb=lo.querySelector('b');if(bb)bb.textContent='Lifetime Membership';lo.querySelector('.p').textContent='₹5,555';var s=lo.querySelector('s');if(s)s.remove();lo.querySelector('small').innerHTML='<b>Lifetime BMVS App</b> membership'}}
+/* 23 Dec: Pavan - 9 Jan నుండి Lifetime = ₹5,555 page */if(Date.now()>OFFER_END){PAY.life='https://rzp.io/rzp/lIi79nP';var dq=document.querySelector('.opt[data-c="d30"]');if(dq)dq.style.display='';var lo=document.querySelector('.opt[data-c="life"]');if(lo){var bb=lo.querySelector('b');if(bb)bb.textContent='Lifetime Membership';lo.querySelector('.p').textContent='₹5,555';var s=lo.querySelector('s');if(s)s.remove();lo.querySelector('small').innerHTML='<b>Lifetime BMVS App</b> membership'}}
 document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
  var g=function(i){return(document.getElementById(i).value||'').trim()};var err=document.getElementById('err');
  var nm=g('nm'),ph=g('ph').replace(/[^\d+]/g,''),tw=g('tw'),c=(document.querySelector('input[name=c]:checked')||{}).value;
  if(!nm){err.textContent='మీ పేరు రాయండి.';return}
  if(ph.replace(/\D/g,'').length<10){err.textContent='సరైన WhatsApp నంబర్ రాయండి (10 అంకెలు).';return}
  if(!tw){err.textContent='మీ ఊరు రాయండి.';return}
- if(!c){err.textContent='₹99 లేదా ₹999 లో ఒకటి ఎంచుకోండి.';return}
+ if(!c){err.textContent='పైన ఒక option ఎంచుకోండి.';return}
  err.textContent='';var b=document.getElementById('sb');b.disabled=true;b.textContent='పంపుతున్నాం…';
  var body=new URLSearchParams({name:nm,phone:ph,town:tw,choice:c,ref:ref,website:g('website')});
  var done=function(){document.getElementById('formCard').style.display='none';var n=document.getElementById('next');n.style.display='block';
   document.getElementById('nxH').textContent=nm+' గారు, ధన్యవాదాలు! 🙏';
-  document.getElementById('nxP').innerHTML=c==='day'?'మీరు ఎంచుకున్నది <b>₹9 · 1 Day Access</b> (24 గంటలు పూర్తి BMVS ONE App). కింది button తో payment పూర్తి చేయండి.':c==='ori'?'మీరు ఎంచుకున్నది <b>₹99 Orientation</b> (Speakers Week 21 Dec నుంచి + 1 Jan రాత్రి 8 PM). కింది button తో payment పూర్తి చేయండి.':'మీరు ఎంచుకున్నది <b>₹999 Founding Membership</b> (30 Days Challenge 2 Jan నుంచి + BMVS App + 🏅 Founding Warrior badge). 8 Jan 2027 లోపు కట్టండి, తర్వాత ₹5,555.';
-  var a=document.getElementById('nxPay');a.href=PAY[c];a.textContent='💳 ₹'+(c==='day'?'9':c==='ori'?'99':(Date.now()>OFFER_END?'5,555':'999'))+' కట్టండి';n.scrollIntoView({behavior:'smooth'})};
+  document.getElementById('nxP').innerHTML=c==='day'?'మీరు ఎంచుకున్నది <b>₹9 · 1 Day Access</b> (24 గంటలు పూర్తి BMVS ONE App). కింది button తో payment పూర్తి చేయండి.':c==='d30'?'మీరు ఎంచుకున్నది <b>₹999 · Warriors 30 Days Challenge</b> (ఒక batch). కింది button తో payment పూర్తి చేయండి.':c==='ori'?'మీరు ఎంచుకున్నది <b>₹99 Orientation</b> (Speakers Week 21 Dec నుంచి + 1 Jan రాత్రి 8 PM). కింది button తో payment పూర్తి చేయండి.':'మీరు ఎంచుకున్నది <b>₹999 Founding Membership</b> (30 Days Challenge 2 Jan నుంచి + BMVS App + 🏅 Founding Warrior badge). 8 Jan 2027 లోపు కట్టండి, తర్వాత ₹5,555.';
+  var a=document.getElementById('nxPay');a.href=PAY[c];a.textContent='💳 ₹'+(c==='day'?'9':c==='ori'?'99':c==='d30'?'999':(Date.now()>OFFER_END?'5,555':'999'))+' కట్టండి';n.scrollIntoView({behavior:'smooth'})};
  try{fetch(HOOK,{method:'POST',mode:'no-cors',body:body}).then(done,done)}catch(_){done()}
 });
 })();
