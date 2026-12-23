@@ -1255,8 +1255,8 @@ async function makeCert(){const b=$('#certdl');if(b){b.disabled=true;b.textConte
  try{try{await document.fonts.load('700 40px "Noto Sans Telugu"');await document.fonts.load('800 40px Montserrat')}catch(_){}
  const c=document.createElement('canvas');c.width=1754;c.height=1240;const g=c.getContext('2d'),s=stats(W),gr=(VI[me]&&VI[me].g)||{},gs=GCP.filter(x=>gr[x[0]]),k=strike(me);
  g.fillStyle='#FBF8EF';g.fillRect(0,0,1754,1240);g.strokeStyle=BC('blue-deep');g.lineWidth=28;g.strokeRect(14,14,1726,1212);g.strokeStyle=BC('gold');g.lineWidth=6;g.strokeRect(46,46,1662,1148);
- const [l1,l2,em,fd,sg]=await Promise.all([ldImg('assets/logo41_round.png'),ldImg('assets/logobmm_round.png'),ldImg('assets/emblem.jpg'),ldImg('assets/founder_round.png'),ldImg('assets/signature.png')]);
- if(l1)g.drawImage(l1,90,80,170,170);if(l2)g.drawImage(l2,1494,80,170,170);if(em)g.drawImage(em,737,72,280,178);
+ const [l1,l2,em,fd,sg]=await Promise.all([ldImg('assets/logo41_round.png'),ldImg('assets/logobmm_round.png'),ldImg('assets/bmvs-emblem.png'),ldImg('assets/founder_round.png'),ldImg('assets/signature.png')]);
+ if(l1)g.drawImage(l1,90,80,170,170);if(l2)g.drawImage(l2,1494,80,170,170);/* 23 Dec: Pavan - main BMVS logo, no background */if(em){const eh=184,ew=Math.round(eh*em.width/em.height);g.drawImage(em,877-ew/2,62,ew,eh)}
  g.textAlign='center';g.fillStyle=BC('gold-deep');g.font='800 30px Montserrat, sans-serif';g.fillText('BMVS — BRAHMA MUHURTHAM VIJETHALA SAMOOHAM · BILLIONAIRE MINDSET MISSION',877,300);
  g.fillStyle=BC('blue-deep');g.font='900 78px Montserrat, sans-serif';g.fillText('CERTIFICATE OF TRANSFORMATION',877,395);
  g.fillStyle='#4A5568';g.font='600 30px Montserrat, sans-serif';g.fillText('BMVS MISSION '+totDays()+' · SINCE 6 OCT 2025 · VISION 2050',877,445);
