@@ -227,7 +227,7 @@
             }
             return db.doc('members/' + me).onSnapshot(function (d) {
               var v = d.exists ? d.data() : {};
-              mine = { wid: v.wid || '', joined: v.joined || '', acc: !!v.acc, tier: v.tier || '', exp: +v.exp || 0 };
+              mine = { wid: v.wid || '', joined: v.joined || '', acc: !!v.acc, tier: v.tier || '', exp: +v.exp || 0, day: +v.day || 0 };
               window.BMVS_MINE = mine;   // tier + expiry (set only by the Founder; rules enforce it too)
               ctx.member = mine.acc;
               next(vdoc('access', { ids: mine.acc ? (function () { var o = {}; o[me] = true; return o; })() : {} }));
