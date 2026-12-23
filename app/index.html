@@ -606,7 +606,7 @@ const VEN=[
 ['re','BMVS Real Estate','నడుస్తోంది','Plots, houses — కొనుగోలు, అమ్మకం'],
 ['rc','High Value Renovations & Constructions','Feb 2027 ప్రారంభం','Renovations, farmhouses, Kerala-style homes'],
 ['rpw','RP Waterproofing Experts','నడుస్తోంది','Diagnose Right • Fix Right • Protect Forever — 10 years warranty'],
-['wp','Expert Waterproofing Services','నడుస్తోంది','Terrace, bathroom, balcony, wall leakage waterproofing — Telangana అంతటా'],
+['wp','Expert Waterproofing Services','నడుస్తోంది','Terrace, bathroom, balcony, wall leakage waterproofing — రెండు తెలుగు రాష్ట్రాల్లో (Telangana &amp; Andhra Pradesh)'],
 ['cl','Royal Glow Cleaning Services','నడుస్తోంది','Residential, toilet, full house deep cleaning'],
 ['tgs','Telangana Graduate Snacks','Mar 2027 పునఃప్రారంభం','Snacks — పాత customers తో మళ్ళీ'],
 ['mf','Troubleshooter Millet Foods','Jan 2027 ప్రారంభం','జొన్న, సజ్జ, రాగి, కొర్ర — millet food products'],
@@ -1331,7 +1331,7 @@ function vSvc(){let em='';try{em=(firebase.auth().currentUser||{}).email||''}cat
  <label class="f">Skill *<select id="tks">${SVC.map(x=>`<option value="${x[2]}">${x[2]}</option>`).join('')}<option>Other</option></select></label><label class="f">మీ area / ఊరు *<input id="tka" value="${esc(W&&W.city||'')}" maxlength="60"></label><label class="f">అనుభవం (సంవత్సరాలు)<input id="tke" type="number" min="0" max="60"></label>
  <div id="sverr" style="color:#b3261e;font-weight:700;min-height:18px"></div><button class="btn" id="tkgo" style="width:100%">✅ Submit · Join as Technician</button><p class="mut" style="font-size:12px;margin:8px 0 0">Founder approve చేశాక మీకు bookings వస్తాయి.</p></div>`;
  if(SVCMODE==='done')form=`<div class="card" id="svcform" style="border:3px solid var(--bmvs-gold);text-align:center"><h3 class="m" style="margin-top:0">🙏 ధన్యవాదాలు! మీ వివరాలు అందాయి</h3><p>BMVS team త్వరలో మిమ్మల్ని సంప్రదిస్తుంది.</p><a class="btn" id="svwa" target="_blank" rel="noopener" href="${esc(SVCWA)}" style="width:100%">💬 WhatsApp లో Founder కి పంపండి (photo తో)</a></div>`;
- return rolesCard()+`<div class="card" style="border:3px solid var(--bmvs-gold);text-align:center"><span class="lv">ALL SERVICES UNDER ONE ROOF</span><h2 class="m" style="margin:8px 0 4px">🏠 BMVS Home Services</h2><p class="mut" style="margin:0 0 10px">Service ఎంచుకుని వివరాలు ఇవ్వండి. BMVS team మీకు సరైన technician ని పంపుతుంది. Telangana అంతటా.</p>
+ return rolesCard()+`<div class="card" style="border:3px solid var(--bmvs-gold);text-align:center"><span class="lv">ALL SERVICES UNDER ONE ROOF</span><h2 class="m" style="margin:8px 0 4px">🏠 BMVS Home Services</h2><p class="mut" style="margin:0 0 10px">Service ఎంచుకుని వివరాలు ఇవ్వండి. BMVS team మీకు సరైన technician ని పంపుతుంది. రెండు తెలుగు రాష్ట్రాల్లో (Telangana &amp; Andhra Pradesh).</p>
  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px">${tiles}</div>
  ${SV.me?'':'<button class="btn" data-svtech="1" style="width:100%;margin-top:12px">🧰 Join as Technician</button>'}${W&&W.role==='cust'||W&&W.role==='tech'?'<button class="btn" data-go="mem" style="width:100%;margin-top:8px">🧘 Join as Warrior (₹99 / ₹999)</button>':''}</div>${form}${svMine()}${svTech()}${svFounder()}`}
 let SVCWA='https://wa.me/917794824135';
