@@ -304,6 +304,7 @@ var CONFIG = {
 };
 /* =================================================================== */
 {
+/* 23 Dec: Pavan - 9 Jan 2027 నుండి ₹999 = Warriors 30 Days Challenge page */if(Date.now()>Date.parse('2027-01-08T23:59:59+05:30'))CONFIG.pay999='https://rzp.io/rzp/TjSd2kSE';
   document.querySelectorAll('[data-link]').forEach(function(a){var v=CONFIG[a.getAttribute('data-link')]; if(v) a.setAttribute('href',v);});
   if (CONFIG.GA_ID) {var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+CONFIG.GA_ID;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config',CONFIG.GA_ID);}
 }
