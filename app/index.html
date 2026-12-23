@@ -270,7 +270,7 @@ function dd(){try{starsRow()}catch(_){}const e=document.getElementById('dd');if(
  e.innerHTML='';e.hidden=true}/* day line now shown as stars */
 function hme(){const h=$('#hme');if(!h)return;if(!W.name){h.hidden=true;return}h.hidden=false;h.title=W.name;if(avOK(W)){if(h.dataset.ph!==W.ph){h.dataset.ph=W.ph;h.textContent='';const i=document.createElement('img');i.alt=W.name;i.src=W.ph;h.appendChild(i)}}else{h.dataset.ph='';h.textContent=W.name.charAt(0).toUpperCase()}}
 function adoptMe(x){if(!W||W.name||dirty||!x||!x.name)return false;W={...blank(),...JSON.parse(JSON.stringify(x))};sel=Math.max(1,dayNo(W.start));render();return true}
-function who(){dd();try{hme()}catch(e){}$('#who').textContent=W.name?`${owner?'Founder & Mentor':'Warrior'} ${W.name} · ${new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}`:'Set up your profile to begin'}
+function who(){dd();try{hme()}catch(e){}{const wh=$('#who');if(W.name)wh.textContent=`${owner?'Founder & Mentor':'Warrior'} ${W.name} · ${new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}`;else if(!wh.querySelector('[data-go]'))wh.innerHTML='<button class="btn" data-go="me" style="padding:6px 14px;min-height:38px;font-size:14px;margin-top:4px">👤 Set up your profile 👆</button>'}}
 
 function banner(){if(state==='ok'&&writable)return'';if(state==='wait')return'<div class="ban">Connecting… your ticks will save once connected.</div>';if(state==='ro')return'<div class="ban">You can view but not save. Ask Pavan Sir to give you <b>Contributor</b> access.</div>';return'<div class="ban">Save కావడం లేదు. Internet ఉందో చూసి, login అయి app ని మళ్ళీ తెరవండి.</div>'+joinCard(false)}
 

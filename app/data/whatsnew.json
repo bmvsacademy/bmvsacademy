@@ -3,6 +3,7 @@
   "d": "2026-12-23",
   "t": "23 Dec 2026",
   "items": [
+   "👤 పైన 'Set up your profile' ఇప్పుడు button: నొక్కితే My Profile తెరుచుకుంటుంది",
    "🛠 Founder login లో buttons పని చేయకపోవడం fix: కొత్త photo మార్పు app ని మళ్ళీ మళ్ళీ refresh చేయకుండా ఒక్కసారే జరుగుతుంది",
    "📸 Founder login లో header, Warriors list, Warrior ID card లో కూడా కొత్త official photo (Founder app తెరవగానే ఒక్కసారి automatic గా మారుతుంది)",
    "📸 Founder & Mentor పవన్ చారి గారి కొత్త official photo: About, Founder cards, join page, posters అన్నింటిలో",
