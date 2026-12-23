@@ -813,7 +813,7 @@ function vMed(){const t=new Date();t.setHours(0,0,0,0);const _hc=f108Btn()+hcCar
  const mx=Math.max(1,...days.map(x=>x.m));
  const bars=days.map(x=>`<div style="display:grid;gap:4px;justify-items:center;align-content:end;height:150px"><b style="font-size:12px">${x.m}</b><div style="width:70%;max-width:36px;height:${Math.max(3,Math.round(x.m/mx*110))}px;background:var(--gold);border-radius:6px 6px 0 0"></div><span class="mut" style="font-size:11px;text-align:center">${x.d.toLocaleDateString('en-IN',{day:'2-digit',month:'short'})}<br>${x.c} 🧘</span></div>`).join('');
  const col=`<div class="card" style="border:3px solid var(--gold);background:light-dark(#fffaf0,#1d1a0d)"><span class="lv">సామూహిక ధ్యానం · COLLECTIVE</span>
- ${peakHtml(totAll,Math.max(L.length,+(window.BMVS_AGG&&window.BMVS_AGG.n)||0))}
+ ${peakHtml(totAll,Math.max(L.length,+(window.BMVS_AGG&&window.BMVS_AGG.n)||0))}${me&&W?'<div style="text-align:center;margin:-4px 0 10px"><button class="btn" id="peakShare">📤 Share 👆</button></div>':''}
  <p class="m" style="text-align:center;font-size:17px;margin:4px 0 12px">"సృష్టిలో ఒక వ్యక్తి ధ్యానం చేస్తే పులకరిస్తుంది… అలాంటి వ్యక్తుల సంఖ్య ఎంత ఎక్కువైతే అంత సృష్టి పరవశిస్తుంది." — పవన్ చారి</p>
  <div class="score"><div><b>${today.length} / ${L.length}</b><span>ఈ రోజు ధ్యానం చేసిన Warriors</span></div><div><b>${totToday}</b><span>ఈ రోజు సామూహిక నిమిషాలు</span></div><div><b>${totAll.toLocaleString('en-IN')}</b><span>ఇప్పటివరకు మొత్తం నిమిషాలు</span></div><div><b>${sess}</b><span>మొత్తం ధ్యాన sessions</span></div></div>
  <h3 class="m" style="margin:14px 0 4px;font-size:15px">గత 7 రోజులు — సామూహిక నిమిషాలు</h3><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;border-bottom:1px solid var(--line)">${bars}</div>
@@ -925,6 +925,32 @@ function mzFinish(mins){const end=mins&&MT?MT+mins*60000:Date.now();medCredit(tr
  render()}
 function wrapT(c,t,x,y,w,lh){const ws=t.split(' ');let l='',ys=y;for(const wd of ws){const tt=l?l+' '+wd:wd;if(c.measureText(tt).width>w&&l){c.fillText(l,x,ys);l=wd;ys+=lh}else l=tt}c.fillText(l,x,ys);return ys}
 const ldImg=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=s});
+/* 23 Dec: Pavan - share my part in the BMVS collective meditation peak (image + Telugu text). Uses today's own record + community totals already in the app (no extra member reads). */
+async function peakCard(){const b=document.getElementById('peakShare');if(b){b.disabled=true;b.textContent='Preparing…'}
+ try{try{await document.fonts.load('700 40px "Noto Sans Telugu"');await document.fonts.load('800 40px Montserrat')}catch(_){}
+ const t=new Date();t.setHours(0,0,0,0);const my=medOn(W,t);let tdM=0,tdP=0;Object.values({...ALL,[me]:W}).forEach(w=>{const v=medOn(w,t);if(v>0){tdM+=v;tdP++}});const G=window.BMVS_AGG;if(G&&G.tdP!=null&&G.day===ymd(t)){tdP=Math.max(tdP,G.tdP);tdM=Math.max(tdM,G.tdM||0)}const tot=allMin();
+ const dt=t.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+ const c=document.createElement('canvas');c.width=1080;c.height=1350;const g=c.getContext('2d');
+ const gr=g.createLinearGradient(0,0,0,1350);gr.addColorStop(0,BC('blue-deep'));gr.addColorStop(1,BC('royal-blue'));g.fillStyle=gr;g.fillRect(0,0,1080,1350);
+ const [pk,lg]=await Promise.all([ldImg('assets/peak.jpg'),ldImg('assets/bmvs-official-logo.jpg')]);
+ if(pk){g.globalAlpha=.3;const h=1080*pk.height/pk.width;g.drawImage(pk,0,1350-h,1080,h);g.globalAlpha=1}
+ if(lg){g.save();g.beginPath();g.arc(540,120,80,0,Math.PI*2);g.clip();g.drawImage(lg,460,40,160,160);g.restore();g.lineWidth=6;g.strokeStyle=BC('gold');g.beginPath();g.arc(540,120,80,0,Math.PI*2);g.stroke()}
+ g.textAlign='center';const fitT=(tx,y,px,wt,col)=>{g.fillStyle=col;let z=px;do{g.font=`${wt} ${z}px "Noto Sans Telugu", Montserrat, sans-serif`;z-=2}while(g.measureText(tx).width>960&&z>20);g.fillText(tx,540,y)};
+ fitT('BMVS సామూహిక ధ్యాన శిఖరం',265,52,800,BC('gold'));fitT(dt,315,32,600,'#fff');
+ const cy=470;g.save();g.beginPath();g.arc(540,cy,120,0,Math.PI*2);g.closePath();g.fillStyle=BC('royal-blue');g.fill();g.clip();
+ if(avOK(W)){const im=await ldImg(W.ph);if(im)g.drawImage(im,420,cy-120,240,240)}else{g.fillStyle='#fff';g.font='800 120px Montserrat, sans-serif';g.textBaseline='middle';g.fillText((W.name||'W').charAt(0).toUpperCase(),540,cy+6);g.textBaseline='alphabetic'}
+ g.restore();g.lineWidth=8;g.strokeStyle=BC('gold');g.beginPath();g.arc(540,cy,120,0,Math.PI*2);g.stroke();
+ fitT(W.name||'Warrior',650,52,800,'#fff');
+ g.font='800 150px Montserrat, sans-serif';g.fillStyle=BC('gold');g.fillText(String(my),540,820);fitT('నిమిషాలు ఈ రోజు ప్రకృతికి బహుకరించాను 🙏',885,44,700,'#fff');
+ g.fillStyle='rgba(11,31,69,.8)';g.fillRect(90,940,900,170);fitT(`ఈ రోజు BMVS Community: ${tdM.toLocaleString('en-IN')} నిమిషాలు · ${tdP} మంది`,1010,38,700,'#fff');fitT(`సామూహిక ధ్యాన శిఖరం: ${tot.toLocaleString('en-IN')} నిమిషాలు`,1072,38,700,BC('gold'));
+ fitT('Discipline Decides Destiny',1185,46,800,BC('gold'));fitT('ప్రతి రోజు 4:00 AM ధ్యానం · 8:00 PM Live Session',1245,32,600,'#fff');fitT('www.bmvsacademy.com',1305,30,700,'#fff');
+ const blob=await new Promise(r=>c.toBlob(r,'image/png'));const file=new File([blob],'BMVS-Dhyana-Shikharam.png',{type:'image/png'});
+ const txt=`🧘 మా BMVS Community సామూహిక ధ్యాన శిఖరంలో నేను ఈ రోజు ${my} నిమిషాలు ప్రకృతికి బహుకరించాను 🙏\nఈ రోజు BMVS Community: ${tdM.toLocaleString('en-IN')} నిమిషాలు · ${tdP} మంది\nసామూహిక ధ్యాన శిఖరం: ${tot.toLocaleString('en-IN')} నిమిషాలు\n\nDiscipline Decides Destiny · Win the Morning, Win the Life\nప్రతి రోజు 4:00 AM ధ్యానం · 8:00 PM Live Session\n${isPlay()?'https://www.bmvsacademy.com':'https://www.bmvsacademy.com/join/'}`;
+ if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:txt})}
+ else{try{await navigator.clipboard.writeText(txt)}catch(_){}const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='BMVS-Dhyana-Shikharam.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener'),600)}
+ }catch(x){if(x?.name!=='AbortError')alert('Share కాలేదు. మళ్ళీ ప్రయత్నించండి.')}
+ if(b){b.disabled=false;b.textContent='📤 Share 👆'}}
+document.addEventListener('click',e=>{if(e.target&&e.target.id==='peakShare')peakCard()});
 async function mzCard(){const b=$('#mzcard');if(b){b.disabled=true;b.textContent='Preparing card…'}
  try{try{await document.fonts.load('700 40px "Noto Sans Telugu"');await document.fonts.load('800 40px Montserrat')}catch(_){}
  const c=document.createElement('canvas');c.width=1080;c.height=1350;const g=c.getContext('2d');
