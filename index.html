@@ -138,6 +138,18 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 .grid3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 header nav .navapp{color:#fff!important;padding:8px 16px;margin-left:6px}
 .hero .hphoto,.hero .hphoto::before,.hero .hphoto::after{background:none!important;box-shadow:none!important}
+.hero .hphoto img.f{width:100%!important;height:auto!important;aspect-ratio:1/1!important;object-fit:contain!important;border-radius:50%!important}
+@media(max-width:700px){
+ header nav{display:flex!important;margin-left:auto}
+ header nav a:not(.navapp){display:none!important}
+ header nav .navapp{padding:8px 14px;font-size:.9rem}
+ .hero{padding:22px 0 30px!important}
+ .hero .hphoto{max-width:130px!important;margin:0 auto 6px!important}
+ .hero .hgrid{gap:14px!important}
+ .hero h1{font-size:1.55rem!important;line-height:1.2!important;margin-top:10px!important}
+ .hero .kicker{font-size:.62rem!important;letter-spacing:1px!important}
+ .hero p{font-size:.95rem}
+}
 </style>
 </head>
 <body>
