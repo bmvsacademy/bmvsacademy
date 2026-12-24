@@ -895,18 +895,18 @@ document.addEventListener('click',e=>{const t=e.target,v=t&&t.dataset&&t.dataset
 function vMed(){const t=new Date();t.setHours(0,0,0,0);const _hc=f108Btn()+hcCard();
  const L=Object.entries(ALL).filter(([,w])=>w&&w.name);
  const today=L.map(([id,w])=>({id,n:w.name,m:medOn(w,t)})).filter(x=>x.m>0).sort((a,b)=>b.m-a.m);
- const totToday=today.reduce((a,b)=>a+b.m,0);let totAll=0,sess=0;
+ let totToday=today.reduce((a,b)=>a+b.m,0);let totAll=0,sess=0;
  L.forEach(([,w])=>Object.values(w.d||{}).forEach(x=>{const v=+(x?.med)||0;totAll+=v;if(v>0)sess++}));
  {const G=window.BMVS_AGG;if(G&&+G.min>totAll)totAll=+G.min}
  const days=[];for(let i=6;i>=0;i--){const d=new Date(t);d.setDate(d.getDate()-i);let m=0,c=0;L.forEach(([,w])=>{const v=medOn(w,d);if(v>0){m+=v;c++}});days.push({d,m,c})}
- const mx=Math.max(1,...days.map(x=>x.m));
- const bars=days.map(x=>`<div style="display:grid;gap:4px;justify-items:center;align-content:end;height:150px"><b style="font-size:12px">${x.m}</b><div style="width:70%;max-width:36px;height:${Math.max(3,Math.round(x.m/mx*110))}px;background:var(--gold);border-radius:6px 6px 0 0"></div><span class="mut" style="font-size:11px;text-align:center">${x.d.toLocaleDateString('en-IN',{day:'2-digit',month:'short'})}<br>${x.c} 🧘</span></div>`).join('');
+ const mx=Math.max(1,...days.map(x=>x.m));sess=days.reduce((a,b)=>a+b.c,0);let base=L.length,tdN=today.length;{const G=window.BMVS_AGG;if(G){base=Math.max(base,+G.n||0);if(G.day===ymd(t)){tdN=Math.max(tdN,+G.tdP||0);totToday=Math.max(totToday,+G.tdM||0)}}}
+ const bars=days.map(x=>`<div style="display:grid;gap:4px;justify-items:center;align-content:end;height:170px;overflow:hidden"><b style="font-size:12px">${x.m}</b><div style="width:70%;max-width:36px;height:${Math.max(3,Math.round(x.m/mx*100))}px;background:var(--gold);border-radius:6px 6px 0 0"></div><span class="mut" style="font-size:11px;text-align:center">${x.d.toLocaleDateString('en-IN',{day:'2-digit',month:'short'})}<br>${x.c} 🧘</span></div>`).join('');
  const col=`<div class="card" style="border:3px solid var(--gold);background:light-dark(#fffaf0,#1d1a0d)"><span class="lv">సామూహిక ధ్యానం · COLLECTIVE</span>
  ${peakHtml(totAll,Math.max(L.length,+(window.BMVS_AGG&&window.BMVS_AGG.n)||0))}${me&&W?'<div style="text-align:center;margin:-4px 0 10px"><button class="btn" id="peakShare">📤 Share 👆</button></div>':''}
  <p class="m" style="text-align:center;font-size:17px;margin:4px 0 12px">"సృష్టిలో ఒక వ్యక్తి ధ్యానం చేస్తే పులకరిస్తుంది… అలాంటి వ్యక్తుల సంఖ్య ఎంత ఎక్కువైతే అంత సృష్టి పరవశిస్తుంది." — పవన్ చారి</p>
- <div class="score"><div><b>${today.length} / ${L.length}</b><span>ఈ రోజు ధ్యానం చేసిన Warriors</span></div><div><b>${totToday}</b><span>ఈ రోజు సామూహిక నిమిషాలు</span></div><div><b>${totAll.toLocaleString('en-IN')}</b><span>ఇప్పటివరకు మొత్తం నిమిషాలు</span></div><div><b>${sess}</b><span>మొత్తం ధ్యాన sessions</span></div></div>
+ <div class="score"><div><b>${tdN} / ${base}</b><span>ఈ రోజు ధ్యానం చేసిన Warriors</span></div><div><b>${totToday}</b><span>ఈ రోజు సామూహిక నిమిషాలు</span></div><div><b>${totAll.toLocaleString('en-IN')}</b><span>ఇప్పటివరకు మొత్తం నిమిషాలు</span></div><div><b>${sess}</b><span>గత 7 రోజుల ధ్యాన sessions</span></div></div>
  <h3 class="m" style="margin:14px 0 4px;font-size:15px">గత 7 రోజులు — సామూహిక నిమిషాలు</h3><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;border-bottom:1px solid var(--line)">${bars}</div>
- <h3 class="m" style="margin:14px 0 6px;font-size:15px">ఈ రోజు ధ్యానం చేసినవారు 🙏</h3>${today.length?`<div style="display:flex;flex-wrap:wrap;gap:6px">${today.map(x=>`<span style="display:inline-flex;align-items:center;gap:4px">${av(ALL[x.id],26)}</span><span class="lv" style="${x.id===me?'':'background:light-dark(#eef2fb,#1b2846);color:var(--blue2)'}">🧘 ${esc(x.n)} · ${x.m} ని.</span>`).join('')}</div>`:'<p class="mut">ఈ రోజు ఇంకా ఎవరూ నమోదు చేయలేదు — మొదటివారు మీరే అవ్వండి.</p>'}</div>`;
+ <h3 class="m" style="margin:14px 0 6px;font-size:15px">ఈ రోజు ధ్యానం చేసినవారు 🙏</h3>${today.length?`<div style="display:flex;flex-wrap:wrap;gap:6px">${today.map(x=>`<span style="display:inline-flex;align-items:center;gap:4px">${av(ALL[x.id],26)}<span class="lv" style="${x.id===me?'':'background:light-dark(#eef2fb,#1b2846);color:var(--blue2)'}">🧘 ${esc(x.n)} · ${x.m} ని.</span></span>`).join('')}</div>`:'<p class="mut">ఈ రోజు ఇంకా ఎవరూ నమోదు చేయలేదు — మొదటివారు మీరే అవ్వండి.</p>'}</div>`;
  if(!W.name)return banner()+MMC+`<div class="card" style="border-top:4px solid var(--blue2);text-align:center"><span class="lv" style="background:var(--blue2);color:#fff">నా ధ్యానం · INDIVIDUAL</span><p style="margin:10px 0"><button class="btn g" id="belltest">🔔 Play bell sound</button></p><p class="mut" style="margin:0 0 10px">గంటతో ధ్యాన timer మొదలుపెట్టడానికి ముందు My Profile లో పేరు, వయసు Save చేయండి.</p><button class="btn" data-go="me">Open My Profile</button></div>`+col;
  const cur=dayNo(W.start),age=+W.age||0;let my=0,dn=0,hit=0,streak=0,best=0;
  for(let n=1;n<=cur;n++){const v=+(W.d?.[n]?.med)||0;my+=v;if(v>0)dn++;if(age&&v>=age)hit++;best=Math.max(best,v)}
@@ -950,10 +950,10 @@ const cB=(ph,nm,msg)=>{ph=String(ph||'').replace(/\D/g,'').slice(-10);if(ph.leng
 let MD=0,MSEL=11,MLAST=null;try{MD=+localStorage.getItem('bmvs_md')||0}catch(_){}
 let MCK=null;try{MCK=+localStorage.getItem('bmvs_mck')||null}catch(_){}
 /* ప్రతి second లెక్క: last checkpoint నుంచి ఇప్పటి వరకు seconds ని ఈ రోజు ధ్యానం లో కలుపుతుంది; 60 కంటే తక్కువ seconds W.mcs లో carry */
-function medCredit(force,end){if(!MT||!W||!W.start)return 0;let e=end||Date.now();if(MD)e=Math.min(e,MT+MD*60000);const from=Math.max(MCK||MT,MT),sec=Math.floor((e-from)/1000);if(sec<=0)return 0;
+function medCredit(force,end){if(!MT||!W||!W.start)return 0;let e=end||Date.now();/* 24 Dec: Pavan "లెక్కలు తప్పు" - Open timer మర్చిపోతే గంటలు కలుస్తున్నాయి: ఒక session గరిష్ఠం 4 గంటలు */e=Math.min(e,MT+(MD||240)*60000);const from=Math.max(MCK||MT,MT),sec=Math.floor((e-from)/1000);if(sec<=0)return 0;
  const cur=dayNo(W.start);if(cur<1||state!=='ok'||!writable)return 0;const t0=new Date(e);t0.setHours(0,0,0,0);let pre=0;if(from<+t0&&cur>1){pre=Math.floor((+t0-from)/1000);if(pre>sec)pre=sec}
  /* 22 Dec: అర్ధరాత్రి దాటిన session: 12 గంటల ముందు seconds నిన్నటి రోజుకు, తర్వాతవి ఈ రోజుకు */
- const addMin=(n,s)=>{const tot=(+W.mcs||0)+s,m=Math.floor(tot/60);W.mcs=tot%60;if(m){const x=day(n);x.med=String((+x.med||0)+m)}return m};
+ const addMin=(n,s)=>{const tot=(+W.mcs||0)+s,m=Math.floor(tot/60);W.mcs=tot%60;if(m){const x=day(n);x.med=String(Math.min(1440,(+x.med||0)+m))}return m};
  let m=0;if(pre>0)m+=addMin(cur-1,pre);m+=addMin(cur,sec-pre);if(m&&db&&me&&Date.now()-(window.__bls||0)>300000){window.__bls=Date.now();db.doc('users/'+me).set({last:Date.now()},{merge:true}).catch(()=>{})}
  MCK=from+sec*1000;try{localStorage.setItem('bmvs_mck',MCK)}catch(_){}if(m||force){queue();if(force&&typeof flush==='function')try{flush()}catch(_){}}return sec}
 setInterval(()=>{if(MT&&Date.now()-Math.max(MCK||MT,MT)>=300000)medCredit()},15000);
