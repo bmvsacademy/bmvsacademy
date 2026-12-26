@@ -883,7 +883,7 @@ const ytOk=u=>/^https:\/\/(youtu\.be|www\.youtube\.com|youtube\.com|m\.youtube\.
 function liveSlot(){const d=new Date(Date.now()+5.5*36e5),m=d.getUTCHours()*60+d.getUTCMinutes();return m>=230&&m<330?'am':m>=1190&&m<1290?'pm':''}
 function ytId(u){u=String(u||'');const m=u.match(/youtu\.be\/([\w-]{6,20})/)||u.match(/[?&]v=([\w-]{6,20})/)||u.match(/youtube\.com\/(?:live|embed|shorts)\/([\w-]{6,20})/);return m?m[1]:''}
 function liveTick(){try{const mainEl=document.getElementById('main');if(!mainEl||!mainEl.parentNode)return;let b=document.getElementById('liveBox');
- const sl=liveSlot(),y=YTFB||{},fresh=(+y.at||0)>Date.now()-20*36e5,id=sl&&fresh?ytId(y[sl]):'',ha=hasAcc(),paid=owner||ha===true,show=!!sl&&!!me&&(paid?!!id:ha===false);
+ const sl=liveSlot(),y=YTFB||{},fresh=(+y.at||0)>Date.now()-20*36e5,sd=new Date(Date.now()+5.5*36e5).toISOString().slice(0,10),ss=SESS||{},id=sl?((fresh&&ytId(y[sl]))||(ss.date===sd&&ss[sl]?ytId(ss[sl+'u']):'')):'',ha=hasAcc(),paid=owner||ha===true,show=!!sl&&!!me&&(paid?!!id:ha===false);
  if(!show){if(b)b.remove();return}
  if(!b){b=document.createElement('div');b.id='liveBox';b.className='card';b.style.cssText='border:2px solid #d62828;padding:10px;margin:8px auto;max-width:900px';mainEl.parentNode.insertBefore(b,mainEl)}
  const key=paid?id:'lock';if(b.dataset.k===key)return;b.dataset.k=key;
