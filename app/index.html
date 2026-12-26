@@ -574,16 +574,17 @@ function pushCard(){if(!me||!W||!window.BMVS_VAPID)return'';
 document.addEventListener('click',e=>{if(e.target&&e.target.id==='pushOn')pushToken(true)});
 let PUSHR=0;setInterval(()=>{if(!PUSHR&&W&&me&&state==='ok'&&writable){PUSHR=1;setTimeout(()=>pushToken(false),3000)}},5000);
 /* Notice Board rotation (Founder rule 26 Dec): 9 PM-4 AM IST morning 4 AM poster, 4 AM-9 PM today's 8 PM poster */
+function ntcApp(it){const c=capFull(it);return(isPlay()||c.indexOf('bmvsacademy.com/app')>=0)?c:c+'\n📱 BMVS ONE App: https://www.bmvsacademy.com/app'}
 function ntcRot(){try{if(!Array.isArray(PST)||!PST.length)return null;const ist=new Date(Date.now()+5.5*36e5),h=ist.getUTCHours(),day=ist.toISOString().slice(0,10);
  const perm=((PST.find(g=>g&&g.date==='permanent')||{}).items||[]).find(i=>/4am/.test(i.file));
  const eg=PST.find(g=>g&&g.date===day),ev=eg&&(eg.items||[]).find(i=>/8pm/.test(i.file)&&!(isPlay()&&i.web));
  const WD=['ఆదివారం','సోమవారం','మంగళవారం','బుధవారం','గురువారం','శుక్రవారం','శనివారం'],MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
- if(h>=4&&h<21&&ev)return{id:'rot',t:'🔥 ఈ రోజు 8 PM · '+ev.title,img:'posters/'+ev.file,body:'',cap:capFull(ev),zoom:true,showcap:true};
+ if(h>=4&&h<21&&ev)return{id:'rot',t:'🔥 ఈ రోజు 8 PM · '+ev.title,img:'posters/'+ev.file,body:'',cap:ntcApp(ev),zoom:true,showcap:true};
  if(!perm)return null;
- if(h>=4&&h<21)return{id:'rot',t:'🧘 BMVS Daily Sessions · 4:00 AM',img:'posters/'+perm.file,body:'',cap:capFull(perm),zoom:true,showcap:true};
+ if(h>=4&&h<21)return{id:'rot',t:'🧘 BMVS Daily Sessions · 4:00 AM',img:'posters/'+perm.file,body:'',cap:ntcApp(perm),zoom:true,showcap:true};
  const tm=h>=21,md=new Date(ist.getTime()+(tm?864e5:0)),lb=WD[md.getUTCDay()]+', '+md.getUTCDate()+' '+MO[md.getUTCMonth()]+' '+md.getUTCFullYear();
  const it=Object.assign({},perm,{caption:'Great Morning, Warriors! 🌅\n'+(tm?'రేపు ఉదయం':'ఈ రోజు ఉదయం')+' · '+lb+'\n\n'+String(perm.caption||'')});
- return{id:'rot',t:'🌅 '+(tm?'రేపు':'ఈ రోజు')+' ఉదయం Session · '+lb,img:'posters/'+perm.file,body:'',cap:capFull(it),zoom:true,showcap:true}}catch(_){return null}}
+ return{id:'rot',t:'🌅 '+(tm?'రేపు':'ఈ రోజు')+' ఉదయం Session · '+lb,img:'posters/'+perm.file,body:'',cap:ntcApp(it),zoom:true,showcap:true}}catch(_){return null}}
 function vNotice(){if(!NTC||(!NTC.length&&NTCE&&Date.now()-NTCE>5000)){const was=NTC;NTCE=0;fetch('data/notices.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{NTC=Array.isArray(j)?j:[];if(view==='notice')render()}).catch(()=>{NTC=[];NTCE=Date.now();if(view==='notice')render()});if(!was)return'<div class="card mut">Notice Board లోడ్ అవుతోంది…</div>'}
  if(PST===null){PST=undefined;fetch('posters/posters.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{PST=Array.isArray(j)?j:[];if(view==='notice')render()}).catch(()=>{PST=null})}
  const R=ntcRot(),L=[...(R?[R]:[]),...(NTC||[]).filter(n=>n&&!(isPlay()&&n.web)&&!(n.until&&Date.now()>Date.parse(n.until))).slice(0,20)];window.NTCL=L;const G='#D4AF37';
