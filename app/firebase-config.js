@@ -23,3 +23,5 @@ window.BMVS_USE_EMULATOR = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) 
 if (window.BMVS_USE_EMULATOR) {
   window.BMVS_FIREBASE_CONFIG = { apiKey: "demo-key", authDomain: "demo-bmvs.firebaseapp.com", projectId: "demo-bmvs", appId: "1:1:web:1" };
 }
+// Web push (free Firebase Cloud Messaging): public "Key pair" from Firebase console -> Project settings -> Cloud Messaging -> Web Push certificates. Not secret. Empty = notifications off.
+window.BMVS_VAPID = "";
