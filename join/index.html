@@ -121,7 +121,8 @@ footer a{color:#fff}
 
 <script>
 (function(){
-var HOOK='https://hooks.zapier.com/hooks/catch/29784464/CTkOGtZxHKy9k5tm/';
+/* 26 Dec 2026: Pavan 'Zapier vaddu' - leads go only to Firestore leads/ (public create, Founder-only read) */
+var FS='https://firestore.googleapis.com/v1/projects/bmvs-academy/databases/(default)/documents/leads?key=AIzaSyDUNge_aluWURhYbhPsG75ez8MIIy3y0DY';
 var PAY={day:'https://rzp.io/rzp/caMnnIfK',ori:'https://rzp.io/rzp/l8rQlaj',d30:'https://rzp.io/rzp/TjSd2kSE',life:'https://rzp.io/rzp/5MIN0LB',ws:''};
 var OFFER_END=Date.parse('2027-01-08T23:59:59+05:30');
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -143,12 +144,13 @@ document.getElementById('f').addEventListener('submit',function(e){e.preventDefa
  if(!tw){err.textContent='మీ ఊరు రాయండి.';return}
  if(!c){err.textContent='పైన ఒక option ఎంచుకోండి.';return}
  err.textContent='';var b=document.getElementById('sb');b.disabled=true;b.textContent='పంపుతున్నాం…';
- var body=new URLSearchParams({name:nm,phone:ph,town:tw,choice:c,ref:ref,website:g('website')});
+ var sv=function(v){return{stringValue:String(v)}};var body=JSON.stringify({fields:{name:sv(nm.slice(0,80)),phone:sv(ph.slice(0,16)),town:sv(tw.slice(0,80)),choice:sv(c),ref:sv(ref),at:{integerValue:String(Date.now())}}});
  var done=function(){document.getElementById('formCard').style.display='none';var n=document.getElementById('next');n.style.display='block';
   document.getElementById('nxH').textContent=nm+' గారు, ధన్యవాదాలు! 🙏';
   document.getElementById('nxP').innerHTML=c==='day'?'మీరు ఎంచుకున్నది <b>₹9 · 1 Day Access</b> (24 గంటలు పూర్తి BMVS ONE App). కింది button తో payment పూర్తి చేయండి.':c==='d30'?'మీరు ఎంచుకున్నది <b>₹999 · Warriors 30 Days Challenge</b> (ఒక batch). కింది button తో payment పూర్తి చేయండి.':c==='ws'?'మీరు ఎంచుకున్నది <b>₹1,999 · Automation Workshop</b> (1 Jan నుంచి ప్రతి రోజు 5–6 AM). Registration link త్వరలో వస్తుంది, మీ WhatsApp కి పంపుతాం.':c==='ori'?'మీరు ఎంచుకున్నది <b>₹99 Orientation</b> (Speakers Week 21 Dec నుంచి + 1 Jan రాత్రి 8 PM). కింది button తో payment పూర్తి చేయండి.':'మీరు ఎంచుకున్నది <b>₹999 Founding Membership</b> (30 Days Challenge 2 Jan నుంచి + BMVS App + 🏅 Founding Warrior badge). 8 Jan 2027 లోపు కట్టండి, తర్వాత ₹5,555.';
   var a=document.getElementById('nxPay');a.style.display=PAY[c]?'':'none';a.href=PAY[c]||'#';a.textContent='💳 ₹'+(c==='day'?'9':c==='ori'?'99':c==='d30'?'999':(Date.now()>OFFER_END?'5,555':'999'))+' కట్టండి';n.scrollIntoView({behavior:'smooth'})};
- try{fetch(HOOK,{method:'POST',mode:'no-cors',body:body}).then(done,done)}catch(_){done()}
+ if(g('website')){done();return}
+ try{fetch(FS,{method:'POST',headers:{'Content-Type':'application/json'},body:body}).then(done,done)}catch(_){done()}
 });
 })();
 </script>
