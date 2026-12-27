@@ -1424,7 +1424,7 @@ function navTrack(){const b=document.getElementById('bkBtn');if(NVL===null){NVL=
 addEventListener('popstate',e=>{const r=document.getElementById('rdr');if(r&&r.classList.contains('on')&&typeof closeReader==='function'){closeReader();try{history.pushState({bv:view,d:NVD},'')}catch(_){}return}const s=e.state;if(s&&s.bv){NVD=s.d||0;if(s.bv!==view){NVPOP=true;view=s.bv;render();if(typeof toTabs==='function')toTabs()}else{const b=document.getElementById('bkBtn');if(b)b.hidden=!(NVD>0)}}});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#bkBtn'))history.back()});
 /* 22 Dec: Pavan - login అయ్యాక వివరాలు తప్పనిసరి (పేరు, WhatsApp, ఊరు). ఇవ్వకపోతే app తెరుచుకోదు. వివరాలు BMVS CRM కి (website form లాగే) */
-const CRMHOOK='https://hooks.zapier.com/hooks/catch/29784464/CTkOGtZxHKy9k5tm/';
+const CRMHOOK='https://script.google.com/macros/s/AKfycbyMTu1mwLlW6232ppT9wQqjFUw_VBzLuKOv-BepdIZWqeO-VXNMk5XECkLngkQsllEamQ/exec'; /* 27 Dec: free BMVS Lead Intake (Registration sheet) */
 /* 22 Dec: Pavan - join చేసేటప్పుడు 3 దారులు: Warrior / Technician / Customer (W.role). పాత members (పేరు ఉన్నవాళ్లు) = Warrior */
 function roleNeed(){return !!(me&&W&&state==='ok'&&!owner&&!W.role&&!String(W.name||'').trim())}
 function roleCard(){const B=(r,ic,t,d)=>`<button class="btn" data-role="${r}" style="width:100%;display:grid;gap:2px;text-align:center;padding:14px;margin-top:10px"><span style="font-size:28px">${ic}</span><b style="font-size:18px">${t}</b><span style="font-size:13px;font-weight:600">${d}</span></button>`;
