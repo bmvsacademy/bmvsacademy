@@ -24,4 +24,4 @@ if (window.BMVS_USE_EMULATOR) {
   window.BMVS_FIREBASE_CONFIG = { apiKey: "demo-key", authDomain: "demo-bmvs.firebaseapp.com", projectId: "demo-bmvs", appId: "1:1:web:1" };
 }
 // Web push (free Firebase Cloud Messaging): public "Key pair" from Firebase console -> Project settings -> Cloud Messaging -> Web Push certificates. Not secret. Empty = notifications off.
-window.BMVS_VAPID = "";
+window.BMVS_VAPID = "BLLfo1EpNrddkDz4V7Plx8-fx8rD-ooNoYssrvJ7E2JtYNRE2FUkpf9xOfSTOt97SIS7UpGSUjL-ArjvQ288I-I"; /* Web Push public key (public by design), set 27 Dec 2026 */
