@@ -55,41 +55,41 @@
       html += '<p class="tag" style="line-height:1.6"><b>Discipline Decides Destiny</b><br>Win the Morning<br>Win the Life</p></div>';
       box.innerHTML = html; box.style.display = 'flex'; return;
     }
-    html += '<p class="tag">ఇక చాలు... ఈ రోజు సాధనే మీ Evidence</p>';
+    html += '<p class="tag">Enough... today’s practice is your Evidence</p>';
     if (inAppBrowser()) {
-      html += '<div class="warn">ఈ link Instagram / Facebook లోపల తెరుచుకుంది. ఇక్కడ Google login పని చేయదు.<br>' +
-        'పైన ⋮ నొక్కి <b>"Open in Chrome"</b> / <b>"Open in browser"</b> ఎంచుకోండి.</div>' +
-        '<button class="p" id="bmvsCopy">Link copy చేయండి</button>';
+      html += '<div class="warn">This link opened inside Instagram / Facebook. Google login does not work here.<br>' +
+        'Press ⋮ at the top and <b>"Open in Chrome"</b> / <b>"Open in browser"</b> choose it.</div>' +
+        '<button class="p" id="bmvsCopy">Copy link</button>';
     }
-    html += '<button class="g" id="bmvsGoogle">' + G_SVG + '<span>Google తో Login అవ్వండి</span></button>';
+    html += '<button class="g" id="bmvsGoogle">' + G_SVG + '<span>Login with Google</span></button>';
     html += '<a href="https://www.bmvsacademy.com/" target="_blank" rel="noopener" style="display:block;margin-top:12px;color:#D4AF37;font-weight:700;font-size:14px">🌐 BMVS Website: bmvsacademy.com →</a>';
     if (window.BMVS_EMAIL_LOGIN) {
-      html += '<div style="margin-top:8px;font-size:13px;color:#c9d4f5">లేదా email, password తో</div>' +
-        '<input id="bmvsNm" placeholder="మీ పేరు (కొత్త account కి)" style="display:none">' +
+      html += '<div style="margin-top:8px;font-size:13px;color:#c9d4f5">or with email and password</div>' +
+        '<input id="bmvsNm" placeholder="Your name (for a new account)" style="display:none">' +
         '<input id="bmvsEm" type="email" autocomplete="email" placeholder="Email">' +
-        '<div style="position:relative"><input id="bmvsPw" type="password" autocomplete="current-password" placeholder="Password (కనీసం 6 అక్షరాలు)" style="padding-right:48px">' +
-        '<button type="button" id="bmvsPwEye" aria-label="Password చూపించు" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:20px;width:40px;height:40px;cursor:pointer;padding:0;margin:0;box-shadow:none">👁</button></div>' +
+        '<div style="position:relative"><input id="bmvsPw" type="password" autocomplete="current-password" placeholder="Password (at least 6 characters)" style="padding-right:48px">' +
+        '<button type="button" id="bmvsPwEye" aria-label="Show password" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:20px;width:40px;height:40px;cursor:pointer;padding:0;margin:0;box-shadow:none">👁</button></div>' +
         '<button class="p" id="bmvsEmIn">Login</button>' +
-        '<div style="display:flex;gap:8px"><button class="p" id="bmvsEmNew" style="background:#e9edf9;font-size:14px">కొత్త account</button>' +
-        '<button class="p" id="bmvsEmReset" style="background:#e9edf9;font-size:14px">Password మర్చిపోయారా?</button></div>';
+        '<div style="display:flex;gap:8px"><button class="p" id="bmvsEmNew" style="background:#e9edf9;font-size:14px">New account</button>' +
+        '<button class="p" id="bmvsEmReset" style="background:#e9edf9;font-size:14px">Forgot password?</button></div>';
     }
     if (window.BMVS_PHONE_LOGIN) {
-      html += '<div style="margin-top:8px;font-size:13px;color:#c9d4f5">లేదా phone number తో</div>' +
-        '<input id="bmvsPh" inputmode="numeric" maxlength="10" placeholder="10 అంకెల mobile number">' +
-        '<div id="bmvsCap"></div><button class="p" id="bmvsSend">OTP పంపండి</button>' +
-        '<input id="bmvsOtp" inputmode="numeric" maxlength="6" placeholder="6 అంకెల OTP" style="display:none">' +
+      html += '<div style="margin-top:8px;font-size:13px;color:#c9d4f5">or with phone number</div>' +
+        '<input id="bmvsPh" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number">' +
+        '<div id="bmvsCap"></div><button class="p" id="bmvsSend">Send OTP</button>' +
+        '<input id="bmvsOtp" inputmode="numeric" maxlength="6" placeholder="6-digit OTP" style="display:none">' +
         '<button class="p" id="bmvsVerify" style="display:none">Login</button>';
     }
     html += '<div class="err" id="bmvsErr"></div>' +
-      '<div class="note">మీ daily habits, మీ వివరాలు మీ account లో మాత్రమే భద్రంగా save అవుతాయి. ' +
-      'మీ record మీకు, Founder కి మాత్రమే కనిపిస్తుంది.</div></div>';
+      '<div class="note">Your daily habits and details are saved safely only in your account. ' +
+      'Your record is visible only to you and the Founder.</div></div>';
     box.innerHTML = html; box.style.display = 'flex';
     el('bmvsGoogle').onclick = googleLogin;
     if (el('bmvsCopy')) el('bmvsCopy').onclick = function () {
       var u = location.href;
       (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () {
-        showErr(''); el('bmvsCopy').textContent = 'Copy అయింది ✓ Chrome లో paste చేయండి';
-      }, function () { window.prompt('ఈ link copy చేసి Chrome లో తెరవండి', u); });
+        showErr(''); el('bmvsCopy').textContent = 'Copied ✓ Paste it in Chrome';
+      }, function () { window.prompt('Copy this link and open it in Chrome', u); });
     };
     if (window.BMVS_PHONE_LOGIN) wirePhone();
     if (window.BMVS_EMAIL_LOGIN) wireEmail();
@@ -99,17 +99,17 @@
   function friendly(e) {
     var c = (e && e.code) || '';
     if (c === 'auth/popup-closed-by-user' || c === 'auth/cancelled-popup-request') return '';
-    if (c === 'auth/network-request-failed') return 'Internet connection లేదు. Net on చేసి మళ్ళీ ప్రయత్నించండి.';
-    if (c === 'auth/unauthorized-domain') return 'ఈ website ఇంకా Firebase లో add కాలేదు. Founder కి తెలియజేయండి.';
-    if (c === 'auth/invalid-email') return 'Email సరిగా లేదు.';
-    if (c === 'auth/email-already-in-use') return 'ఈ email తో ఇప్పటికే account ఉంది. Login నొక్కండి.';
-    if (c === 'auth/weak-password') return 'Password కనీసం 6 అక్షరాలు ఉండాలి.';
-    if (c === 'auth/invalid-credential' || c === 'auth/wrong-password' || c === 'auth/user-not-found' || c === 'auth/invalid-login-credentials') return 'Email లేదా password తప్పు. మళ్ళీ చూడండి, లేదా "Password మర్చిపోయారా?" నొక్కండి.';
-    if (c === 'auth/operation-not-allowed') return 'ఈ login పద్ధతి ఇంకా on కాలేదు. Founder కి తెలియజేయండి.';
-    if (c === 'auth/invalid-phone-number') return 'Phone number సరిగా లేదు. 10 అంకెలు పెట్టండి.';
-    if (c === 'auth/invalid-verification-code') return 'OTP తప్పు. మళ్ళీ చూసి పెట్టండి.';
-    if (c === 'auth/too-many-requests') return 'చాలా సార్లు ప్రయత్నించారు. కొద్దిసేపు ఆగి మళ్ళీ ప్రయత్నించండి.';
-    return 'Login కాలేదు. మళ్ళీ ప్రయత్నించండి. (' + (c || 'error') + ')';
+    if (c === 'auth/network-request-failed') return 'No internet connection. Turn on data and try again.';
+    if (c === 'auth/unauthorized-domain') return 'This website is not added in Firebase yet. Tell the Founder.';
+    if (c === 'auth/invalid-email') return 'Email is not valid.';
+    if (c === 'auth/email-already-in-use') return 'An account already exists with this email. Press Login.';
+    if (c === 'auth/weak-password') return 'Password must be at least 6 characters.';
+    if (c === 'auth/invalid-credential' || c === 'auth/wrong-password' || c === 'auth/user-not-found' || c === 'auth/invalid-login-credentials') return 'Wrong email or password. Check again, or press "Forgot password?".';
+    if (c === 'auth/operation-not-allowed') return 'This login method is not on yet. Tell the Founder.';
+    if (c === 'auth/invalid-phone-number') return 'Phone number is not valid. Enter 10 digits.';
+    if (c === 'auth/invalid-verification-code') return 'Wrong OTP. Check and enter again.';
+    if (c === 'auth/too-many-requests') return 'Too many attempts. Wait a while and try again.';
+    return 'Login failed. Try again. (' + (c || 'error') + ')';
   }
 
   function googleLogin() {
@@ -131,14 +131,14 @@
     el('bmvsPwEye').onclick = function () {
       var i = el('bmvsPw'), show = i.type === 'password';
       i.type = show ? 'text' : 'password'; this.textContent = show ? '🙈' : '👁';
-      this.setAttribute('aria-label', show ? 'Password దాచు' : 'Password చూపించు');
+      this.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
     };
     el('bmvsEmIn').onclick = function () {
       showErr(''); var v = vals();
-      if (!v.e || v.p.length < 6) { showErr('Email, 6 అక్షరాల password పెట్టండి.'); return; }
+      if (!v.e || v.p.length < 6) { showErr('Enter email and a 6-character password.'); return; }
       if (newMode) {
         var nm = (el('bmvsNm').value || '').trim();
-        if (!nm) { showErr('మీ పేరు పెట్టండి.'); return; }
+        if (!nm) { showErr('Enter your name.'); return; }
         auth.createUserWithEmailAndPassword(v.e, v.p).then(function (r) {
           return r.user.updateProfile({ displayName: nm }).then(function () { if (window.bmvsSaveProfile) window.bmvsSaveProfile(r.user); });
         }).catch(function (e) { showErr(friendly(e)); });
@@ -149,14 +149,14 @@
     el('bmvsEmNew').onclick = function () {
       newMode = !newMode; showErr('');
       el('bmvsNm').style.display = newMode ? 'block' : 'none';
-      el('bmvsEmIn').textContent = newMode ? 'Account చేసి Login' : 'Login';
-      el('bmvsEmNew').textContent = newMode ? 'నాకు account ఉంది' : 'కొత్త account';
+      el('bmvsEmIn').textContent = newMode ? 'Create account and Login' : 'Login';
+      el('bmvsEmNew').textContent = newMode ? 'I have an account' : 'New account';
       el('bmvsPw').setAttribute('autocomplete', newMode ? 'new-password' : 'current-password');
     };
     el('bmvsEmReset').onclick = function () {
       showErr(''); var e = vals().e;
-      if (!e) { showErr('ముందు మీ email పెట్టండి.'); return; }
-      auth.sendPasswordResetEmail(e).then(function () { showErr('Password మార్చే link మీ email కి పంపాం. Inbox / Spam చూడండి.'); })
+      if (!e) { showErr('First enter your email.'); return; }
+      auth.sendPasswordResetEmail(e).then(function () { showErr('We sent a password reset link to your email. Check Inbox / Spam.'); })
         .catch(function (x) { showErr(friendly(x)); });
     };
   }
@@ -166,11 +166,11 @@
     el('bmvsSend').onclick = function () {
       showErr('');
       var n = (el('bmvsPh').value || '').replace(/\D/g, '');
-      if (n.length !== 10) { showErr('10 అంకెల mobile number పెట్టండి.'); return; }
+      if (n.length !== 10) { showErr('Enter a 10-digit mobile number.'); return; }
       if (!verifier) verifier = new firebase.auth.RecaptchaVerifier('bmvsCap', { size: 'invisible' });
       auth.signInWithPhoneNumber('+91' + n, verifier).then(function (r) {
         confirmRes = r; el('bmvsOtp').style.display = 'block'; el('bmvsVerify').style.display = 'flex';
-        el('bmvsSend').textContent = 'OTP మళ్ళీ పంపండి';
+        el('bmvsSend').textContent = 'Resend OTP';
       }).catch(function (e) { showErr(friendly(e)); });
     };
     el('bmvsVerify').onclick = function () {
@@ -237,7 +237,7 @@
   };
   window.bmvsSignOut = function () {
     if (!auth) return;
-    if (!window.confirm('Logout అవ్వాలా?')) return;
+    if (!window.confirm('Log out?')) return;
     auth.signOut().then(function () { location.reload(); });
   };
 

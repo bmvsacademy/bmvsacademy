@@ -16,10 +16,10 @@
 
   window.bmvsMigrateCard = function () {
     if (!document.body.classList.contains('bmvs-owner')) return '';
-    return '<div class="card" style="border:2px solid var(--blue2)"><h3 class="m" style="margin-top:0">పాత app నుండి members ని కలపడం</h3>' +
-      '<p class="mut" style="line-height:1.6">పాత Claude app లో Founder tab లో <b>⬇ Full member backup (JSON)</b> నొక్కి file save చేయండి. ఇక్కడ ఆ file upload చేయండి. ' +
-      'తర్వాత ప్రతి member Google తో login అయ్యాక, వారి పాత record ని ఒక్క tap తో కలపండి.</p>' +
-      '<button class="btn" type="button" onclick="bmvsMigrateOpen()">తెరవండి</button></div>';
+    return '<div class="card" style="border:2px solid var(--blue2)"><h3 class="m" style="margin-top:0">Merge members from the old app</h3>' +
+      '<p class="mut" style="line-height:1.6">In the old Claude app, in the Founder tab press <b>⬇ Full member backup (JSON)</b> and save the file. Upload that file here. ' +
+      'Then after each member logs in with Google, merge their old record in one tap.</p>' +
+      '<button class="btn" type="button" onclick="bmvsMigrateOpen()">Open</button></div>';
   };
 
   var ov = null;
@@ -44,14 +44,14 @@
 
   var parsed = null, msg = '';
   function draw() {
-    ov.innerHTML = '<div class="w"><button class="x" onclick="bmvsMigrateClose()">← వెనక్కి</button>' +
-      '<h2>పాత app members ని కలపడం</h2>' +
-      '<div class="c"><b>① పాత app backup file upload</b><p class="mut">పాత app → Founder → ⬇ Full member backup (JSON) నొక్కి వచ్చిన .json file ఎంచుకోండి. ఈ file ఎవరికీ పంపకండి.</p>' +
+    ov.innerHTML = '<div class="w"><button class="x" onclick="bmvsMigrateClose()">← Back</button>' +
+      '<h2>Merge old app members</h2>' +
+      '<div class="c"><b>① Upload old app backup file</b><p class="mut">Old app → Founder → press ⬇ Full member backup (JSON) and choose the .json file. Do not send this file to anyone.</p>' +
       '<input type="file" id="bmvsMigFile" accept=".json,application/json"><div id="bmvsMigParse" class="mut">' + (msg || '') + '</div></div>' +
-      '<div class="c"><b>② కలపాల్సిన members</b><div id="bmvsMigList" class="mut">Loading…</div></div>' +
-      '<div class="c"><b>③ పాత UTRs ని UTR register లో పెట్టడం</b><p class="mut">కొత్త app లో ఒక UTR ఒక్కసారే నమోదు అవుతుంది. పాత చెల్లింపుల UTRs ని register లో పెడితే, ఎవరూ వాటిని మళ్ళీ వాడలేరు. ' +
-      'ముందు <b>Check</b> నొక్కండి (ఏమీ save కాదు). Duplicate UTRs list చూసి, తర్వాత <b>Register లో పెట్టు</b> నొక్కండి. ఏ member చెల్లింపు నమోదూ మారదు, తొలగించబడదు.</p>' +
-      '<button type="button" onclick="bmvsUtrBackfill(false)">Check</button> <button type="button" class="g" onclick="bmvsUtrBackfill(true)">Register లో పెట్టు</button>' +
+      '<div class="c"><b>② Members to merge</b><div id="bmvsMigList" class="mut">Loading…</div></div>' +
+      '<div class="c"><b>③ Put old UTRs in the UTR register</b><p class="mut">In the new app a UTR can be recorded only once. If old payment UTRs are in the register, no one can reuse them. ' +
+      'First <b>Check</b> press it (nothing is saved). Check the duplicate UTRs list, then <b>Put in register</b> press it. No member payment record changes or is deleted.</p>' +
+      '<button type="button" onclick="bmvsUtrBackfill(false)">Check</button> <button type="button" class="g" onclick="bmvsUtrBackfill(true)">Put in register</button>' +
       '<div id="bmvsUtrOut" class="mut" style="margin-top:8px"></div></div></div>';
     document.getElementById('bmvsMigFile').onchange = onFile;
     loadList();
@@ -68,9 +68,9 @@
         if (!W || typeof W !== 'object' || !Object.keys(W).length) throw new Error('no members');
         parsed = B;
         var n = Object.keys(W).filter(function (k) { return W[k] && W[k].name; }).length;
-        out.innerHTML = '<span class="ok">' + n + ' members దొరికారు.</span> ' + (B.taken ? 'Backup: ' + esc(String(B.taken).slice(0, 10)) : '') +
-          '<br><button class="g" style="margin-top:8px" onclick="bmvsMigrateImport()">కొత్త app లో save చేయండి</button>';
-      } catch (x) { parsed = null; out.innerHTML = '<span class="er">ఈ file పాత app backup లా లేదు. మళ్ళీ ఎంచుకోండి.</span>'; }
+        out.innerHTML = '<span class="ok">' + n + ' members found.</span> ' + (B.taken ? 'Backup: ' + esc(String(B.taken).slice(0, 10)) : '') +
+          '<br><button class="g" style="margin-top:8px" onclick="bmvsMigrateImport()">Save in the new app</button>';
+      } catch (x) { parsed = null; out.innerHTML = '<span class="er">This file does not look like an old app backup. Choose again.</span>'; }
     };
     r.readAsText(f);
   }
@@ -83,7 +83,7 @@
     var ids = Object.keys(W).filter(function (k) { return W[k] && typeof W[k] === 'object'; });   // every old record, even without a name
     Object.keys(V).forEach(function (k) { if (ids.indexOf(k) < 0 && V[k] && Array.isArray(V[k].pay) && V[k].pay.length) ids.push(k); });
     function payName(k) { var p = (V[k] && V[k].pay) || []; for (var i = p.length - 1; i >= 0; i--) if (p[i] && p[i].nm) return String(p[i].nm); return ''; }
-    var out = document.getElementById('bmvsMigParse'); out.textContent = 'Save అవుతోంది…';
+    var out = document.getElementById('bmvsMigParse'); out.textContent = 'Saving…';
     fs().doc('config/idmap').get().then(function (ms) { var MAP = (ms.exists && ms.data().map) || {}; importWith(MAP); }).catch(function () { importWith({}); });
     function importWith(MAP) {
     var batch = fs().batch(), ops = 0, batches = [batch];
@@ -115,10 +115,10 @@
       }
       return Promise.all(batches.map(function (b) { return b.commit(); }));
     }).then(function () {
-      msg = '<span class="ok">✓ ' + ids.length + ' పాత members save అయ్యారు. ఇప్పుడు క్రింద కలపండి.</span>' +
-        (C.wid && C.wid.ids ? ' <span class="ok">Warrior IDs ' + Object.keys(C.wid.ids).length + ' కూడా వచ్చాయి.</span>' : ' <span class="er">ఈ backup లో Warrior IDs లేవు. కొత్త backup తీసి మళ్ళీ upload చేయండి.</span>');
+      msg = '<span class="ok">✓ ' + ids.length + ' old members saved. Now merge below.</span>' +
+        (C.wid && C.wid.ids ? ' <span class="ok">Warrior IDs ' + Object.keys(C.wid.ids).length + ' also came.</span>' : ' <span class="er">This backup has no Warrior IDs. Take a new backup and upload again.</span>');
       parsed = null; draw();
-    }).catch(function (x) { out.innerHTML = '<span class="er">Save కాలేదు: ' + esc(x && x.code || x) + '</span>'; });
+    }).catch(function (x) { out.innerHTML = '<span class="er">Not saved: ' + esc(x && x.code || x) + '</span>'; });
     }
   };
 
@@ -140,14 +140,14 @@
       var T = { rec: L.length, days: 0, min: 0, ticks: 0, mit: 0, pay: 0, ph: 0 };
       L.forEach(function (l) { var d = (l.w && l.w.d) || {}; if (l.w && l.w.ph) T.ph++; T.pay += ((l.vint && l.vint.pay) || []).length;
         Object.keys(d).forEach(function (k) { var x = d[k] || {}; T.days++; T.min += +x.med || 0; T.ticks += (x.h || []).filter(Boolean).length; T.mit += (x.mit || []).length; }); });
-      var chk = '<div class="c" style="border:2px solid #0F3D91;margin:0 0 10px"><b>పాత app data check (కొత్త app లో save అయినవి)</b>' +
-        '<div class="row">Members records: <b>' + T.rec + '</b> · అందరి tick రోజులు (మొత్తం): <b>' + T.days + '</b> · ధ్యాన నిమిషాలు: <b>' + Math.round(T.min) + '</b></div>' +
+      var chk = '<div class="c" style="border:2px solid #0F3D91;margin:0 0 10px"><b>Old app data check (saved in the new app)</b>' +
+        '<div class="row">Members records: <b>' + T.rec + '</b> · everyone’s tick days (total): <b>' + T.days + '</b> · meditation minutes: <b>' + Math.round(T.min) + '</b></div>' +
         '<div class="row">Habit ticks: <b>' + T.ticks + '</b> · MIT: <b>' + T.mit + '</b> · Payments: <b>' + T.pay + '</b> · Photos: <b>' + T.ph + '</b></div>' +
-        '<div class="row">కలిశారు: <b>' + L.filter(function (l) { return map[l.id]; }).length + '</b> · ఇంకా కలపాలి: <b>' + L.filter(function (l) { return !map[l.id]; }).length + '</b></div></div>';
-      if (!L.length) { box.innerHTML = 'ఇంకా పాత members లేరు. ముందు ① లో backup upload చేయండి.'; return; }
+        '<div class="row">Merged: <b>' + L.filter(function (l) { return map[l.id]; }).length + '</b> · still to merge: <b>' + L.filter(function (l) { return !map[l.id]; }).length + '</b></div></div>';
+      if (!L.length) { box.innerHTML = 'No old members yet. First upload the backup in ①.'; return; }
       var free = U.filter(function (u) { return !used[u.id]; });
       var todo = L.filter(function (l) { return !map[l.id]; }), done = L.filter(function (l) { return map[l.id]; });
-      var h = '<p>' + todo.length + ' మంది కలపాలి · ' + done.length + ' మంది కలిశారు · కొత్త logins ' + U.length + '</p>';
+      var h = '<p>' + todo.length + ' to merge · ' + done.length + ' merged · new logins ' + U.length + '</p>';
       todo.sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); }).forEach(function (l) {
         var best = '';
         free.forEach(function (u) {
@@ -157,26 +157,26 @@
         var days = Object.keys((l.w && l.w.d) || {}).length;
         var me = (firebase.auth().currentUser || {}).uid, hint = best && free.filter(function (u) { return u.id === best; })[0];
         // Nothing is pre-selected: the Founder always picks the login by hand (a wrong merge is hard to undo).
-        h += '<div class="row"><b>' + esc(l.name) + '</b> <span class="mut">' + esc(l.city) + (l.mob ? ' · ' + esc(l.mob.slice(0, 2)) + '******' + esc(l.mob.slice(-2)) : '') + ' · ' + days + ' రోజుల record</span>' +
-          '<select id="sel_' + esc(l.id) + '"><option value="">— కొత్త login ఎంచుకోండి —</option>' +
-          free.map(function (u) { return '<option value="' + esc(u.id) + '">' + (u.id === me ? '⚠ మీ Founder login · ' : '') + esc((u.name || 'పేరు లేదు') + ' · ' + (u.email || u.phone || u.id.slice(0, 6))) + '</option>'; }).join('') +
-          '</select>' + (hint ? '<div class="mut">సూచన (పేరు/phone match): ' + esc((hint.name || '') + ' · ' + (hint.email || '')) + '</div>' : '') + '<button onclick="bmvsMigrateLink(\'' + esc(l.id) + '\')">కలపండి</button> <span id="st_' + esc(l.id) + '" class="mut"></span></div>';
+        h += '<div class="row"><b>' + esc(l.name) + '</b> <span class="mut">' + esc(l.city) + (l.mob ? ' · ' + esc(l.mob.slice(0, 2)) + '******' + esc(l.mob.slice(-2)) : '') + ' · ' + days + ' days of record</span>' +
+          '<select id="sel_' + esc(l.id) + '"><option value="">— choose new login —</option>' +
+          free.map(function (u) { return '<option value="' + esc(u.id) + '">' + (u.id === me ? '⚠ your Founder login · ' : '') + esc((u.name || 'No name') + ' · ' + (u.email || u.phone || u.id.slice(0, 6))) + '</option>'; }).join('') +
+          '</select>' + (hint ? '<div class="mut">Suggestion (name/phone match): ' + esc((hint.name || '') + ' · ' + (hint.email || '')) + '</div>' : '') + '<button onclick="bmvsMigrateLink(\'' + esc(l.id) + '\')">Merge</button> <span id="st_' + esc(l.id) + '" class="mut"></span></div>';
       });
-      if (done.length) h += '<p style="margin-top:14px"><b>కలిసినవారు</b></p>' + done.map(function (l) {
+      if (done.length) h += '<p style="margin-top:14px"><b>Merged</b></p>' + done.map(function (l) {
         var u = U.filter(function (x) { return x.id === map[l.id]; })[0] || {};
         return '<div class="row ok">✓ ' + esc(l.name) + ' → ' + esc(u.email || u.name || map[l.id].slice(0, 6)) + '</div>';
       }).join('');
-      if (!free.length && todo.length) h += '<p class="mut">ఇంకా ఎవరూ కొత్త app లో login అవ్వలేదు. Members Google తో login అయ్యాక ఇక్కడ కనిపిస్తారు.</p>';
-      if (done.length) h = '<p><button class="g" onclick="bmvsResyncLinked()">ఇప్పటికే కలిపిన ' + done.length + ' మందికి పాత app తాజా data కలపండి</button> <button class="g" onclick="bmvsFixOldMinutes()">పాత minutes చూపించు</button> <span id="bmvsFixMin" class="mut"></span></p>' + h;
+      if (!free.length && todo.length) h += '<p class="mut">No one has logged in to the new app yet. Members show here after they log in with Google.</p>';
+      if (done.length) h = '<p><button class="g" onclick="bmvsResyncLinked()">Already merged ' + done.length + ' — add the latest old app data for them</button> <button class="g" onclick="bmvsFixOldMinutes()">Show old minutes</button> <span id="bmvsFixMin" class="mut"></span></p>' + h;
       box.innerHTML = chk + '<div id="bmvsPairs" class="mut"></div>' + h;
       PAIRS = [];
       findPairs(todo, free).then(function (ps) {
         PAIRS = ps; var pb = document.getElementById('bmvsPairs'); if (!pb) return;
-        pb.innerHTML = ps.length ? '<div class="c" style="border:2px solid #d4af37;margin:0 0 10px"><b>Phone + పేరు match: ' + ps.length + ' మంది</b>' +
+        pb.innerHTML = ps.length ? '<div class="c" style="border:2px solid #d4af37;margin:0 0 10px"><b>Phone + name match: ' + ps.length + ' people</b>' +
           ps.map(function (p) { return '<div class="row">' + esc(p.l.name) + ' → ' + esc((p.wn || p.u.name || '') + ' · ' + (p.u.email || '')) + '</div>'; }).join('') +
-          '<button class="g" onclick="bmvsMigrateLinkAll()">అందరినీ కలపండి</button></div>' : '';
+          '<button class="g" onclick="bmvsMigrateLinkAll()">Merge everyone</button></div>' : '';
       }).catch(function () {});
-    }).catch(function (x) { box.innerHTML = '<span class="er">Load కాలేదు: ' + esc(x && x.code || x) + '</span>'; });
+    }).catch(function (x) { box.innerHTML = '<span class="er">Did not load: ' + esc(x && x.code || x) + '</span>'; });
   }
 
   function mergeWarrior(oldW, newW) {
@@ -260,20 +260,20 @@
     });
   }
   window.bmvsResyncLinked = function () {
-    var st = document.getElementById('bmvsFixMin'); if (st) st.textContent = 'పాత app తాజా data కలుపుతోంది…';
+    var st = document.getElementById('bmvsFixMin'); if (st) st.textContent = 'Adding latest old app data…';
     var map = (CACHE && CACHE.map) || {}, ids = Object.keys(map), i = 0, tot = 0, ppl = 0;
     function next() {
-      if (i >= ids.length) { if (st) st.innerHTML = '<span class="ok">\u2713 ' + ppl + ' మందికి ' + tot + ' కొత్త entries కలిశాయి.</span>'; return Promise.resolve(tot); }
+      if (i >= ids.length) { if (st) st.innerHTML = '<span class="ok">\u2713 ' + ppl + ' people got ' + tot + ' new entries added.</span>'; return Promise.resolve(tot); }
       var o = ids[i++]; return resyncOne(o, map[o]).then(function (n) { if (n) { tot += n; ppl++; } }, function () {}).then(next);
     }
     return next();
   };
   window.bmvsFixOldMinutes = function () {
-    var st = document.getElementById('bmvsFixMin'); if (st) st.textContent = 'సరిచేస్తోంది…';
+    var st = document.getElementById('bmvsFixMin'); if (st) st.textContent = 'Fixing…';
     var ids = []; Object.keys((CACHE && CACHE.map) || {}).forEach(function (o) { var nu = CACHE.map[o]; if (nu && ids.indexOf(nu) < 0) ids.push(nu); });
     var ok = 0, i = 0;
     function next() {
-      if (i >= ids.length) { if (st) st.innerHTML = '<span class="ok">\u2713 ' + ok + ' మంది పాత minutes/రోజులు board లో వచ్చాయి.</span>'; return Promise.resolve(ok); }
+      if (i >= ids.length) { if (st) st.innerHTML = '<span class="ok">\u2713 ' + ok + ' people’s old minutes/days came to the board.</span>'; return Promise.resolve(ok); }
       var nu = ids[i++]; return rebuildBoard(nu).then(function (x) { if (x) ok++; }, function () {}).then(next);
     }
     return next();
@@ -281,13 +281,13 @@
 
   window.bmvsMigrateLink = function (oldId, nuArg, quiet, allowSelf) {
     var sel = document.getElementById('sel_' + oldId), st = document.getElementById('st_' + oldId) || { set textContent(v) {}, set innerHTML(v) {} };
-    var nu = nuArg || (sel && sel.value); if (!nu) { st.textContent = 'ముందు కొత్త login ఎంచుకోండి.'; return Promise.resolve(false); }
+    var nu = nuArg || (sel && sel.value); if (!nu) { st.textContent = 'First choose the new login.'; return Promise.resolve(false); }
     var L = CACHE.L.filter(function (x) { return x.id === oldId; })[0]; if (!L || CACHE.map[oldId]) return Promise.resolve(false);
     var U = CACHE.U.filter(function (x) { return x.id === nu; })[0] || {};
-    if (!quiet && !window.confirm(L.name + ' పాత record ని ' + (U.name || '') + ' (' + (U.email || 'ఈ login') + ') కి కలపాలా? ఇది తిరిగి మార్చడం కష్టం.')) return;
+    if (!quiet && !window.confirm(L.name + ' old record into ' + (U.name || '') + ' (' + (U.email || 'this login') + ')? This is hard to undo.')) return;
     if (!quiet) {} else if (nu === (firebase.auth().currentUser || {}).uid && !allowSelf) return Promise.resolve(false);
-    if (!quiet && nu === (firebase.auth().currentUser || {}).uid && !window.confirm('⚠ ఇది మీ స్వంత Founder login. "' + L.name + '" మీ స్వంత పాత record అయితేనే OK నొక్కండి. వేరే member అయితే Cancel నొక్కండి.')) return;
-    st.textContent = 'కలుపుతోంది…';
+    if (!quiet && nu === (firebase.auth().currentUser || {}).uid && !window.confirm('⚠ This is your own Founder login. "' + L.name + '" Press OK only if it is your own old record. If it is another member, press Cancel.')) return;
+    st.textContent = 'Merging…';
     var refs = ['warriors/' + nu, 'vint/' + nu, 'vref/' + nu, 'speakers/' + nu, 'offlinepoll/' + nu,
       'members/' + nu, 'payok/' + nu, 'attend/' + nu, 'config/speakerok', 'config/idmap', 'config/legacymeta', 'members/' + oldId, 'config/attmeta'];
     return Promise.all(refs.map(function (p) { return fs().doc(p).get(); }).concat([fs().collection('warriors/' + nu + '/days').get()])).then(function (s) {
@@ -339,8 +339,8 @@
       b.delete(fs().doc('board/' + oldId));   // the old-id board card gives way to the member's own
       return b.commit().then(function () { return fixRefs(oldId, nu); }).then(function () { return fixUtrOwner(oldId, nu); })
         .then(function () { return rebuildBoard(nu).catch(function () {}); });
-    }).then(function () { CACHE.map[oldId] = nu; st.innerHTML = '<span class="ok">✓ కలిశారు</span>'; if (!quiet) setTimeout(loadList, 600); return true; })
-      .catch(function (x) { st.innerHTML = '<span class="er">కాలేదు: ' + esc(x && x.code || x) + '</span>'; return false; });
+    }).then(function () { CACHE.map[oldId] = nu; st.innerHTML = '<span class="ok">✓ Merged</span>'; if (!quiet) setTimeout(loadList, 600); return true; })
+      .catch(function (x) { st.innerHTML = '<span class="er">Failed: ' + esc(x && x.code || x) + '</span>'; return false; });
   };
 
   // ---------- One-tap linking: phone AND name both match (Pavan, 17 Dec) ----------
@@ -370,13 +370,13 @@
   var PAIRS = [];
   window.bmvsMigrateLinkAll = function () {
     var box = document.getElementById('bmvsPairs'); if (!PAIRS.length || !box) return;
-    if (!window.confirm(PAIRS.length + ' మందిని (phone + పేరు match) వాళ్ల కొత్త login కి కలపాలా? ఇది తిరిగి మార్చడం కష్టం.')) return;
+    if (!window.confirm(PAIRS.length + ' people (phone + name match) into their new login? This is hard to undo.')) return;
     var list = PAIRS.slice(), ok = 0, i = 0;
-    box.innerHTML = 'కలుపుతోంది… 0 / ' + list.length;
+    box.innerHTML = 'Merging… 0 / ' + list.length;
     (function next() {
-      if (i >= list.length) { box.innerHTML = '<span class="ok">✓ ' + ok + ' / ' + list.length + ' మంది కలిశారు.</span>'; setTimeout(loadList, 800); return; }
+      if (i >= list.length) { box.innerHTML = '<span class="ok">✓ ' + ok + ' / ' + list.length + ' people merged.</span>'; setTimeout(loadList, 800); return; }
       var p = list[i++];
-      window.bmvsMigrateLink(p.l.id, p.u.id, true).then(function (r) { if (r) ok++; box.innerHTML = 'కలుపుతోంది… ' + i + ' / ' + list.length; next(); });
+      window.bmvsMigrateLink(p.l.id, p.u.id, true).then(function (r) { if (r) ok++; box.innerHTML = 'Merging… ' + i + ' / ' + list.length; next(); });
     })();
   };
 
@@ -438,9 +438,9 @@
   var UTRRES = null;
   window.bmvsUtrBackfill = function (write) {
     var box = document.getElementById('bmvsUtrOut'); if (!box || !window.bmvsUtrPlan) return;
-    if (write && !UTRRES) { box.innerHTML = '<span class="er">ముందు Check నొక్కండి.</span>'; return; }
-    if (write && !window.confirm(UTRRES.toWrite.length + ' UTRs ని register లో పెట్టాలా?')) return;
-    box.textContent = write ? 'Register లో పెడుతోంది…' : 'Check చేస్తోంది…';
+    if (write && !UTRRES) { box.innerHTML = '<span class="er">First press Check.</span>'; return; }
+    if (write && !window.confirm(UTRRES.toWrite.length + ' UTRs — put them in the register?')) return;
+    box.textContent = write ? 'Putting in register…' : 'Checking…';
     Promise.all([pagesOf('legacy'), pagesOf('vint'), pagesOf('utr')]).then(function (r) {
       var src = [], ex = {};
       r[0].forEach(function (d) { var x = d.data() || {}; if (x.vint && x.vint.pay) src.push({ owner: x.linked || ('legacy:' + d.id), label: x.name || d.id, src: 'legacy', pay: x.vint.pay }); });
@@ -458,19 +458,19 @@
       return step().then(function () { res.written = n; UTRRES = null; return res; });
     }).then(function (res) {
       var dupCount = res.dups.reduce(function (a, d) { return a + d.extra.length; }, 0);
-      var h = '<div>Claims with UTR: <b>' + res.claims + '</b> · వేర్వేరు UTRs: <b>' + res.utrs + '</b> · UTR లేని పాత claims: ' + res.noUtr + '</div>' +
-        '<div>Register లో కొత్తగా పెట్టాల్సినవి: <b>' + res.toWrite.length + '</b> · ఇప్పటికే ఉన్నవి: ' + res.already.length + '</div>' +
-        '<div>Duplicate claims: <b>' + dupCount + '</b> (' + res.dups.length + ' UTRs) · వేరే member పేరుతో register లో ఉన్నవి: <b>' + res.conflicts.length + '</b> · సరిగా లేని UTRs: ' + res.invalid.length + '</div>';
-      if (res.written != null) h += '<div class="ok">✓ ' + res.written + ' UTRs register లో పెట్టాం.</div>';
+      var h = '<div>Claims with UTR: <b>' + res.claims + '</b> · different UTRs: <b>' + res.utrs + '</b> · old claims without UTR: ' + res.noUtr + '</div>' +
+        '<div>New to put in register: <b>' + res.toWrite.length + '</b> · already there: ' + res.already.length + '</div>' +
+        '<div>Duplicate claims: <b>' + dupCount + '</b> (' + res.dups.length + ' UTRs) · in the register under another member: <b>' + res.conflicts.length + '</b> · invalid UTRs: ' + res.invalid.length + '</div>';
+      if (res.written != null) h += '<div class="ok">✓ ' + res.written + ' UTRs put in the register.</div>';
       if (res.dups.length || res.conflicts.length || res.invalid.length) {
         h += res.dups.slice(0, 50).map(function (d) {
-          return '<div class="row"><b>' + esc(d.k) + '</b>: ' + esc(d.keep.label) + ' (మొదటిది, ₹' + esc(d.keep.a) + ')' + d.extra.map(function (x) { return ' · ' + esc(x.label) + ' ₹' + esc(x.a); }).join('') + (d.sameMember ? ' <span class="mut">(అదే member మళ్ళీ)</span>' : ' <span class="er">(వేర్వేరు members)</span>') + '</div>';
+          return '<div class="row"><b>' + esc(d.k) + '</b>: ' + esc(d.keep.label) + ' (first, ₹' + esc(d.keep.a) + ')' + d.extra.map(function (x) { return ' · ' + esc(x.label) + ' ₹' + esc(x.a); }).join('') + (d.sameMember ? ' <span class="mut">(same member again)</span>' : ' <span class="er">(different members)</span>') + '</div>';
         }).join('');
         var url = 'data:text/csv;charset=utf-8,' + encodeURIComponent(window.bmvsUtrPlan.csv(res));
         h += '<a href="' + url + '" download="BMVS-UTR-duplicates.csv">⬇ Duplicate report (CSV)</a>';
       }
       box.innerHTML = h;
-    }).catch(function (x) { box.innerHTML = '<span class="er">కాలేదు: ' + esc(x && x.code || x) + '</span>'; });
+    }).catch(function (x) { box.innerHTML = '<span class="er">Failed: ' + esc(x && x.code || x) + '</span>'; });
   };
   // After linking an old member, their register entries move from legacy:<oldId> to the new uid.
   function fixUtrOwner(oldId, nu) {
