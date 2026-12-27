@@ -172,7 +172,7 @@ footer a{color:#fff}
 /* 27 Dec 2026 refocus (Pavan "సరిపోతాయి"): one niche, one door (₹99 Orientation). Full price menu only after sign-up (Pavan: "menu card after their visit"). */
 const PREVIEW=false; /* true only in the Claude preview copy: no lead is saved */
 const RECS=null;     /* preview copy fills this; live page reads ../data/free-recordings.json */
-const LEAD='';
+const LEAD='https://script.google.com/macros/s/AKfycbyMTu1mwLlW6232ppT9wQqjFUw_VBzLuKOv-BepdIZWqeO-VXNMk5XECkLngkQsllEamQ/exec'; /* 27 Dec: BMVS Lead Intake (Registration sheet) */
 const FS='https://firestore.googleapis.com/v1/projects/bmvs-academy/databases/(default)/documents/leads?key=AIzaSyDUNge_aluWURhYbhPsG75ez8MIIy3y0DY';
 const OFFER_END=Date.parse('2027-01-08T23:59:59+05:30');
 const after=Date.now()>OFFER_END;
@@ -227,7 +227,7 @@ $('f').addEventListener('submit',e=>{e.preventDefault();
  const sv=v=>({stringValue:String(v)});
  const body=JSON.stringify({fields:{name:sv(nm.slice(0,80)),phone:sv(ph.slice(0,16)),town:sv(tw.slice(0,80)),choice:sv(plan),ref:sv(ref),at:{integerValue:String(Date.now())}}});
  /* the visitor always reaches the pay step, even if saving the lead fails */
- try{if(LEAD)fetch(LEAD,{method:'POST',mode:'no-cors',body:new URLSearchParams({name:nm,phone:ph,town:tw,choice:plan,ref:ref,website:''})}).then(done,done);else fetch(FS,{method:'POST',headers:{'Content-Type':'application/json'},body}).then(done,done)}catch(_){done()}
+ let fin=false;const go=()=>{if(!fin){fin=true;done()}};setTimeout(go,4000);try{fetch(FS,{method:'POST',headers:{'Content-Type':'application/json'},body}).catch(()=>{})}catch(_){}try{if(LEAD)fetch(LEAD,{method:'POST',mode:'no-cors',body:new URLSearchParams({name:nm,phone:ph,town:tw,choice:plan,ref:ref,website:''})}).then(go,go);else go()}catch(_){go()}
 });
 }
 </script>
