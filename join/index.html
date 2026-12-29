@@ -102,7 +102,7 @@ footer a{color:#fff}
     <div class="facts">
       <div><b>శుక్ర 1 Jan 2027</b>రాత్రి 8:00 PM</div>
       <div><b>Zoom లో Live</b>తెలుగులో</div>
-      <div><b>WhatsApp community group</b>payment అయ్యాక join link</div>
+      <div><b>Orientation WhatsApp group</b>payment అయ్యాక join link</div>
       <div><b>12 నెలలు BMVS ONE App</b>habit tracker, recordings</div>
     </div>
     <form id="f" novalidate>
@@ -112,7 +112,8 @@ footer a{color:#fff}
       <input class="hp" id="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="note" id="pick" style="display:none;font-weight:600;color:var(--blue)"></p>
       <div class="err" id="err"></div>
-      <button class="cta" type="submit" id="sb">₹99 payment కి వెళ్ళండి →</button>
+      <button class="cta" type="submit" id="sb">Free group link పొందండి →</button>
+      <p class="note">Form నింపగానే free BMVS WhatsApp group link కనిపిస్తుంది. Sessions, App, Orientation ₹99 తోనే.</p>
       <p class="note">🔒 మీ వివరాలు BMVS team మాత్రమే చూస్తుంది. Zoom link, updates మీ WhatsApp కి వస్తాయి.</p>
     </form>
   </div>
@@ -120,6 +121,8 @@ footer a{color:#fff}
     <h3 id="nxH">ధన్యవాదాలు! 🙏</h3>
     <p id="nxP" style="margin:0 0 4px"></p>
     <a class="cta" id="nxPay" href="#">💳 ₹99 కట్టండి</a>
+    <!-- 29 Dec (Pavan "free pettu"): free community group, shown only after the form -->
+    <a class="cta" id="nxFree" style="background:#128C4A;color:#fff" href="https://chat.whatsapp.com/I6kmXDSQDyh595fAr67sjo" target="_blank" rel="noopener">📲 Free BMVS WhatsApp group లో చేరండి</a>
     <p class="note">UPI / Card / Net Banking · Razorpay ద్వారా సురక్షితం. Payment page లో మీ Gmail ఇవ్వండి, అదే Gmail తో <a href="../app/">BMVS ONE App</a> లో login అవ్వండి. Payment అయ్యాక నేరుగా మీ WhatsApp group కి వెళ్తారు. విదేశాల్లో ఉన్నవాళ్లు కూడా ఇదే link తో కట్టవచ్చు (INR లో).</p>
     <h3 style="margin-top:18px">📋 BMVS menu card</h3>
     <p class="sub" style="margin:0">మీకు సరిపోయేది ఎంచుకోండి.</p>
@@ -181,7 +184,7 @@ const OFFER_END=Date.parse('2027-01-08T23:59:59+05:30');
 const after=Date.now()>OFFER_END;
 /* Prices unchanged from the 23 Dec ladder */
 const PLANS={
- ori:{n:'₹99 Orientation',p:'₹99',u:'https://rzp.io/rzp/l8rQlaj',d:after?'12 నెలలు BMVS ONE App + WhatsApp community group':'12 నెలలు BMVS ONE App + 1 Jan 2027 రాత్రి 8 PM Orientation + WhatsApp community group'},
+ ori:{n:'₹99 Orientation',p:'₹99',u:'https://rzp.io/rzp/l8rQlaj',d:after?'12 నెలలు BMVS ONE App + Orientation WhatsApp group':'12 నెలలు BMVS ONE App + 1 Jan 2027 రాత్రి 8 PM Orientation + Orientation WhatsApp group'},
  day:{n:'1 Day Access',p:'₹9',u:'https://rzp.io/rzp/caMnnIfK',d:'24 గంటలు పూర్తి BMVS ONE App, ఒక రోజు ప్రయత్నించండి'},
  life:after?{n:'Lifetime Membership',p:'₹5,555',u:'https://rzp.io/rzp/lIi79nP',d:'Lifetime BMVS ONE App membership'}
    :{n:'Founding Membership',p:'₹999',u:'https://rzp.io/rzp/5MIN0LB',d:'30 Days Challenge (2 Jan నుంచి) + Lifetime App + 🏅 Founding Warrior badge · 8 Jan 2027 వరకు మాత్రమే, తర్వాత ₹5,555'},
@@ -199,7 +202,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const q=new URLSearchParams(location.search);
 let plan=(q.get('plan')||'ori').toLowerCase(); if(!PLANS[plan]||!PLANS[plan].u)plan='ori';
 const ref=(q.get('ref')||q.get('utm_source')||'').slice(0,60);
-const setPlan=k=>{plan=k;$('sb').textContent=PLANS[k].p+' payment కి వెళ్ళండి →';const pk=$('pick');pk.style.display=k==='ori'?'none':'';pk.textContent='మీరు ఎంచుకున్నది: '+PLANS[k].n+' · '+PLANS[k].p};
+const setPlan=k=>{plan=k;$('sb').textContent=k==='ori'?'Free group link పొందండి →':PLANS[k].p+' payment కి వెళ్ళండి →';const pk=$('pick');pk.style.display=k==='ori'?'none':'';pk.textContent='మీరు ఎంచుకున్నది: '+PLANS[k].n+' · '+PLANS[k].p};
 if(plan!=='ori')setPlan(plan);
 /* 27 Dec (Pavan "అలాగే చేయి"): ₹9 only as a small line low on the page; still goes through the form */
 $('try9').addEventListener('click',()=>{setPlan('day');setTimeout(()=>$('nm').focus(),400)});
@@ -223,7 +226,7 @@ $('f').addEventListener('submit',e=>{e.preventDefault();
  err.textContent='';const b=$('sb');b.disabled=true;b.textContent='ఒక్క క్షణం…';
  const done=()=>{const P=PLANS[plan];$('formCard').style.display='none';$('next').style.display='block';
   $('nxH').textContent=nm+' గారు, ధన్యవాదాలు! 🙏';
-  $('nxP').innerHTML=plan==='ori'?'<b>₹99</b> తో మీకు 12 నెలలు BMVS ONE App, శుక్ర 1 Jan 2027 రాత్రి 8 PM Orientation (Zoom), WhatsApp community group. ఇప్పుడే payment పూర్తి చేయండి.':'మీరు ఎంచుకున్నది <b>'+esc(P.n)+' · '+esc(P.p)+'</b>. కింది button తో payment పూర్తి చేయండి.';
+  $('nxP').innerHTML=plan==='ori'?'<b>₹99</b> తో మీకు 12 నెలలు BMVS ONE App, శుక్ర 1 Jan 2027 రాత్రి 8 PM Orientation (Zoom), Orientation WhatsApp group. ఇప్పుడే payment పూర్తి చేయండి.':'మీరు ఎంచుకున్నది <b>'+esc(P.n)+' · '+esc(P.p)+'</b>. కింది button తో payment పూర్తి చేయండి.';
   const a=$('nxPay');a.href=P.u;a.textContent='💳 '+P.p+' కట్టండి';
   $('menu').innerHTML=menu();$('next').scrollIntoView({block:'start'})};
  if(g('website')||PREVIEW){done();return}
