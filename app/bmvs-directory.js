@@ -5,6 +5,7 @@
      directory/{id}/private/contact  phone / email, Founder only, saved only with consent
      hosts/{uid}                   hosts the Founder allows to read consented bios and approved photos
      dirreq/{uid}                  a member's correction / removal request
+     dirlog/{id}                   activity log: who changed what, when (cannot be edited or removed)
    Reads the app through window.bmvsCtx (set in index.html). */
 (function () {
   'use strict';
@@ -37,6 +38,11 @@
     return Object.keys(out).slice(0, 200);
   }
   function qKey(q) { return String(q || '').toLowerCase().trim().replace(/\s+/g, ' ').slice(0, 20).trim(); }
+
+  /* Activity log. A failed log line never blocks the action itself. */
+  function logAct(act, pid, name) {
+    try { F().collection('dirlog').add({ at: Date.now(), by: firebase.auth().currentUser.uid, act: String(act).slice(0, 60), pid: String(pid || '').slice(0, 128), name: String(name || '').slice(0, 80) }).catch(function () {}); } catch (_) {}
+  }
 
   /* ---------- copy-ready text ---------- */
   function where(p) { return p.city ? ' from ' + p.city : ''; }
@@ -124,7 +130,7 @@
     var own = isOwner();
     shell().innerHTML = head(own ? '📇 Member Directory' : '🎤 Speaker Directory', false) + body(
       '<input id="dirQ" placeholder="Search by name" value="' + e(S.q) + '" style="width:100%;font-size:17px;padding:10px;margin-bottom:8px">' +
-      (own ? '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><button class="btn" data-dir="new">➕ Add member</button><button class="btn g" data-dir="pick">Add from app members</button><button class="btn g" data-dir="reqs">Requests</button><button class="btn g" data-dir="backup">⬇ Backup</button></div>' +
+      (own ? '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><button class="btn" data-dir="new">➕ Add member</button><button class="btn g" data-dir="pick">Add from app members</button><button class="btn g" data-dir="reqs">Requests</button><button class="btn g" data-dir="backup">⬇ Backup</button><label class="btn g" style="cursor:pointer">⬆ Restore<input type="file" accept=".json,application/json" id="dirRestore" hidden></label><button class="btn g" data-dir="log">Activity</button></div>' +
         note('Private: only you see this directory. Hosts you allow see only consented bios and approved photos, never phone numbers.') : note('Only profiles whose owner agreed to share their bio are listed.')) +
       '<div id="dirList"></div>');
     fetchList(true);
@@ -135,7 +141,8 @@
     if (reset) { cur.rows = []; cur.last = null; cur.done = false; }
     cur.busy = true; cur.err = ''; paintList();
     var q, own = isOwner(), k = qKey(cur.q);
-    if (!own) q = col().where('consentBio', '==', true).limit(PAGE);          // hosts: filtered on the phone by name
+    if (!own && k && !cur.plain) q = col().where('consentBio', '==', true).where('kw', 'array-contains', k).limit(PAGE);
+    else if (!own) q = col().where('consentBio', '==', true).limit(PAGE);
     else if (k) q = col().where('kw', 'array-contains', k).limit(PAGE);
     else q = col().orderBy('nameL').limit(PAGE);
     if (cur.last) q = q.startAfter(cur.last);
@@ -143,7 +150,11 @@
       if (S !== cur || seq !== cur.seq) return;
       s.docs.forEach(function (d) { var p = d.data(); p.id = d.id; cur.rows.push(p); });
       cur.last = s.docs[s.docs.length - 1] || cur.last; cur.done = s.docs.length < PAGE; cur.busy = false; paintList();
-    }).catch(function (x) { if (S !== cur || seq !== cur.seq) return; cur.busy = false; cur.done = true; cur.err = errText(x); paintList(); });
+    }).catch(function (x) {
+      if (S !== cur || seq !== cur.seq) return;
+      if (!own && k && !cur.plain && x && x.code === 'failed-precondition') { cur.plain = true; return fetchList(true); }   // no index: search the loaded names
+      cur.busy = false; cur.done = true; cur.err = errText(x); paintList();
+    });
   }
 
   /* ---------- pick from app members (reuses the data the app already has) ---------- */
@@ -248,20 +259,24 @@
       var contactRef = ref.collection('private').doc('contact'), ph = val('dPhone'), em = val('dEmail');
       return ref.set(doc).then(function () { return cContact && (ph || em) ? contactRef.set({ phone: ph, email: em, at: Date.now() }) : contactRef.delete(); })
         .then(function () {
+          var changed = isNew ? '' : [!!p.consentBio !== cBio ? 'bio consent ' + (cBio ? 'on' : 'off') : '', !!p.consentPhoto !== cPhoto ? 'photo consent ' + (cPhoto ? 'on' : 'off') : ''].filter(Boolean).join(', ');
+          logAct((isNew ? 'Created profile' : 'Updated profile') + (changed ? ' · ' + changed : ''), ref.id, name);
+        })
+        .then(function () {
           if (!cPhoto && !isNew) return ref.collection('photos').limit(20).get().then(function (s) {
             if (s.empty) return;
-            return yes('Photo consent is off. Delete the ' + s.size + ' stored photo(s) now?').then(function (ok) { if (ok) return Promise.all(s.docs.map(function (d) { return d.ref.delete(); })); });
+            return yes('Photo consent is off. Delete the ' + s.size + ' stored photo(s) now?').then(function (ok) { if (ok) return Promise.all(s.docs.map(function (d) { return d.ref.delete(); })).then(function () { logAct('Deleted ' + s.size + ' photo(s), consent off', ref.id, name); }); });
           });
         }).then(function () { say('Saved ✅'); if (S === cur) openProfile(ref.id); });
     }).catch(function (x) { say(errText(x)); });
   }
   function del() {
-    var id = S.p.id;
+    var id = S.p.id, nm = S.p.name;
     yes('Delete this profile, its photos and contact details? This cannot be undone.').then(function (ok) {
       if (!ok) return;
       var ref = col().doc(id);
       return ref.collection('photos').limit(20).get().then(function (s) { return Promise.all(s.docs.map(function (d) { return d.ref.delete(); })); })
-        .then(function () { return ref.collection('private').doc('contact').delete(); }).then(function () { return ref.delete(); }).then(function () { say('Profile deleted'); toList(); });
+        .then(function () { return ref.collection('private').doc('contact').delete(); }).then(function () { return ref.delete(); }).then(function () { logAct('Deleted profile', id, nm); say('Profile deleted'); toList(); });
     }).catch(function (x) { say(errText(x)); });
   }
 
@@ -303,7 +318,7 @@
       var photos = col().doc(p.id).collection('photos');
       var doc = { data: data, at: Date.now(), approved: at == null ? false : !!cur.photos[at].approved };
       var ref = at == null ? photos.doc() : photos.doc(cur.photos[at].id);
-      return ref.set(doc).then(function () { doc.id = ref.id; if (at == null) cur.photos.push(doc); else cur.photos[at] = doc; return setThumb(); });
+      return ref.set(doc).then(function () { logAct(at == null ? 'Added photo' : 'Replaced photo', p.id, p.name); doc.id = ref.id; if (at == null) cur.photos.push(doc); else cur.photos[at] = doc; return setThumb(); });
     }).then(function () { if (S === cur) { paintPhotos(); say(at == null ? 'Photo added. Tap Approve to allow its use.' : 'Photo replaced ✅'); } }).catch(function (x) { say(errText(x)); });
   }
   function photoAct(a, i) {
@@ -314,10 +329,10 @@
       var v = document.createElement('div'); v.style.cssText = 'position:fixed;inset:0;z-index:92;background:rgba(0,0,0,.92);display:grid;place-items:center;padding:12px;cursor:pointer';
       v.innerHTML = '<img alt="" src="' + e(f.data) + '" style="max-width:100%;max-height:92vh;border-radius:8px">'; v.addEventListener('click', function () { v.remove(); }); el('dirov').appendChild(v); return;
     }
-    if (a === 'appr') return ref.update({ approved: !f.approved }).then(function () { f.approved = !f.approved; return setThumb(); }).then(function () { if (S === cur) paintPhotos(); }).catch(function (x) { say(errText(x)); });
+    if (a === 'appr') return ref.update({ approved: !f.approved }).then(function () { f.approved = !f.approved; logAct(f.approved ? 'Approved photo' : 'Removed photo approval', cur.p.id, cur.p.name); return setThumb(); }).then(function () { if (S === cur) paintPhotos(); }).catch(function (x) { say(errText(x)); });
     if (a === 'pdel') return yes('Delete this photo? This cannot be undone.').then(function (ok) {
       if (!ok) return;
-      return ref.delete().then(function () { cur.photos.splice(i, 1); return setThumb(); }).then(function () { if (S === cur) paintPhotos(); });
+      return ref.delete().then(function () { logAct('Deleted photo', cur.p.id, cur.p.name); cur.photos.splice(i, 1); return setThumb(); }).then(function () { if (S === cur) paintPhotos(); });
     }).catch(function (x) { say(errText(x)); });
   }
 
@@ -331,8 +346,8 @@
     }).catch(function (x) { if (el('dirHost')) el('dirHost').textContent = errText(x); });
   }
   function toggleHost() {
-    var ref = F().collection('hosts').doc(S.p.uid), on = S.isHost;
-    (on ? ref.delete() : ref.set({ name: S.p.name, at: Date.now() })).then(function () { say(on ? 'Host access removed' : 'Host access given ✅'); paintHost(); }).catch(function (x) { say(errText(x)); });
+    var ref = F().collection('hosts').doc(S.p.uid), on = S.isHost, pid = S.p.id, nm = S.p.name;
+    (on ? ref.delete() : ref.set({ name: S.p.name, at: Date.now() })).then(function () { logAct(on ? 'Host access removed' : 'Host access given', pid, nm); say(on ? 'Host access removed' : 'Host access given ✅'); paintHost(); }).catch(function (x) { say(errText(x)); });
   }
   function requests() {
     S = { mode: 'reqs', q: S.q }; var cur = S;
@@ -359,7 +374,67 @@
         }, Promise.resolve()).then(function () { last = s.docs[s.docs.length - 1]; if (s.docs.length === 100) return page(); });
       });
     }
-    page().then(function () { C().saveBlob(new Blob([JSON.stringify({ day: today(), profiles: out })], { type: 'application/json' }), 'BMVS-directory-backup-' + today() + '.json'); }).catch(function (x) { say(errText(x)); });
+    page().then(function () { logAct('Downloaded backup (' + out.length + ' profiles)', '', ''); C().saveBlob(new Blob([JSON.stringify({ day: today(), profiles: out })], { type: 'application/json' }), 'BMVS-directory-backup-' + today() + '.json'); }).catch(function (x) { say(errText(x)); });
+  }
+
+  /* ---------- restore and activity ---------- */
+  /* Restore adds only the profiles that are missing now. It never changes or removes an existing one. */
+  var TEXT = { name: 80, display: 80, city: 60, work: 120, role: 80, skills: 400, exp: 600, bio: 2000, intro: 2000, uid: 128, wid: 40 };
+  function cleanProfile(b) {
+    var d = {};
+    Object.keys(TEXT).forEach(function (k) { d[k] = String(b[k] == null ? '' : b[k]).slice(0, TEXT[k]); });
+    var cons = b.consent || {};
+    d.nameL = d.name.toLowerCase(); d.status = ST[b.status] ? b.status : 'active'; d.permanent = d.status === 'core';
+    d.approved = b.approved === true; d.consentBio = b.consentBio === true; d.consentPhoto = b.consentPhoto === true;
+    d.consent = { contact: cons.contact === true, how: String(cons.how || '').slice(0, 40), on: String(cons.on || '').slice(0, 10) };
+    d.thumb = d.consentPhoto && /^data:image\/jpeg;base64,/.test(b.thumb || '') && b.thumb.length <= MAX_THUMB ? b.thumb : '';
+    d.kw = keys(d.name + ' ' + d.display); d.updatedAt = +b.updatedAt || Date.now();
+    return d;
+  }
+  function restore(file) {
+    if (!file) return;
+    if (file.size > 80 * 1024 * 1024) { say('This file is too large to be a directory backup'); return; }
+    say('Reading backup…');
+    file.text().then(function (t) {
+      var j; try { j = JSON.parse(t); } catch (_) { j = null; }
+      if (!j || !Array.isArray(j.profiles)) { say('This is not a directory backup file'); return; }
+      var list = j.profiles.filter(function (b) { return b && typeof b.name === 'string' && b.name.trim() && /^[A-Za-z0-9_-]{1,128}$/.test(b.id || ''); });
+      var missing = [];
+      return list.reduce(function (chain, b) {
+        return chain.then(function () { return col().doc(b.id).get().then(function (d) { if (!d.exists) missing.push(b); }); });
+      }, Promise.resolve()).then(function () {
+        if (!missing.length) { say('Nothing to restore. All ' + list.length + ' profiles are already here.'); return; }
+        var names = missing.slice(0, 15).map(function (b) { return b.name; }).join(', ') + (missing.length > 15 ? ' and ' + (missing.length - 15) + ' more' : '');
+        return yes('Restore ' + missing.length + ' missing profile(s) from the backup of ' + String(j.day || 'unknown date').slice(0, 10) + '? ' + names + '. Do not restore anyone who asked to be removed. Existing profiles stay as they are.').then(function (ok) {
+          if (!ok) return;
+          var done = 0;
+          return missing.reduce(function (chain, b) {
+            return chain.then(function () {
+              var ref = col().doc(b.id), d = cleanProfile(b), c = b.contact || null;
+              return ref.set(d).then(function () {
+                if (c && d.consent.contact) return ref.collection('private').doc('contact').set({ phone: String(c.phone || '').slice(0, 16), email: String(c.email || '').slice(0, 120), at: +c.at || Date.now() });
+              }).then(function () {
+                if (!d.consentPhoto) return;
+                var ph = (Array.isArray(b.photos) ? b.photos : []).filter(function (x) { return x && /^data:image\/jpeg;base64,/.test(x.data || '') && x.data.length <= MAX_PHOTO + 20000; }).slice(0, 20);
+                return Promise.all(ph.map(function (x) { return ref.collection('photos').add({ data: x.data, at: +x.at || Date.now(), approved: x.approved === true }); }));
+              }).then(function () { done++; logAct('Restored profile', b.id, d.name); });
+            });
+          }, Promise.resolve()).then(function () { say('Restored ' + done + ' profile(s) ✅'); toList(); });
+        });
+      });
+    }).catch(function (x) { say(errText(x)); });
+  }
+  function activity() {
+    S = { mode: 'log', q: S.q }; var cur = S;
+    shell().innerHTML = head('Activity', true) + body('<div id="dirLg" class="card mut">Loading…</div>');
+    F().collection('dirlog').orderBy('at', 'desc').limit(100).get().then(function (s) {
+      if (S !== cur) return;
+      var x = el('dirLg'); x.className = '';
+      x.innerHTML = s.empty ? '<div class="card mut">No activity yet.</div>' : s.docs.map(function (d) {
+        var r = d.data();
+        return '<div class="card" style="padding:8px 12px"><b>' + e(r.act) + '</b>' + (r.name ? ' · ' + e(r.name) : '') + '<br><span class="mut" style="font-size:13px">' + e(new Date(+r.at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' })) + '</span></div>';
+      }).join('') + note('Latest 100 entries.');
+    }).catch(function (x) { if (el('dirLg')) el('dirLg').textContent = errText(x); });
   }
 
   /* ---------- the member's own profile ---------- */
@@ -390,12 +465,13 @@
   var qt;
   document.addEventListener('input', function (ev) {
     if (!S) return;
-    if (ev.target.id === 'dirQ') { S.q = ev.target.value; clearTimeout(qt); qt = setTimeout(function () { if (!S || S.mode !== 'list') return; if (isOwner()) fetchList(true); else paintList(); }, 350); }
+    if (ev.target.id === 'dirQ') { S.q = ev.target.value; clearTimeout(qt); qt = setTimeout(function () { if (!S || S.mode !== 'list') return; fetchList(true); }, 350); }
     if (ev.target.id === 'dirPQ') { paintPick(); lookupMember(val('dirPQ')); }
   });
   document.addEventListener('change', function (ev) {
     var t = ev.target; if (!S || !t || t.type !== 'file') return;
     if (t.id === 'dirAdd') upload(t.files[0], null);
+    else if (t.id === 'dirRestore') { restore(t.files[0]); t.value = ''; }
     else if (t.dataset && t.dataset.rep != null) upload(t.files[0], +t.dataset.rep);
   });
   document.addEventListener('click', function (ev) {
@@ -416,8 +492,9 @@
     else if (a === 'copy') copy(intro(S.p, t.dataset.kind));
     else if (a === 'host') toggleHost();
     else if (a === 'reqs') requests();
-    else if (a === 'rqdone') F().collection('dirreq').doc(t.dataset.id).delete().then(requests).catch(function (x) { say(errText(x)); });
+    else if (a === 'rqdone') F().collection('dirreq').doc(t.dataset.id).delete().then(function () { logAct('Closed request', t.dataset.id, ''); requests(); }).catch(function (x) { say(errText(x)); });
     else if (a === 'backup') backup();
+    else if (a === 'log') activity();
     else if (a === 'send') send();
     else if (a === 'view' || a === 'dl' || a === 'appr' || a === 'pdel') photoAct(a, +t.dataset.i);
   });
