@@ -11,7 +11,7 @@
     '🔗 Join Zoom: {zoom}\nMeeting ID: {meeting_id}\nPasscode: {passcode}\n\n' +
     'These Zoom details are for you. Please do not post them publicly.\n\n' +
     'Discipline Decides Destiny\nPavan Chary, Founder & Mentor, BMVS';
-  var LINE = 'You are invited to join our 8 PM live session.';
+  var LINE = 'You are invited to join our free 8 PM live session.';
   var D = null;
 
   var e = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
