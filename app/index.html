@@ -21,6 +21,7 @@
 <script src="bmvs-ads.js"></script>
 <script src="bmvs-agent.js?v=1"></script>
 <script src="bmvs-consult.js"></script>
+<script src="bmvs-vision.js"></script>
 <meta name="claude:search" content="A Telugu-English member app for a personal transformation community: daily habit tracker, posters, meditation, chapter PDFs, session recordings, a live session card with Zoom, YouTube and Facebook links and daily meditation attendance counts, polls, a warriors board, membership payment and a digital ID card. Royal blue and gold styling. The organiser also gets a private founder tab with summaries and a shortcut to the business CRM.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+Telugu:wght@400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -425,7 +426,7 @@ function rolesCard(){if(!W||owner)return'';const R=myRoles(),N={warrior:'🧘 Wa
  const add=[['warrior','Become a Warrior','data-addrole="warrior"'],['cust','Become a Customer','data-addr2="cust"'],['tech','Become a Technician','data-addr2="tech"']].filter(x=>!R.includes(x[0]));
  return`<div class="card" id="rolesCard" style="border:2px solid var(--bmvs-gold)"><span class="lv">MY ROLES</span><div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0">${R.map(r=>`<span class="lv" style="background:var(--bmvs-royal-blue);color:#fff">${N[r]||r}</span>`).join('')}</div><p class="mut" style="margin:0 0 6px;font-size:13px">You can be all three with one login. Adding a new role keeps your old role, Warrior ID, payments and data as they are.</p>${add.map(x=>`<button class="btn" ${x[2]} style="width:100%;margin-top:6px">${x[1]}</button>`).join('')}</div>`}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-addr2]');if(!a||!W)return;const r=a.dataset.addr2;W.roles=Array.from(new Set([...myRoles(),r]));if(!W.role)W.role=r;queue();view='svc';SVCMODE=r==='tech'?'tech':'';SVCSEL='';render()});
-function vMe(first){return banner()+wCard()+certBtn()+(window.bmvsDir?bmvsDir.meCard():'')+refCard()+(first?'':rolesCard())+`<div class="card"><h2 class="m" style="margin-top:0;font-size:20px">${first?'Welcome, Warrior – set up your BMVS ONE':'My Profile'}</h2>
+function vMe(first){return banner()+wCard()+certBtn()+(!first&&window.bmvsVision?bmvsVision.card():'')+(window.bmvsDir?bmvsDir.meCard():'')+refCard()+(first?'':rolesCard())+`<div class="card"><h2 class="m" style="margin-top:0;font-size:20px">${first?'Welcome, Warrior – set up your BMVS ONE':'My Profile'}</h2>
  <label class="f">Warrior name<input id="pn" value="${esc(W.name)}" placeholder="Your name"></label>
  <label class="f">Age (years) – your daily meditation target in minutes<input id="pa" type="number" inputmode="numeric" min="5" max="110" value="${esc(W.age)}"></label>
  <p class="mut" style="margin:0 0 8px">📅 BMVS Day 1 = <b>6 Oct 2025</b> (BMVS founding). Everyone has the same BMVS Day number — today is Day ${dLab(W,Math.max(0,dayNo(ESTD)))}.</p>
@@ -510,6 +511,7 @@ function findIdx(){const o=[],T=(t,s,go,x,a,k)=>o.push({t:String(t||''),s:String
  return o}
 /* 22 Dec: ప్రతి feature కి keywords (English, తెలుగు, తప్పు spellings). [title, where, view, anchor id, founderOnly, keywords] */
 const FEAT=[
+['🎯 My 2027 Vision Card','Warrior ID','me','visionCard',0,'vision board card 2027 goal goals dream poster status whatsapp photo విజన్ బోర్డ్ విజన్ కార్డ్ లక్ష్యం గోల్'],
 ['📞 Book a 1:1 Video Consultation','Consultation','consult','',0,'consultation book appointment video call 1:1 guidance pavan chary booking కన్సల్టేషన్'],
 ['🛠 Services: Waterproofing, Cleaning, Construction…','BMVS Home Services','svc','',0,'services service book booking waterproofing leakage cleaning cleaning construction renovation real estate snacks millet vegetables insurance technician సేవలు బుకింగ్ టెక్నీషియన్'],
 ['🏆 BMVS Core Committee · 90 Days Challenge','Core Committee','core','',0,'core committee 90 days challenge కోర్ కమిటీ 41 days promotion milestone'],
@@ -1458,7 +1460,7 @@ function render(){if(RENDERING){setTimeout(render,0);return}RENDERING=true;try{c
 /* 22 Dec: Pavan - Back button + phone back goes to previous screen */
 let NVL=null,NVPOP=false,NVD=0;
 function navTrack(){const b=document.getElementById('bkBtn');if(NVL===null){NVL=view;try{history.replaceState({bv:view,d:0},'')}catch(_){}}else if(view!==NVL){NVL=view;if(NVPOP)NVPOP=false;else{NVD++;try{history.pushState({bv:view,d:NVD},'')}catch(_){}}}if(b)b.hidden=!(NVD>0)}
-addEventListener('popstate',e=>{const r=document.getElementById('rdr');if(r&&r.classList.contains('on')&&typeof closeReader==='function'){closeReader();try{history.pushState({bv:view,d:NVD},'')}catch(_){}return}const s=e.state;if(s&&s.bv){NVD=s.d||0;if(s.bv!==view){NVPOP=true;view=s.bv;render();if(typeof toTabs==='function')toTabs()}else{const b=document.getElementById('bkBtn');if(b)b.hidden=!(NVD>0)}}});
+addEventListener('popstate',e=>{const r=document.getElementById('rdr');if(r&&r.classList.contains('on')&&typeof closeReader==='function'){closeReader();try{history.pushState({bv:view,d:NVD},'')}catch(_){}return}if(document.getElementById('bvs')&&window.bmvsVision){bmvsVision.close();try{history.pushState({bv:view,d:NVD},'')}catch(_){}return}const s=e.state;if(s&&s.bv){NVD=s.d||0;if(s.bv!==view){NVPOP=true;view=s.bv;render();if(typeof toTabs==='function')toTabs()}else{const b=document.getElementById('bkBtn');if(b)b.hidden=!(NVD>0)}}});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#bkBtn'))history.back()});
 /* 22 Dec: Pavan - login అయ్యాక వివరాలు తప్పనిసరి (పేరు, WhatsApp, ఊరు). ఇవ్వకపోతే app తెరుచుకోదు. వివరాలు BMVS CRM కి (website form లాగే) */
 const CRMHOOK='https://script.google.com/macros/s/AKfycbyMTu1mwLlW6232ppT9wQqjFUw_VBzLuKOv-BepdIZWqeO-VXNMk5XECkLngkQsllEamQ/exec'; /* 27 Dec: free BMVS Lead Intake (Registration sheet) */
@@ -1705,6 +1707,7 @@ function homeDash(){const n=hdNext(),hr=new Date().getHours(),gr=hr<12?'Great Mo
  <div class="hdr">${hab}${jr}</div>
  <div><b class="m">Quick access</b><div class="hdt" style="margin-top:8px">${T.map(([g,i,l])=>`<button type="button" data-go="${g}"><i aria-hidden="true">${i}</i>${l}</button>`).join('')}</div></div>
  ${consultCard()}
+ ${window.bmvsVision?bmvsVision.card():''}
  ${!owner&&Date.now()<=M999_END?`<div class="hdo buy"><div style="font:700 11px Montserrat;letter-spacing:.1em;color:#8A6D00">FOUNDING OFFER · TILL 8 JAN</div><div class="m" style="font-weight:700;font-size:16px;margin:4px 0">₹999 Lifetime · ₹99 12 months</div><div class="mut" style="font-size:13px">30 Days Challenge from Sat 2 Jan · 🏅 Founding Warrior badge</div><button class="hdb" data-go="mem">See Membership</button></div>`:''}
  ${wn.length?`<div class="hdc"><div style="display:flex;justify-content:space-between;align-items:center"><b class="m">What's New</b><button class="btn g" data-go="new" style="min-height:36px;padding:4px 12px">See all</button></div>${wn.map(x=>`<div style="font-size:13px;margin-top:6px">${esc(String(typeof x==='string'?x:(x.t||x.text||'')).slice(0,110))}</div>`).join('')}</div>`:''}
  </div>`}
