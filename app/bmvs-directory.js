@@ -6,6 +6,8 @@
      hosts/{uid}                   hosts the Founder allows to read consented bios and approved photos
      dirreq/{uid}                  a member's correction / removal request
      dirlog/{id}                   activity log: who changed what, when (cannot be edited or removed)
+     recm/core                     the Founder's Core Committee name list (Founder only; names are never in this code)
+   A member fills Me -> Biodata into directory/{uid}. A member can never set role, status or approval.
    Reads the app through window.bmvsCtx (set in index.html). */
 (function () {
   'use strict';
@@ -13,7 +15,7 @@
   var ST = { active: 'Active participant', core: 'Core Committee (Permanent Member)', inactive: 'Inactive' };
   var METHODS = ['In person', 'Phone call', 'WhatsApp message', 'Written form'];
   var S = null;                 // open overlay state
-  var ME = { uid: '', done: false, host: false, own: false };
+  var ME = { uid: '', done: false, host: false, own: false, at: 0, core: false };
 
   var F = function () { return firebase.firestore(); };
   var col = function () { return F().collection('directory'); };
@@ -99,7 +101,7 @@
   addEventListener('popstate', function (ev) {
     if (!el('dirov')) return;
     ev.stopImmediatePropagation();
-    if (S && S.mode !== 'list' && S.mode !== 'mine') { try { history.pushState(ev.state, ''); } catch (_) {} toList(); } else close();
+    if (S && S.mode !== 'list' && S.mode !== 'mine' && S.mode !== 'bio') { try { history.pushState(ev.state, ''); } catch (_) {} toList(); } else close();
   });
 
   function head(title, back) {
@@ -116,7 +118,7 @@
   }
   function row(p) {
     return '<button data-dir="open" data-id="' + e(p.id) + '" class="card" style="display:flex;gap:10px;align-items:center;width:100%;text-align:left;cursor:pointer;color:inherit;font:inherit">' + avatar(p, 48) +
-      '<span style="flex:1;min-width:0"><b>' + e(p.name) + '</b><br><span class="mut" style="font-size:13px">' + e([p.status === 'core' ? '⭐ Core Committee' : ST[p.status] || '', p.work, p.city].filter(Boolean).join(' · ')) + (isOwner() ? ' · ' + (p.approved ? 'Approved' : 'Draft') : '') + '</span></span></button>';
+      '<span style="flex:1;min-width:0"><b>' + e(p.name) + '</b><br><span class="mut" style="font-size:13px">' + e([p.status === 'core' ? '⭐ Core Committee' : ST[p.status] || '', p.work, p.city].filter(Boolean).join(' · ')) + (isOwner() ? ' · ' + (p.approved ? 'Approved' : p.selfAt ? '🆕 Submitted, check' : 'Draft') : '') + '</span></span></button>';
   }
   function listHtml() {
     var rows = S.rows;
@@ -130,8 +132,8 @@
     var own = isOwner();
     shell().innerHTML = head(own ? '📇 Member Directory' : '🎤 Speaker Directory', false) + body(
       '<input id="dirQ" placeholder="Search by name" value="' + e(S.q) + '" style="width:100%;font-size:17px;padding:10px;margin-bottom:8px">' +
-      (own ? '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><button class="btn" data-dir="new">➕ Add member</button><button class="btn g" data-dir="pick">Add from app members</button><button class="btn g" data-dir="reqs">Requests</button><button class="btn g" data-dir="backup">⬇ Backup</button><label class="btn g" style="cursor:pointer">⬆ Restore<input type="file" accept=".json,application/json" id="dirRestore" hidden></label><button class="btn g" data-dir="log">Activity</button></div>' +
-        note('Private: only you see this directory. Hosts you allow see only consented bios and approved photos, never phone numbers.') : note('Only profiles whose owner agreed to share their bio are listed.')) +
+      (own ? '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><button class="btn" data-dir="new">➕ Add member</button><button class="btn g" data-dir="pick">Add from app members</button><button class="btn g" data-dir="core">🏆 Core Committee</button><button class="btn g" data-dir="reqs">Requests</button><button class="btn g" data-dir="backup">⬇ Backup</button><label class="btn g" style="cursor:pointer">⬆ Restore<input type="file" accept=".json,application/json" id="dirRestore" hidden></label><button class="btn g" data-dir="log">Activity</button></div>' +
+        note('Private: only you see this directory. Hosts you allow see only approved profiles with bio consent, never phone numbers.') : note('Only approved profiles whose owner agreed to share their bio are listed.')) +
       '<div id="dirList"></div>');
     fetchList(true);
   }
@@ -141,8 +143,9 @@
     if (reset) { cur.rows = []; cur.last = null; cur.done = false; }
     cur.busy = true; cur.err = ''; paintList();
     var q, own = isOwner(), k = qKey(cur.q);
-    if (!own && k && !cur.plain) q = col().where('consentBio', '==', true).where('kw', 'array-contains', k).limit(PAGE);
-    else if (!own) q = col().where('consentBio', '==', true).limit(PAGE);
+    var shared = function () { return col().where('consentBio', '==', true).where('approved', '==', true); };
+    if (!own && k && !cur.plain) q = shared().where('kw', 'array-contains', k).limit(PAGE);
+    else if (!own) q = shared().limit(PAGE);
     else if (k) q = col().where('kw', 'array-contains', k).limit(PAGE);
     else q = col().orderBy('nameL').limit(PAGE);
     if (cur.last) q = q.startAfter(cur.last);
@@ -250,7 +253,8 @@
     var doc = {
       name: name, nameL: name.toLowerCase(), display: val('dDisp'), city: val('dCity'), work: val('dWork'), role: val('dRole'), skills: val('dSkills'), exp: val('dExp'), bio: val('dBio'), intro: val('dIntro'),
       status: status, permanent: status === 'core', approved: chk('dAppr'), consentBio: cBio, consentPhoto: cPhoto, consent: { contact: cContact, how: val('dHow'), on: val('dWhen') || today() },
-      uid: p.uid || '', wid: p.wid || '', kw: keys(name + ' ' + val('dDisp')), thumb: cPhoto ? (p.thumb || '') : '', updatedAt: Date.now()
+      uid: p.uid || '', wid: p.wid || '', kw: keys(name + ' ' + val('dDisp')), thumb: cPhoto ? (p.thumb || '') : '', updatedAt: Date.now(),
+      selfAt: p.selfAt || 0, coreName: status === 'core' ? (p.coreName || '') : ''
     };
     var cur = S;
     var dup = isNew ? col().where('nameL', '==', doc.nameL).limit(1).get().then(function (s) { return s.empty ? true : yes('A profile named "' + name + '" already exists. Create another one?'); }) : Promise.resolve(true);
@@ -389,6 +393,7 @@
     d.consent = { contact: cons.contact === true, how: String(cons.how || '').slice(0, 40), on: String(cons.on || '').slice(0, 10) };
     d.thumb = d.consentPhoto && /^data:image\/jpeg;base64,/.test(b.thumb || '') && b.thumb.length <= MAX_THUMB ? b.thumb : '';
     d.kw = keys(d.name + ' ' + d.display); d.updatedAt = +b.updatedAt || Date.now();
+    d.selfAt = +b.selfAt || 0; d.coreName = d.status === 'core' ? String(b.coreName || '').slice(0, 80) : '';
     return d;
   }
   function restore(file) {
@@ -461,6 +466,137 @@
     F().collection('dirreq').doc(ME.uid).set({ name: String(S.p.name).slice(0, 80), text: t.slice(0, 500), at: Date.now() }).then(function () { say('Sent to the Founder ✅'); el('dirReqT').value = ''; }).catch(function (x) { say(errText(x)); });
   }
 
+  /* ---------- Me -> Biodata: the member fills and submits their own details ---------- */
+  function authUser() { try { return firebase.auth().currentUser; } catch (_) { return null; } }
+  function bioErr(x) { return x && x.code === 'permission-denied' && !isOwner() ? 'Biodata is not open yet. Please try again a little later.' : errText(x); }
+  function mineRef(uid) {                    // the member's own profile: the linked one, else directory/{uid}
+    return col().where('uid', '==', uid).limit(1).get().then(function (s) { return s.empty ? { ref: col().doc(uid), p: null } : { ref: s.docs[0].ref, p: s.docs[0].data() }; });
+  }
+  function bio() {
+    var u = authUser(); if (!u) return;
+    var uid = u.uid;
+    S = { mode: 'bio' }; var cur = S;
+    shell().innerHTML = head('📝 Biodata', false) + body('<div id="bioBox" class="card mut">Loading…</div>');
+    mineRef(uid).then(function (m) {
+      var none = function () { return null; };
+      return Promise.all([m.p ? m.ref.collection('private').doc('contact').get().catch(none) : null, m.p ? m.ref.collection('photos').doc('self').get().catch(none) : null,
+        F().collection('warriors').doc(uid).get().catch(none), F().collection('vint').doc(uid).get().catch(none)]).then(function (r) {
+        if (S !== cur) return;
+        var p = m.p || {}, c = r[0] && r[0].exists ? r[0].data() : {}, w = r[2] && r[2].exists ? r[2].data() : {}, v = r[3] && r[3].exists ? r[3].data() : {};
+        cur.ref = m.ref; cur.p = m.p; cur.photo = r[1] && r[1].exists ? r[1].data().data : ''; cur.uid = uid;
+        shell().innerHTML = head('📝 Biodata', false) + body(
+          (p.selfAt ? '<div class="card" style="border:2px solid var(--bmvs-gold)"><b>✅ Submitted on ' + e(day(p.selfAt)) + '</b>' + note('You can change your details and submit again.') + '</div>' : '') +
+          '<div class="card">' + input('bName', 'Full name *', p.name || w.name, 80) + input('bDisp', 'Preferred display name', p.display, 80) +
+          input('bPhone', 'Mobile / WhatsApp number *', c.phone || v.mob, 16, 'inputmode="tel"') + input('bEmail', 'Email', c.email || u.email, 120, 'inputmode="email"') +
+          input('bCity', 'City / District *', p.city || w.city, 60) + input('bWork', 'Profession / Business *', p.work || w.work, 120) +
+          area('bSkills', 'Skills', p.skills, 400) + area('bExp', 'Experience', p.exp, 600) + area('bBio', 'About you (personal introduction) *', p.bio, 2000) +
+          '<label class="f">Your photo (optional)<input id="bPhoto" type="file" accept="image/*"></label>' +
+          (cur.photo ? '<img alt="My photo" src="' + e(cur.photo) + '" style="width:96px;height:96px;object-fit:cover;border-radius:10px;border:2px solid var(--bmvs-gold)">' : '') + '</div>' +
+          '<div class="card"><h3 class="m" style="margin-top:0">✅ Your permission</h3>' +
+          box('bcStore', 'BMVS may store these details. Only the Founder sees my phone and email. *', !!p.selfAt) +
+          box('bcBio', 'BMVS may use my bio to introduce or invite me. Approved hosts can see it.', p.consentBio) +
+          box('bcPhoto', 'BMVS may store and use my photo.', p.consentPhoto) + '</div>' +
+          '<button class="btn" data-dir="bsend" id="bSend" style="width:100%;font-size:18px">Submit biodata</button>');
+      });
+    }).catch(function (x) { if (el('bioBox')) el('bioBox').textContent = bioErr(x); });
+  }
+  function submitBio() {
+    var cur = S; if (!cur || cur.mode !== 'bio' || !cur.ref || cur.busy) return;
+    var name = val('bName'), phone = val('bPhone').replace(/[^0-9+]/g, ''), city = val('bCity'), work = val('bWork'), about = val('bBio');
+    var miss = [['bName', name, 'your full name'], ['bPhone', phone.length >= 10, 'your mobile number'], ['bCity', city, 'your city or district'], ['bWork', work, 'your profession or business'], ['bBio', about, 'a few lines about you']].filter(function (m) { return !m[1]; })[0];
+    if (miss) { say('Please enter ' + miss[2]); el(miss[0]).focus(); return; }
+    if (!chk('bcStore')) { say('Please tick the first permission box to submit'); el('bcStore').focus(); return; }
+    var file = el('bPhoto').files[0], cPhoto = chk('bcPhoto'), cBio = chk('bcBio');
+    if (file && !cPhoto) { say('Tick the photo permission, or remove the photo'); return; }
+    if (file && !/^image\//.test(file.type)) { say('Choose an image file'); return; }
+    cur.busy = true; el('bSend').disabled = true; say('Submitting…');
+    var now = Date.now(), old = cur.p;
+    var doc = { name: name, nameL: name.toLowerCase(), display: val('bDisp'), city: city, work: work, skills: val('bSkills'), exp: val('bExp'), bio: about,
+      consentBio: cBio, consentPhoto: cPhoto, consent: { contact: true, how: 'App form', on: today() }, uid: cur.uid, kw: keys(name + ' ' + val('bDisp')), approved: false, updatedAt: now, selfAt: now };
+    if (!old) { doc.status = 'active'; doc.permanent = false; doc.role = ''; doc.intro = ''; doc.wid = ''; doc.thumb = ''; doc.coreName = ''; }
+    else if (!cPhoto) doc.thumb = '';
+    (file ? fileData(file).then(function (im) { var d = shrink(im, 1200, false, MAX_PHOTO); if (!d) throw new Error('Photo too large'); return d; }) : Promise.resolve('')).then(function (data) {
+      var b = F().batch();
+      if (old) b.update(cur.ref, doc); else b.set(cur.ref, doc);
+      b.set(cur.ref.collection('private').doc('contact'), { phone: phone.slice(0, 16), email: val('bEmail').slice(0, 120), at: now });
+      if (data) b.set(cur.ref.collection('photos').doc('self'), { data: data, at: now, approved: false });
+      else if (!cPhoto && cur.photo) b['delete'](cur.ref.collection('photos').doc('self'));
+      return b.commit();
+    }).then(function () {
+      ME.done = false; say('Biodata submitted ✅'); if (S === cur) bio();
+    }).catch(function (x) { cur.busy = false; if (el('bSend')) el('bSend').disabled = false; say(bioErr(x)); });
+  }
+
+  /* ---------- Founder: Core Committee list and confirmation ---------- */
+  var listRef = function () { return F().collection('recm').doc('core'); };
+  function parseNames(t) {
+    var lines = String(t || '').split(/\r?\n/), num = lines.map(function (l) { var m = /^\s*\d{1,3}\s*[.)]\s*(.+)$/.exec(l); return m ? m[1] : ''; }).filter(Boolean);
+    var seen = {};
+    return (num.length ? num : lines).map(function (l) { return l.replace(/\*/g, '').trim().replace(/\s+/g, ' ').slice(0, 80); }).filter(function (n) { var k = n.toLowerCase(); if (!n || seen[k]) return false; seen[k] = 1; return true; }).slice(0, 200);
+  }
+  function words(n) { return String(n || '').toLowerCase().split(/[\s.,_()-]+/).filter(function (w) { return w && w !== 'garu'; }); }
+  function same(a, b) { var x = words(a), y = words(b); return x.slice().sort().join(' ') === y.slice().sort().join(' ') || x.join('') === y.join(''); }
+  function close1(a, b) { var y = words(b); return words(a).some(function (w) { return w.length >= 3 && y.indexOf(w) >= 0; }); }
+  function core(editList) {
+    if (!isOwner()) return;
+    S = { mode: 'core', q: (S && S.q) || '' }; var cur = S;
+    shell().innerHTML = head('🏆 Core Committee', true) + body('<div class="card mut">Loading…</div>');
+    listRef().get().then(function (d) {
+      if (S !== cur) return;
+      var names = (d.exists && d.data().names) || [];
+      if (editList || !names.length) {
+        shell().innerHTML = head('🏆 Core Committee', true) + body('<div class="card">' + note('Paste your Core Committee list or notice. Numbered lines are read as names. Only you can see this list.') +
+          '<textarea id="coreT" rows="14" style="width:100%">' + e(names.map(function (n, i) { return (i + 1) + '. ' + n; }).join('\n')) + '</textarea><button class="btn" data-dir="coresave" style="width:100%">Save list</button></div>');
+        return;
+      }
+      var found = {};
+      var add = function (s) { s.docs.forEach(function (x) { var p = x.data(); p.id = x.id; found[x.id] = p; }); };
+      var tries = {};
+      names.forEach(function (n) { words(n).filter(function (w) { return w.length >= 3; }).concat([words(n).join('')]).forEach(function (w) { if (w) tries[w.slice(0, 20)] = 1; }); });
+      return Promise.all(Object.keys(tries).map(function (k) { return col().where('kw', 'array-contains', k).limit(10).get().then(add); })
+        .concat([col().where('status', '==', 'core').limit(200).get().then(add), col().orderBy('selfAt', 'desc').limit(100).get().then(add)])).then(function () {
+        if (S !== cur) return;
+        var all = Object.keys(found).map(function (id) { return found[id]; }), used = {}, done = 0, sent = 0, missing = [];
+        var line = function (p, label, name) {
+          return '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px"><span style="flex:1;min-width:150px">' + e(p.name) + (p.city ? ' · ' + e(p.city) : '') + '<br><span class="mut" style="font-size:12px">' + label + '</span></span><button class="btn g" data-dir="open" data-id="' + e(p.id) + '">Open</button>' + (name ? '<button class="btn" data-dir="coreok" data-id="' + e(p.id) + '" data-n="' + e(name) + '">Confirm</button>' : '') + '</div>';
+        };
+        var cards = names.map(function (n, i) {
+          var ok = all.filter(function (p) { return p.status === 'core' && (p.coreName ? p.coreName === n : same(p.name, n)); });
+          if (ok.length) {
+            done++; sent += ok.some(function (p) { return p.selfAt; }) ? 1 : 0;
+            ok.forEach(function (p) { used[p.id] = 1; });
+            if (!ok.some(function (p) { return p.selfAt; })) missing.push(n);
+            return '<div class="card" style="padding:8px 12px"><b>' + (i + 1) + '. ' + e(n) + '</b> ✅ Core Committee' + ok.map(function (p) { return line(p, p.selfAt ? 'Biodata submitted ' + e(day(p.selfAt)) : 'Biodata not submitted yet', '') + '<button class="btn g" data-dir="coreoff" data-id="' + e(p.id) + '">Remove mark</button>'; }).join('') + '</div>';
+          }
+          var exact = all.filter(function (p) { return p.status !== 'core' && same(p.name, n); });
+          var near = exact.length ? [] : all.filter(function (p) { return p.status !== 'core' && close1(n, p.name); }).slice(0, 5);
+          var list = exact.concat(near);
+          list.forEach(function (p) { used[p.id] = 1; });
+          if (exact.some(function (p) { return p.selfAt; })) sent++; else missing.push(n);
+          return '<div class="card" style="padding:8px 12px"><b>' + (i + 1) + '. ' + e(n) + '</b>' + (list.length ? '' : ' <span class="mut">· not submitted</span>') +
+            list.map(function (p) { return line(p, exact.length ? (exact.length > 1 ? 'Same name on ' + exact.length + ' profiles, check the phone' : 'Same name') : 'Name is only similar, check before you confirm', n); }).join('') + '</div>';
+        }).join('');
+        var other = all.filter(function (p) { return p.selfAt && !used[p.id] && p.status !== 'core'; });
+        cur.missing = missing;
+        shell().innerHTML = head('🏆 Core Committee', true) + body('<div class="card"><b>' + names.length + ' names · ' + sent + ' submitted · ' + done + ' confirmed</b>' + note('Nobody is marked until you tap Confirm.') +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn g" data-dir="coreedit">Edit list</button><button class="btn g" data-dir="coremiss">📋 Copy not submitted</button></div></div>' + cards +
+          (other.length ? '<h3 class="m">Submitted, but not matched to the list</h3>' + other.map(function (p) { return '<div class="card" style="padding:8px 12px">' + line(p, 'Open the profile to check', '') + '</div>'; }).join('') : ''));
+      });
+    }).catch(function (x) { say(errText(x)); });
+  }
+  function coreSave() {
+    var names = parseNames(val('coreT')); if (!names.length) { say('Paste at least one name'); return; }
+    listRef().set({ names: names, updatedAt: Date.now() }).then(function () { logAct('Saved Core Committee list (' + names.length + ' names)', '', ''); say('Saved ' + names.length + ' names ✅'); core(false); }).catch(function (x) { say(errText(x)); });
+  }
+  function coreMark(id, name, on, label) {
+    var ref = col().doc(id);
+    yes(on ? 'Mark "' + label + '" as Core Committee for the list name "' + name + '"?' : 'Remove the Core Committee mark?').then(function (ok) {
+      if (!ok) return;
+      return ref.update({ status: on ? 'core' : 'active', permanent: on, coreName: on ? name : '', updatedAt: Date.now() })
+        .then(function () { logAct(on ? 'Core Committee confirmed' : 'Core Committee mark removed', id, on ? name : ''); core(false); });
+    }).catch(function (x) { say(errText(x)); });
+  }
+
   /* ---------- events ---------- */
   var qt;
   document.addEventListener('input', function (ev) {
@@ -479,6 +615,8 @@
     var a = t.dataset.dir;
     if (a === 'launch') { if (isOwner() || ME.host) { S = null; toList(); } return; }
     if (a === 'mine') { mine(); return; }
+    if (a === 'bio') { bio(); return; }
+    if (a === 'core') { core(false); return; }
     if (!S) return;
     if (a === 'close') close();
     else if (a === 'back') toList();
@@ -496,26 +634,36 @@
     else if (a === 'backup') backup();
     else if (a === 'log') activity();
     else if (a === 'send') send();
+    else if (a === 'bsend') submitBio();
+    else if (a === 'coresave') coreSave();
+    else if (a === 'coreedit') core(true);
+    else if (a === 'coremiss') copy((S.missing || []).join('\n') || 'Everyone on the list has submitted.');
+    else if (a === 'coreok') coreMark(t.dataset.id, t.dataset.n, true, t.parentNode.querySelector('span').firstChild.textContent);
+    else if (a === 'coreoff') coreMark(t.dataset.id, '', false, '');
     else if (a === 'view' || a === 'dl' || a === 'appr' || a === 'pdel') photoAct(a, +t.dataset.i);
   });
 
-  /* Card for the profile screen: shown only to a host or to a member who has a directory profile. */
+  /* Card for the profile screen: Biodata for everyone, plus host / own-profile buttons. */
   function meCard() {
     var uid = ''; try { uid = C().me || ''; } catch (_) {}
-    if (!uid || isOwner() || !window.firebase) return '';
-    if (ME.uid !== uid) { ME = { uid: uid, done: false, host: false, own: false }; }
+    if (!uid || !window.firebase) return '';
+    if (ME.uid !== uid) { ME = { uid: uid, done: false, host: false, own: false, at: 0, core: false }; }
     if (!ME.done) {
       ME.done = true; var m = ME;
       var none = function () { return null; };
       Promise.all([F().collection('hosts').doc(uid).get().catch(none), col().where('uid', '==', uid).limit(1).get().catch(none)]).then(function (r) {
-        m.host = !!(r[0] && r[0].exists); m.own = !!(r[1] && !r[1].empty);
-        if (m.host || m.own) try { C().render(); } catch (_) {}
+        var p = r[1] && !r[1].empty ? r[1].docs[0].data() : null;
+        var was = [m.host, m.own, m.at, m.core].join();
+        m.host = !!(r[0] && r[0].exists); m.own = !!p; m.at = (p && p.selfAt) || 0; m.core = !!(p && p.status === 'core');
+        if ([m.host, m.own, m.at, m.core].join() !== was) try { C().render(); } catch (_) {}
       });
     }
-    if (!ME.host && !ME.own) return '';
-    return '<div class="card" style="border:2px solid var(--bmvs-gold)">' + (ME.own ? '<button class="btn g" data-dir="mine" style="width:100%;margin:4px 0">📇 My directory profile</button>' : '') + (ME.host ? '<button class="btn" data-dir="launch" style="width:100%;margin:4px 0">🎤 Speaker Directory</button>' : '') + '</div>';
+    return '<div class="card" style="border:2px solid var(--bmvs-gold)"><h3 class="m" style="margin:0 0 4px">📝 Biodata' + (ME.core ? ' · ⭐ Core Committee' : '') + '</h3>' +
+      note(ME.at ? '✅ Submitted on ' + e(day(ME.at)) : 'Fill in your details and submit.') +
+      '<button class="btn" data-dir="bio" style="width:100%;margin:4px 0">' + (ME.at ? 'Update my biodata' : 'Fill my biodata') + '</button>' +
+      (ME.own && !isOwner() ? '<button class="btn g" data-dir="mine" style="width:100%;margin:4px 0">📇 My directory profile</button>' : '') + (ME.host && !isOwner() ? '<button class="btn" data-dir="launch" style="width:100%;margin:4px 0">🎤 Speaker Directory</button>' : '') + '</div>';
   }
-  function founderButton() { return isOwner() ? '<button class="btn" data-dir="launch" style="width:100%;margin:0 0 8px;font-size:17px">📇 Member Directory</button>' : ''; }
+  function founderButton() { return isOwner() ? '<button class="btn" data-dir="launch" style="width:100%;margin:0 0 8px;font-size:17px">📇 Member Directory</button><button class="btn g" data-dir="core" style="width:100%;margin:0 0 8px;font-size:17px">🏆 Core Committee list</button>' : ''; }
 
   window.bmvsDir = { meCard: meCard, founderButton: founderButton };
 })();
