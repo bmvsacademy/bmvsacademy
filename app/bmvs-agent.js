@@ -92,7 +92,7 @@
       var t = 'Namaste, BMVS app question: ' + (q || '');
       return '<a class="agb wa" href="https://wa.me/' + esc(D.wa) + '?text=' + encodeURIComponent(t) + '" target="_blank" rel="noopener">💬 ' + esc(b.label) + '</a>';
     }
-    if (isPlay() && (b.go === 'mem' || b.go === 'pay')) return '';
+    if (isPlay() && (b.go === 'mem' || b.go === 'pay' || b.go === 'consult')) return '';
     return '<button type="button" class="agb" data-aggo="' + esc(b.go) + '">' + esc(b.label) + '</button>';
   }
   /* a question typed in Telugu gets a Telugu answer; otherwise the chosen language */
@@ -107,7 +107,8 @@
       text = variant(it, Date.now(), offerOpen())[lang];
       var list = it.b;
       /* the Play Store app shows no prices and no payment links */
-      if (isPlay()) {
+      if (isPlay() && it.play) { text = it.play[lang]; list = list.filter(function (b) { return b.go !== 'consult' && !b.wa; }); }
+      else if (isPlay()) {
         text = it.pay ? '' : window.playStrip(text);
         if (!text) { text = D.playPay[lang]; list = [{ go: 'me', label: 'Open Warrior ID' }]; }
       }

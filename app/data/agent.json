@@ -17,8 +17,11 @@
   "timings",
   "zoom",
   "challenge",
+  "orientationweek",
   "fees",
   "howpay",
+  "consult",
+  "vision",
   "recordings",
   "habits"
  ],
@@ -98,6 +101,152 @@
     {
      "go": "ven",
      "label": "Open Home"
+    }
+   ]
+  },
+  {
+   "id": "orientationweek",
+   "q": "Orientation Week",
+   "k": [
+    "orientation week",
+    "week",
+    "1-8",
+    "2 8 jan",
+    "8 jan",
+    "pledge",
+    "ఓరియెంటేషన్ వీక్",
+    "వారం",
+    "ప్రతిజ్ఞ"
+   ],
+   "a": [
+    {
+     "te": "New Year Orientation Week: 1–8 Jan, రాత్రి 8 PM, Zoom. 2–8 Jan: Orientation + 30 Days Challenge ఒకే session.\n1 Mission & Vision 2050\n2 MOS 5 సాధనలు\n3 Know Yourself\n4 3D Discipline\n5 Billionaire Mindset\n6 DOS + NOS\n7 1000 Days Leadership\n8 Warrior Pledge",
+     "en": "New Year Orientation Week: 1–8 Jan, 8 PM on Zoom. 2–8 Jan: Orientation and the 30 Days Challenge are one session.\n1 Mission & Vision 2050\n2 MOS 5 practices\n3 Know Yourself\n4 3D Discipline\n5 Billionaire Mindset\n6 DOS + NOS\n7 1000 Days Leadership\n8 Warrior Pledge",
+     "until": "2027-01-08T23:59:59"
+    },
+    {
+     "te": "Orientation Week (1–8 Jan 2027) పూర్తయింది. 30 Days Challenge గురించి అడగండి.",
+     "en": "Orientation Week (1–8 Jan 2027) is over. Ask me about the 30 Days Challenge."
+    }
+   ],
+   "b": [
+    {
+     "go": "ven",
+     "label": "Open Home"
+    }
+   ]
+  },
+  {
+   "id": "topics",
+   "q": "30 Days topics",
+   "k": [
+    "topics",
+    "topic",
+    "syllabus",
+    "30 days topics",
+    "30 days topic",
+    "challenge topics",
+    "challenge topic",
+    "టాపిక్స్",
+    "టాపిక్",
+    "సిలబస్"
+   ],
+   "a": [
+    {
+     "te": "30 Days Challenge (2–31 Jan) topics:\n• Day 1–6 Know Yourself: NLP, MIT-5, బాధ్యత, విలువలు, Life Wheel, Warrior Identity\n• Day 7–12 Rewire Your Thinking: beliefs, identity, emotions, focus, decisions\n• Day 13–17 Inner World: meditation, gratitude, Panchakosha, forgiveness, visualization\n• Day 18–24 Design Your Future: vision, goals, time, wealth, business\n• Day 25–30 Become Consistent: discipline, habits, resilience, family, leadership, 90-Day Blueprint",
+     "en": "30 Days Challenge (2–31 Jan) topics:\n• Days 1–6 Know Yourself: NLP, MIT-5, responsibility, values, Life Wheel, Warrior Identity\n• Days 7–12 Rewire Your Thinking: beliefs, identity, emotions, focus, decisions\n• Days 13–17 Inner World: meditation, gratitude, Panchakosha, forgiveness, visualization\n• Days 18–24 Design Your Future: vision, goals, time, wealth, business\n• Days 25–30 Become Consistent: discipline, habits, resilience, family, leadership, 90-Day Blueprint"
+    }
+   ],
+   "b": [
+    {
+     "go": "lib",
+     "label": "Open Chapters"
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "q": "Challenge rules",
+   "k": [
+    "rules",
+    "rule",
+    "challenge rules",
+    "proof",
+    "marks",
+    "pass",
+    "attendance",
+    "task",
+    "నియమాలు",
+    "నియమం",
+    "రూల్స్",
+    "మార్కులు",
+    "ప్రూఫ్",
+    "హాజరు"
+   ],
+   "a": [
+    {
+     "te": "30 Days Challenge నియమాలు:\n• ప్రతిరోజు Task, Proof, Reflection; Proof తర్వాతి session లోపు\n• Pass: 45/60\n• MOS · DOS · NOS app లో tick చేయండి\n• వయస్సుకు సమానమైన నిమిషాలు ధ్యానం, 10 పేజీల పఠనం\n• నిద్ర తగ్గించుకోవద్దు\n• ఇతరుల వివరాలు group బయట పంచవద్దు\n• 75% హాజరు + 75% మార్కులు = Core 100 అర్హత",
+     "en": "30 Days Challenge rules:\n• A Task, Proof and Reflection every day; send proof before the next session\n• Pass: 45/60\n• Tick MOS · DOS · NOS in the app\n• Meditate as many minutes as your age, and read 10 pages\n• Don't cut your sleep\n• Don't share others' details outside the group\n• 75% attendance + 75% score qualifies for Core 100"
+    }
+   ],
+   "b": [
+    {
+     "go": "today",
+     "label": "Open Habit Tracker"
+    }
+   ]
+  },
+  {
+   "id": "ninety",
+   "q": "90 Days Challenge",
+   "k": [
+    "90 days",
+    "90 days challenge",
+    "core committee",
+    "committee",
+    "కోర్ కమిటీ",
+    "90 రోజులు"
+   ],
+   "a": [
+    {
+     "te": "90 Days Challenge 10 Nov 2026 న మొదలైంది (41 Days నుంచే కొనసాగింపు). 41 Days పూర్తి చేసినవాళ్లు BMVS Core Committee లో Day 41 నుంచి Day 90 వరకు కొనసాగుతారు.",
+     "en": "The 90 Days Challenge started on 10 Nov 2026 and continues the 41 Days Challenge. Those who completed the 41 Days continue from Day 41 to Day 90 in the BMVS Core Committee."
+    }
+   ],
+   "b": [
+    {
+     "go": "core",
+     "label": "Open Core Committee"
+    }
+   ]
+  },
+  {
+   "id": "medhours",
+   "q": "Meditation Hours Challenge",
+   "k": [
+    "108",
+    "108 hours",
+    "meditation challenge",
+    "meditation hours",
+    "hours challenge",
+    "గంటల ఛాలెంజ్",
+    "108 గంటలు"
+   ],
+   "a": [
+    {
+     "te": "Meditation Hours Challenge (22 Dec – 11 Jan): 108 / 41 / 30 / 21 / 11 గంటల్లో మీ లక్ష్యం ఎంచుకోండి. Founder గారు 108 గంటలు చేస్తున్నారు. రోజువారీ నిమిషాలు Habit Tracker లో నమోదు చేయండి. నిద్ర తగ్గించుకోవద్దు.",
+     "en": "Meditation Hours Challenge (22 Dec – 11 Jan): choose a target of 108, 41, 30, 21 or 11 hours. The Founder is doing 108 hours. Record your daily minutes in Habit Tracker. Don't cut your sleep.",
+     "until": "2027-01-11T23:59:59"
+    },
+    {
+     "te": "Meditation Hours Challenge (22 Dec – 11 Jan) ముగిసింది. రోజూ వయస్సుకు సమానమైన నిమిషాలు ధ్యానం కొనసాగించండి.",
+     "en": "The Meditation Hours Challenge (22 Dec – 11 Jan) has ended. Keep meditating as many minutes as your age every day."
+    }
+   ],
+   "b": [
+    {
+     "go": "med",
+     "label": "Open Meditation"
     }
    ]
   },
@@ -428,8 +577,8 @@
    ],
    "a": [
     {
-     "te": "January batch offline రోజులు: 30 Jan (Day 29), 31 Jan (Day 30, Graduation). Offline కి రోజుకు ₹299. Venue తర్వాత ప్రకటిస్తారు. రాలేని వాళ్లు Zoom లో చూడొచ్చు.",
-     "en": "Offline days of the January batch: 30 Jan (Day 29) and 31 Jan (Day 30, Graduation). ₹299 per offline day. The venue will be announced. If you can't come, join on Zoom.",
+     "te": "January batch offline రోజులు: హైదరాబాద్‌లో 30 Jan (Day 29), 31 Jan (Day 30, Graduation). Offline కి రోజుకు ₹299. స్థలం, సమయం తర్వాత చెప్తాం. రాలేని వాళ్లు Zoom లో చూడొచ్చు.",
+     "en": "Offline days of the January batch are in Hyderabad: 30 Jan (Day 29) and 31 Jan (Day 30, Graduation). ₹299 per offline day. Venue and time will be announced. If you can't come, join on Zoom.",
      "until": "2027-01-31T23:59:59"
     },
     {
@@ -470,6 +619,31 @@
     {
      "go": "mem",
      "label": "Open Membership"
+    }
+   ]
+  },
+  {
+   "id": "whatsnew",
+   "q": "What's new",
+   "k": [
+    "whats new",
+    "what s new",
+    "new update",
+    "updates",
+    "latest",
+    "కొత్తవి",
+    "అప్‌డేట్స్"
+   ],
+   "a": [
+    {
+     "te": "App లో కొత్త మార్పులన్నీ Me → What's New లో ఉంటాయి.",
+     "en": "All new changes in the app are in Me → What's New."
+    }
+   ],
+   "b": [
+    {
+     "go": "new",
+     "label": "Open What's New"
     }
    ]
   },
@@ -549,15 +723,40 @@
    ]
   },
   {
+   "id": "mos",
+   "q": "MOS · DOS · NOS",
+   "k": [
+    "mos",
+    "dos",
+    "nos",
+    "sadhana",
+    "sadhanas",
+    "routine",
+    "daily routine",
+    "సాధన",
+    "సాధనలు",
+    "దినచర్య"
+   ],
+   "a": [
+    {
+     "te": "MOS (ఉదయం): ప్రాణ జల సాధన, పంచ మహా కోశ కృతజ్ఞత, పంచ మహానుభావులకు కృతజ్ఞత, పంచ కర్మ సంకల్పం, పంచ కర్మ సిద్ధి (Money Meditation, 30 నిమిషాల body movement కూడా).\nDOS (పగలు): Learning, Implementation, MIT-5, Execution, Progress Tracking.\nNOS (రాత్రి): 8 కృతజ్ఞతలు, ధ్యానం, Self-Reflection, రేపటి MIT-5, 10 పేజీలు, రేపటికి సిద్ధం.",
+     "en": "MOS (morning): Prana Jala Sadhana, Pancha Maha Kosha gratitude, gratitude to the Pancha Mahanubhavas, Pancha Karma Sankalpa, Pancha Karma Siddhi (plus Money Meditation and 30 minutes of body movement).\nDOS (day): Learning, Implementation, MIT-5, Execution, Progress Tracking.\nNOS (night): 8 Gratitudes, meditation, self-reflection, tomorrow's MIT-5, read 10 pages, prepare for the next day."
+    }
+   ],
+   "b": [
+    {
+     "go": "today",
+     "label": "Open Habit Tracker"
+    }
+   ]
+  },
+  {
    "id": "habits",
    "q": "Habit Tracker",
    "k": [
     "habit",
     "habits",
     "tracker",
-    "mos",
-    "dos",
-    "nos",
     "daily report",
     "report",
     "అలవాట్లు",
@@ -663,12 +862,15 @@
    "k": [
     "biodata",
     "bio data",
-    "బయోడేటా"
+    "బయోడేటా",
+    "directory",
+    "member directory",
+    "డైరెక్టరీ"
    ],
    "a": [
     {
-     "te": "Me లో Biodata నింపి submit చేయండి.",
-     "en": "Fill in and submit your Biodata under Me."
+     "te": "Me → Biodata లో మీ వివరాలు నింపి submit చేయండి. Phone, email Founder కి మాత్రమే కనిపిస్తాయి. Member Directory లో వివరాలు, photo మీ అనుమతితోనే.",
+     "en": "Fill in and submit your details in Me → Biodata. Only the Founder sees your phone number and email. Your bio and photo appear in the Member Directory only with your consent."
     }
    ],
    "b": [
@@ -710,13 +912,12 @@
    "k": [
     "core 100",
     "core100",
-    "core committee",
     "core",
-    "కోర్"
+    "కోర్ 100"
    ],
    "a": [
     {
-     "te": "BMVS Core 100: Jan 2027 నుంచి ఉదయం 5:00–6:00, రాత్రి 9:00–9:30 Reflection. ప్రస్తుత 41 Days Warriors చేరతారు; తర్వాతి batches నుంచి 75% attendance + 75% score సాధించిన వాళ్లు.",
+     "te": "BMVS Core 100: Jan 2027 నుంచి ఉదయం 5:00–6:00, రాత్రి 9:00–9:30 Reflection. ప్రస్తుత 41 Days Warriors చేరతారు; తర్వాతి batches నుంచి 75% హాజరు + 75% మార్కులు సాధించిన వాళ్లు.",
      "en": "BMVS Core 100: from Jan 2027, 5:00–6:00 AM, with Reflection 9:00–9:30 PM. Current 41 Days Warriors join; from later batches, those with 75% attendance and 75% score."
     }
    ],
@@ -786,6 +987,68 @@
    ]
   },
   {
+   "id": "consult",
+   "q": "1:1 Consultation",
+   "k": [
+    "consultation",
+    "consult",
+    "appointment",
+    "slot",
+    "call book",
+    "book a call",
+    "video call",
+    "tho video call",
+    "1 1",
+    "కన్సల్టేషన్",
+    "అపాయింట్మెంట్",
+    "అపాయింట్‌మెంట్",
+    "వీడియో కాల్"
+   ],
+   "a": [
+    {
+     "te": "పవన్ చారి గారితో 30 నిమిషాల 1:1 consultation, WhatsApp video call మాత్రమే. Booking 1 Jan 2027 నుంచి: Services → Consultation.\nFee: New Year offer ₹199 (మొదటి 20 bookings), తర్వాత ₹499.\nPayment verify అయ్యాకే time confirm. ముందు రోజు వరకు ఒకసారి time మార్చొచ్చు. Call miss అయితే refund లేదు; BMVS cancel చేస్తే కొత్త time లేదా refund.",
+     "en": "A 30-minute 1:1 consultation with Pavan Chary, WhatsApp video call only. Booking opens 1 Jan 2027 in Services → Consultation.\nFee: New Year offer ₹199 (first 20 bookings), then ₹499.\nYour time is confirmed only after the payment is verified. You can change it once, up to the previous day. No refund if you miss the call; if BMVS cancels you get a new time or a refund."
+    }
+   ],
+   "b": [
+    {
+     "go": "consult",
+     "label": "Open Consultation"
+    }
+   ],
+   "play": {
+    "te": "ఈ app version లో consultation booking లేదు.",
+    "en": "Consultation booking is not available in this version of the app."
+   }
+  },
+  {
+   "id": "workshop",
+   "q": "Automation Workshop",
+   "k": [
+    "workshop",
+    "automation",
+    "automation workshop",
+    "వర్క్‌షాప్",
+    "ఆటోమేషన్"
+   ],
+   "a": [
+    {
+     "te": "BMVS Automation Workshop: 7 రోజులు, Zoom లో, ఉదయం 5:00–6:00, 1 Jan 2027 నుంచి, ప్రతి వారం కొత్త batch. Coding అవసరం లేదు, free tools.\nFee ₹1,999; Warriors, Core Committee కి ₹999. చేరడానికి WhatsApp లో అడగండి.",
+     "en": "BMVS Automation Workshop: 7 days on Zoom, 5:00–6:00 AM, from 1 Jan 2027, with a new batch every week. No coding, free tools.\nFee ₹1,999; ₹999 for Warriors and Core Committee. Ask on WhatsApp to join."
+    }
+   ],
+   "b": [
+    {
+     "wa": true,
+     "label": "Ask on WhatsApp"
+    }
+   ],
+   "play": {
+    "te": "BMVS Automation Workshop: 7 రోజులు, Zoom లో, coding అవసరం లేదు.",
+    "en": "BMVS Automation Workshop: 7 days on Zoom, no coding needed."
+   }
+  },
+  {
    "id": "services",
    "q": "Home services",
    "k": [
@@ -825,6 +1088,133 @@
    ]
   },
   {
+   "id": "vision",
+   "q": "Vision & Mission",
+   "k": [
+    "vision",
+    "mission",
+    "vision 2050",
+    "2050",
+    "2027",
+    "proof year",
+    "లక్ష్యం",
+    "విజన్",
+    "మిషన్",
+    "ఆశయం"
+   ],
+   "a": [
+    {
+     "te": "Mission: Information + Implementation = Transformation. కోట్ల జీవితాల్లో వెలుగు, పిల్లలకు జీవిత లక్ష్యం నేర్పడం, ధార్మిక సంపద సృష్టికర్తలను తయారు చేయడం.\nVision 2050: ₹1 లక్ష కోట్ల ecosystem, 1 కోటి జీవితాలపై మంచి ప్రభావం, అనాథాశ్రమాల అవసరం లేని సమాజం.\n2027 మన Proof Year.",
+     "en": "Mission: Information + Implementation = Transformation. Light up crores of lives, teach children their life purpose, and build ethical wealth creators.\nVision 2050: a ₹1 lakh crore ecosystem, a positive impact on 1 crore lives, and a society with no need for orphanages.\n2027 is our Proof Year."
+    }
+   ],
+   "b": [
+    {
+     "go": "about",
+     "label": "Open About"
+    }
+   ],
+   "play": {
+    "te": "Mission: Information + Implementation = Transformation. కోట్ల జీవితాల్లో వెలుగు, ధార్మిక సంపద సృష్టికర్తలను తయారు చేయడం. 2027 మన Proof Year.",
+    "en": "Mission: Information + Implementation = Transformation. Light up crores of lives and build ethical wealth creators. 2027 is our Proof Year."
+   }
+  },
+  {
+   "id": "values",
+   "q": "Values & frameworks",
+   "k": [
+    "values",
+    "value",
+    "framework",
+    "frameworks",
+    "3e",
+    "3d",
+    "4c",
+    "3r",
+    "bms",
+    "bmm",
+    "bts",
+    "believe",
+    "tagline",
+    "tag line",
+    "విలువలు",
+    "విలువ",
+    "నినాదం"
+   ],
+   "a": [
+    {
+     "te": "7 విలువలు: Discipline, Dedication, Determination, Clarity, Connectivity, Consistency, Contribution.\n• 3E: Educate · Evaluate · Elevate\n• 3 భాగాలు: BMS (Body-Mind-Soul), BMM (Billionaire Mindset), BTS (Body Transformation)\n• Believe → Behave → Being → Become\n• Resolution → Revolution · Distraction → Action\nDiscipline Decides Destiny. Win the morning, Win the life.",
+     "en": "7 values: Discipline, Dedication, Determination, Clarity, Connectivity, Consistency, Contribution.\n• 3E: Educate · Evaluate · Elevate\n• 3 parts: BMS (Body-Mind-Soul), BMM (Billionaire Mindset), BTS (Body Transformation)\n• Believe → Behave → Being → Become\n• Resolution → Revolution · Distraction → Action\nDiscipline Decides Destiny. Win the morning, Win the life."
+    }
+   ],
+   "b": [
+    {
+     "go": "about",
+     "label": "Open About"
+    }
+   ]
+  },
+  {
+   "id": "journey",
+   "q": "1000 Days journey",
+   "k": [
+    "1000 days",
+    "270 days",
+    "41 days",
+    "journey",
+    "timeline",
+    "leadership",
+    "foundation",
+    "ప్రయాణం",
+    "నాయకత్వం",
+    "1000 రోజులు",
+    "41 రోజులు"
+   ],
+   "a": [
+    {
+     "te": "BMVS దారి (6 Oct 2025 నుంచి):\n• 41 Days – Foundation (పునాది)\n• 90 Days – Stability (స్థిరత్వం)\n• 270 Days – Growth (అభివృద్ధి)\n• 1000 Days – Leadership (నాయకత్వం)",
+     "en": "The BMVS path (from 6 Oct 2025):\n• 41 Days – Foundation\n• 90 Days – Stability\n• 270 Days – Growth\n• 1000 Days – Leadership"
+    }
+   ],
+   "b": [
+    {
+     "go": "about",
+     "label": "Open About"
+    }
+   ]
+  },
+  {
+   "id": "ventures",
+   "q": "Pavan Chary Groups",
+   "k": [
+    "ventures",
+    "venture",
+    "business",
+    "groups",
+    "company",
+    "pavan chary groups",
+    "వ్యాపారాలు",
+    "వ్యాపారం",
+    "వెంచర్స్"
+   ],
+   "a": [
+    {
+     "te": "BMVS Academy తో పాటు Pavan Chary Groups: Real Estate, High Value Renovations & Constructions, Expert Waterproofing, Royal Glow Cleaning, Telangana Graduate Snacks, Troubleshooter Millet Foods, BMVS Fresh Mart, Catering Services.",
+     "en": "Besides BMVS Academy, Pavan Chary Groups has: Real Estate, High Value Renovations & Constructions, Expert Waterproofing, Royal Glow Cleaning, Telangana Graduate Snacks, Troubleshooter Millet Foods, BMVS Fresh Mart and Catering Services."
+    }
+   ],
+   "b": [
+    {
+     "go": "svc",
+     "label": "Open Services"
+    },
+    {
+     "wa": true,
+     "label": "Ask on WhatsApp"
+    }
+   ]
+  },
+  {
    "id": "about",
    "q": "What is BMVS?",
    "k": [
@@ -833,16 +1223,13 @@
     "bmvs ante",
     "bmvs enti",
     "about",
-    "mission",
-    "vision",
-    "vision 2050",
     "bmvs అంటే",
     "గురించి"
    ],
    "a": [
     {
-     "te": "BMVS = Brahma Muhurtham Vijethala Samooham. 6 Oct 2025 నుంచి రోజూ 4 AM meditation, 8 PM live session తో క్రమశిక్షణ, స్పష్టత, ఎదుగుదల కోసం నడిచే తెలుగు community.\nDiscipline Decides Destiny.",
-     "en": "BMVS is Brahma Muhurtham Vijethala Samooham, a Telugu community building discipline, clarity and growth with daily 4 AM meditation and 8 PM live sessions since 6 Oct 2025.\nDiscipline Decides Destiny."
+     "te": "BMVS = Brahma Muhurtham Vijethala Samooham (Billionaire Mindset Mission). 6 Oct 2025 నుంచి రోజూ 4 AM meditation, 8 PM live session తో నడిచే తెలుగు community.\nఉదయం లేవడమే కాదు: meditation, NLP, business, leadership, సంపద సృష్టి ద్వారా ఎదగడం.\nDiscipline Decides Destiny.",
+     "en": "BMVS is Brahma Muhurtham Vijethala Samooham (Billionaire Mindset Mission), a Telugu community with daily 4 AM meditation and 8 PM live sessions since 6 Oct 2025.\nMore than waking early: growth through meditation, NLP, business, leadership and wealth creation.\nDiscipline Decides Destiny."
     }
    ],
    "b": [
@@ -872,14 +1259,18 @@
    ],
    "a": [
     {
-     "te": "BMVS Founder & Mentor: Pavan Chary గారు. క్రింది button తో WhatsApp లో మాట్లాడొచ్చు.",
-     "en": "BMVS Founder & Mentor: Pavan Chary. You can reach out on WhatsApp with the button below."
+     "te": "BMVS Founder & Mentor: పవన్ చారి (Bommakanti Pavan Kumar) గారు. WhatsApp లో మాట్లాడొచ్చు. 1 Jan 2027 నుంచి Services → Consultation లో 30 నిమిషాల video call కూడా book చేయొచ్చు.",
+     "en": "BMVS Founder & Mentor: Pavan Chary (Bommakanti Pavan Kumar). You can reach out on WhatsApp. From 1 Jan 2027 you can also book a 30-minute video call in Services → Consultation."
     }
    ],
    "b": [
     {
      "wa": true,
      "label": "Ask on WhatsApp"
+    },
+    {
+     "go": "consult",
+     "label": "Open Consultation"
     },
     {
      "go": "about",
