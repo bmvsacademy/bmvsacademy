@@ -1,5 +1,5 @@
-/* 30 Dec 2026: Pavan - My 2027 Vision Card. A member picks a photo, writes up to 4 goals and saves or shares
-   a 1080 x 1920 card (WhatsApp Status size). Everything is drawn on the phone with canvas: no upload, no server,
+/* 30 Dec 2026: Pavan - My 2027 Vision Board. A member picks a photo, writes up to 4 goals and saves or shares
+   a 1080 x 1920 board (WhatsApp Status size). Everything is drawn on the phone with canvas: no upload, no server,
    no database reads or writes. Only the typed text is kept, on this phone (localStorage). */
 (function () {
   'use strict';
@@ -83,8 +83,8 @@
     g.textBaseline = 'alphabetic'; g.textAlign = 'left';
     g.fillStyle = '#FFFFFF'; g.font = '800 58px ' + FONT; g.fillText('MY', 80, 130);
     g.fillStyle = GOLD; g.font = '800 130px ' + FONT; g.fillText('2027', 74, 245);
-    g.fillStyle = '#FFFFFF'; g.font = '800 58px ' + FONT; g.fillText('VISION', 80, 318);
-    g.fillStyle = SAFFRON; g.fillRect(82, 340, 190, 8);
+    g.fillStyle = '#FFFFFF'; g.font = '800 58px ' + FONT; g.fillText('VISION BOARD', 80, 318);
+    g.fillStyle = SAFFRON; g.fillRect(82, 340, 300, 8);
     if (logo) { var lw = 290, lh = lw * logo.height / logo.width; g.drawImage(logo, W - 72 - lw, 70, lw, lh); }
 
     /* photo */
@@ -223,8 +223,8 @@
     if (box) return;
     S = load();
     if (!document.getElementById('bvsCss')) { var st = document.createElement('style'); st.id = 'bvsCss'; st.textContent = CSS; document.head.appendChild(st); }
-    box = document.createElement('div'); box.id = 'bvs'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'My 2027 Vision Card');
-    box.innerHTML = '<div class="in"><div class="hd"><h2>🎯 My 2027 Vision Card</h2>' + (opts.preview ? '' : '<button type="button" id="bvsX">Close</button>') + '</div>' +
+    box = document.createElement('div'); box.id = 'bvs'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'My 2027 Vision Board');
+    box.innerHTML = '<div class="in"><div class="hd"><h2>🎯 My 2027 Vision Board</h2>' + (opts.preview ? '' : '<button type="button" id="bvsX">Close</button>') + '</div>' +
       '<p class="note">Your photo stays on your phone. Nothing is uploaded.</p>' +
       '<label for="bvsFile">1. Choose your photo</label><input id="bvsFile" type="file" accept="image/*">' +
       '<div id="bvsAdj" hidden><label for="bvsZ">Zoom photo</label><input id="bvsZ" type="range" min="100" max="220" value="100">' +
@@ -235,7 +235,7 @@
       '<div class="msg" id="bvsMsg" role="status"></div>' +
       '<div class="row">' + (!opts.preview && canShare() ? '<button type="button" class="pri" id="bvsShare">📤 Share to WhatsApp Status</button>' : '') +
       '<button type="button" id="bvsSave"' + (opts.preview || !canShare() ? ' class="pri"' : '') + '>⬇ Save image</button></div>' +
-      '<canvas id="bvsC" aria-label="Preview of your vision card"></canvas><img class="out" id="bvsOut" alt="Your 2027 Vision Card" hidden></div>';
+      '<canvas id="bvsC" aria-label="Preview of your vision board"></canvas><img class="out" id="bvsOut" alt="Your 2027 Vision Board" hidden></div>';
     document.body.appendChild(box); document.body.style.overflow = 'hidden';
     el('bvsName').value = S.name;
     S.goals.forEach(function (v, i) { el('bvsG' + i).value = v; });
@@ -259,9 +259,9 @@
 
   /* card shown on Home and on Warrior ID */
   function card() {
-    return '<div class="card" id="visionCard" style="border:2px solid var(--bmvs-gold)"><b class="m" style="font-size:17px">🎯 My 2027 Vision Card</b>' +
+    return '<div class="card" id="visionCard" style="border:2px solid var(--bmvs-gold)"><b class="m" style="font-size:17px">🎯 My 2027 Vision Board</b>' +
       '<div class="mut" style="font-size:13px;margin:4px 0 8px">Add your photo and your goals. Save it or put it on your WhatsApp Status.</div>' +
-      '<button type="button" class="btn" data-vision="1">Make my card</button></div>';
+      '<button type="button" class="btn" data-vision="1">Make my board</button></div>';
   }
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-vision]')) open(); });
 
