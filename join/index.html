@@ -84,6 +84,13 @@ footer a{color:#fff}
 @media(min-width:700px){h1{font-size:38px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
+<!-- 30 Dec 2026 (Pavan "Pixel పెట్టు", "tracking lo pettu"): same BMVS pixel as the home page. autoConfig off, so form fields are not read; no name or phone is sent. -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('set','autoConfig',false,'2558076191380525');
+fbq('init','2558076191380525');
+fbq('track','PageView');
+</script>
 </head>
 <body>
 <header><div class="wrap"><img src="../img/bmvs-logo-160.webp" alt="BMVS logo"><div><b>BMVS™</b><small>BRAHMA MUHURTHAM VIJETHALA SAMOOHAM</small></div></div></header>
@@ -209,7 +216,20 @@ if(Date.now()>Date.parse('2027-01-01T21:00:00+05:30')){$('when').innerHTML='<spa
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const q=new URLSearchParams(location.search);
 let plan=(q.get('plan')||'ori').toLowerCase(); if(!PLANS[plan]||!PLANS[plan].u)plan='ori';
-const ref=(q.get('ref')||q.get('utm_source')||'').slice(0,60);
+/* 30 Dec 2026: where this visitor came from, saved in the lead's ref field (max 60). A tagged link (?ref= or utm_) wins and is remembered for 30 days; otherwise the app they came from. */
+const ref=(()=>{const clean=v=>String(v||'').replace(/[^\w.\-\/ ]/g,'').trim().slice(0,60),K='bmvsSrc',now=Date.now();
+ let t=clean(q.get('ref'));
+ if(!t&&q.get('utm_source'))t=clean([q.get('utm_source'),q.get('utm_campaign'),q.get('utm_content')].filter(Boolean).join('/'));
+ try{if(t){localStorage.setItem(K,JSON.stringify({t,at:now}));return t}
+  const o=JSON.parse(localStorage.getItem(K)||'null');if(o&&o.t&&now-o.at<30*864e5)return clean(o.t)}catch(_){}
+ if(t)return t;
+ let h='';try{h=new URL(document.referrer).hostname}catch(_){}
+ return /instagram/.test(h)?'instagram':/facebook|(^|\.)fb\.(com|me)$/.test(h)?'facebook':/youtube|youtu\.be/.test(h)?'youtube':/whatsapp|(^|\.)wa\.me$/.test(h)?'whatsapp':/(^|\.)google\./.test(h)?'google':q.get('fbclid')?'meta-link':'direct'})();
+/* Meta events: pay button, free group button, form sent (below). No personal details go with them. */
+const px=(...a)=>{try{if(!PREVIEW&&window.fbq)fbq(...a)}catch(_){}};
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+ if(/^https:\/\/rzp\.io\//.test(a.href)){const P=Object.values(PLANS).find(x=>x.u===a.getAttribute('href'));px('track','InitiateCheckout',{value:P?+P.p.replace(/\D/g,''):99,currency:'INR',content_name:ref})}
+ else if(/^https:\/\/chat\.whatsapp\.com\//.test(a.href))px('trackCustom','FreeGroupJoin',{content_name:ref})});
 const setPlan=k=>{plan=k;$('sb').textContent=k==='ori'?'Free group link పొందండి →':PLANS[k].p+' payment కి వెళ్ళండి →';const pk=$('pick');pk.style.display=k==='ori'?'none':'';pk.textContent='మీరు ఎంచుకున్నది: '+PLANS[k].n+' · '+PLANS[k].p};
 if(plan!=='ori')setPlan(plan);
 /* 27 Dec (Pavan "అలాగే చేయి"): ₹9 only as a small line low on the page; still goes through the form */
@@ -238,6 +258,7 @@ $('f').addEventListener('submit',e=>{e.preventDefault();
   const a=$('nxPay');a.href=P.u;a.textContent='💳 '+P.p+' కట్టండి';
   $('menu').innerHTML=menu();$('next').scrollIntoView({block:'start'})};
  if(g('website')||PREVIEW){done();return}
+ px('track','Lead',{content_name:ref,content_category:plan});
  const sv=v=>({stringValue:String(v)});
  const body=JSON.stringify({fields:{name:sv(nm.slice(0,80)),phone:sv(ph.slice(0,16)),town:sv(tw.slice(0,80)),choice:sv(plan),ref:sv(ref),at:{integerValue:String(Date.now())}}});
  /* the visitor always reaches the pay step, even if saving the lead fails */
