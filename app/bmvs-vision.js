@@ -256,6 +256,8 @@
     '#bvs input[type=range]{width:100%;min-height:36px;accent-color:#D4AF37}' +
     '#bvs button,#bvs a.btnx{display:inline-block;box-sizing:border-box;text-align:center;text-decoration:none;min-height:46px;border-radius:12px;border:2px solid var(--bmvs-gold,#D4AF37);background:transparent;color:#fff;font:700 15px Montserrat,sans-serif;padding:10px 16px;cursor:pointer}' +
     '#bvs button.pri{background:var(--bmvs-gold,#D4AF37);color:#1a1400}#bvs .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}#bvs .row button{flex:1 1 170px}' +
+    '#bvs .tabs{display:flex;gap:8px;margin-top:12px}#bvs .tabs button{flex:1 1 0;padding:8px}#bvs .tabs button[aria-selected=true]{background:var(--bmvs-gold,#D4AF37);color:#1a1400}' +
+    '#bvs .tip ol{margin:6px 0 0;padding-left:1.3em}#bvs .tip li{margin-top:4px}#bvs textarea{box-sizing:border-box;width:100%;margin-top:6px;padding:8px;border-radius:10px;border:1px solid #6E83B5;background:#fff;color:#0B1F45;font:14px Inter,system-ui,sans-serif}#bvs textarea[hidden]{display:none}' +
     '#bvs .g label.sm{margin-top:8px;font-size:13px;font-weight:500}#bvs button.rm{margin-top:8px;min-height:40px;padding:6px 12px;font-size:13px}#bvs button[hidden]{display:none}' +
     '#bvs .g{margin-top:12px;padding:10px;border:1px solid #2E4A86;border-radius:12px}#bvs .g label{margin-top:0}#bvs .two{display:flex;gap:8px;margin-top:4px}#bvs .two>*{flex:1 1 0;min-width:0}' +
     '#bvs .tip{margin-top:12px;padding:10px 12px;border:2px solid var(--bmvs-saffron,#FF9933);border-radius:12px;line-height:1.5}' +
@@ -348,11 +350,39 @@
     try { return !!(navigator.canShare && navigator.canShare({ files: [new File([new Blob(['x'])], FILE, { type: 'image/jpeg' })] })); } catch (_) { return false; }
   }
 
+  /* A picture for a gratitude is made by the member in ChatGPT or Gemini: we only give them the words to paste. */
+  function promptFor(goal) {
+    return 'Make a square 3D animated illustration (not a real photo) of me, using the face in the photo I attached. ' +
+      'Show that I have already achieved this: "' + goal + '". Happy, bright, golden morning light. No text, numbers or logos in the picture.';
+  }
+  function copyText(text, box2) {
+    var byHand = function () { box2.focus(); box2.select(); try { return document.execCommand('copy'); } catch (_) { return false; } };
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(function () { return true; }, byHand);
+    return Promise.resolve(byHand());
+  }
+  function copyPrompt(i) {
+    var goal = S.goals[i].trim(), out = el('bvsQ' + i), note = el('bvsM' + i);
+    if (!goal) { note.textContent = 'Write this gratitude first.'; el('bvsG' + i).focus(); return; }
+    out.value = promptFor(goal); out.hidden = false;
+    copyText(out.value, out).then(function (ok) {
+      note.textContent = ok ? 'Copied. Open ChatGPT or Gemini, attach your photo, paste and send.' : 'Press and hold the text above to copy it.';
+    });
+  }
+  function tab(name) {
+    ['gen', 'ex'].forEach(function (t) {
+      el('bvsT_' + t).setAttribute('aria-selected', t === name ? 'true' : 'false');
+      el('bvsPane_' + t).hidden = t !== name;
+    });
+    box.scrollTop = 0;
+  }
+
   function row(i) {
     var opts = PICS.map(function (p) { return '<option value="' + p[0] + '">' + p[1] + '</option>'; }).join('');
     return '<div class="g"><label for="bvsG' + i + '">Gratitude ' + (i + 1) + '</label><input id="bvsG' + i + '" type="text" maxlength="' + GOAL_LEN + '" autocomplete="off" placeholder="' + HINTS[i] + '">' +
       '<div class="two"><select id="bvsP' + i + '" aria-label="Picture for gratitude ' + (i + 1) + '">' + opts + '</select>' +
       '<input id="bvsD' + i + '" type="date" aria-label="Date for gratitude ' + (i + 1) + '"></div>' +
+      '<button type="button" class="rm" id="bvsK' + i + '">📋 Copy prompt for ChatGPT / Gemini</button>' +
+      '<textarea id="bvsQ' + i + '" rows="4" readonly hidden aria-label="Prompt for gratitude ' + (i + 1) + '"></textarea><div class="note" id="bvsM' + i + '" role="status"></div>' +
       '<label class="sm" for="bvsF' + i + '">📷 Your photo for gratitude ' + (i + 1) + ' (optional)</label><input id="bvsF' + i + '" type="file" accept="image/*">' +
       '<button type="button" class="rm" id="bvsR' + i + '" hidden>Remove photo</button></div>';
   }
@@ -364,20 +394,29 @@
     box = document.createElement('div'); box.id = 'bvs'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'My Vision Board');
     var rows = ''; for (var i = 0; i < MAX; i++) rows += row(i);
     box.innerHTML = '<div class="in"><div class="hd"><h2>🎯 My Vision Board · My 8 Gratitudes · Daily Mirror Exercise</h2><button type="button" id="bvsX">Close</button></div>' +
-      '<div class="tip">🖨 Take a colour print · Laminate it · Stick it on your mirror<br>🪞 Practise 2 times a day: just after waking up and just before bed</div>' +
-      '<div class="ex"><span class="tag">EXAMPLE</span> Pavan Chary garu’s Vision Board. Tap the picture to enlarge.<img id="bvsEx" src="' + EXAMPLE + '" alt="Example Vision Board of Pavan Chary with 8 gratitudes" loading="lazy"></div>' +
-      '<p class="note">Your photos stay on your phone. Nothing is uploaded.</p>' +
+      '<div class="tabs" role="tablist"><button type="button" role="tab" id="bvsT_gen">✨ Generate</button><button type="button" role="tab" id="bvsT_ex">🖼 Example &amp; Mirror poster</button></div>' +
+      '<div id="bvsPane_gen" role="tabpanel">' +
+      '<div class="tip"><b>How to make your board</b><ol>' +
+      '<li>Add your photo and name.</li>' +
+      '<li>Write up to 8 gratitudes with dates, as if you already have them.</li>' +
+      '<li>For a picture: tap <b>Copy prompt</b>, open ChatGPT or Gemini, attach your photo, paste, send and download the picture.</li>' +
+      '<li>Add that picture under the same gratitude.</li>' +
+      '<li>Tap <b>Save image</b>. Take a colour print, laminate it, stick it on your mirror. Practise 2 times a day: just after waking up and just before bed.</li>' +
+      '</ol><p class="note">BMVS never uploads your photos. A photo you attach in ChatGPT or Gemini goes to that app. Free plans may limit how many pictures you can make in a day.</p></div>' +
       '<label for="bvsFile">1. Choose your photo</label><input id="bvsFile" type="file" accept="image/*">' +
       '<div id="bvsAdj" hidden><label for="bvsZ">Zoom photo</label><input id="bvsZ" type="range" min="100" max="220" value="100">' +
       '<label for="bvsY">Move photo up or down</label><input id="bvsY" type="range" min="0" max="100" value="20"></div>' +
       '<label for="bvsName">2. Your name</label><input id="bvsName" type="text" maxlength="' + NAME_LEN + '" autocomplete="off">' +
-      '<label>3. Your gratitudes (up to ' + MAX + ')</label><p class="note">Thank you Universe for blessing me with… Write each goal as if you already have it. Photo, picture and date are optional. Your own photo replaces the small picture.</p>' + rows +
+      '<label>3. Your gratitudes (up to ' + MAX + ')</label><p class="note">Thank you Universe for blessing me with… Photo, picture and date are optional. Your own photo replaces the small picture.</p>' + rows +
       '<div class="msg" id="bvsMsg" role="status"></div>' +
       '<div class="row">' + (canShare() ? '<button type="button" class="pri" id="bvsShare">📤 Share to WhatsApp Status</button>' : '') +
       '<button type="button" id="bvsSave"' + (canShare() ? '' : ' class="pri"') + '>⬇ Save image</button></div>' +
-      '<canvas id="bvsC" aria-label="Preview of your vision board"></canvas><img class="out" id="bvsOut" alt="Your Vision Board" hidden>' +
+      '<canvas id="bvsC" aria-label="Preview of your vision board"></canvas><img class="out" id="bvsOut" alt="Your Vision Board" hidden></div>' +
+      '<div id="bvsPane_ex" role="tabpanel" hidden>' +
+      '<div class="tip">🖨 Take a colour print · Laminate it · Stick it on your mirror<br>🪞 Practise 2 times a day: just after waking up and just before bed</div>' +
+      '<div class="ex"><span class="tag">EXAMPLE</span> Pavan Chary garu’s Vision Board. Tap the picture to enlarge.<img id="bvsEx" src="' + EXAMPLE + '" alt="Example Vision Board of Pavan Chary with 8 gratitudes" loading="lazy"></div>' +
       '<div class="ex"><b>🪞 Daily Mirror Exercise · 10 affirmations</b><p class="note">The same for everyone. 30 Days Challenge.</p>' +
-      '<div class="row"><a class="btnx" href="' + MIRROR_PDF + '" download="BMVS-Mirror-Exercise-30-Days.pdf" target="_blank" rel="noopener">⬇ Download poster (PDF, A4)</a></div></div></div>';
+      '<div class="row"><a class="btnx" href="' + MIRROR_PDF + '" download="BMVS-Mirror-Exercise-30-Days.pdf" target="_blank" rel="noopener">⬇ Download poster (PDF, A4)</a></div></div></div></div>';
     document.body.appendChild(box); document.body.style.overflow = 'hidden';
     el('bvsName').value = S.name;
     for (var j = 0; j < MAX; j++) { el('bvsG' + j).value = S.goals[j]; el('bvsP' + j).value = S.pics[j] || 'star'; if (!el('bvsP' + j).value) el('bvsP' + j).value = 'star'; el('bvsD' + j).value = S.dates[j]; }
@@ -396,10 +435,14 @@
       if (e.target.id === 'bvsFile') pick(file); else if (f) pickTile(+f[1], file); else onInput(e);
     });
     box.addEventListener('click', function (e) {
-      var id = e.target.id, r = /^bvsR(\d)$/.exec(id);
+      var hit = e.target.closest ? e.target.closest('button,img') : e.target, id = hit ? hit.id : '';
+      var r = /^bvsR(\d)$/.exec(id), k = /^bvsK(\d)$/.exec(id), t = /^bvsT_(gen|ex)$/.exec(id);
       if (r) dropTile(+r[1]);
-      else if (id === 'bvsX') close(); else if (id === 'bvsSave') doSave(); else if (id === 'bvsShare') doShare(); else if (id === 'bvsEx') e.target.classList.toggle('big');
+      else if (k) copyPrompt(+k[1]);
+      else if (t) tab(t[1]);
+      else if (id === 'bvsX') close(); else if (id === 'bvsSave') doSave(); else if (id === 'bvsShare') doShare(); else if (id === 'bvsEx') hit.classList.toggle('big');
     });
+    tab('gen');
     draw(el('bvsC'));
     loadImgs();
     Promise.all([fonts(), logo ? logo : img('assets/bmvs-logo.png')]).then(function (r) { logo = r[1]; if (box) draw(el('bvsC')); });
