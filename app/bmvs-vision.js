@@ -1,7 +1,8 @@
 /* 30 Dec 2026: Pavan - My Vision Board · My 8 Gratitudes · Daily Mirror Exercise. A member picks a photo, writes
    up to 8 gratitudes (picture and date optional) and saves or shares a 1080 x 1920 board (WhatsApp Status size,
-   also fine for a colour print). Everything is drawn on the phone with canvas: no upload, no server, no database
-   reads or writes. Only the typed text and choices are kept, on this phone (localStorage).
+   also fine for a colour print). Each gratitude can have its own photo, shown beside it. Everything is drawn on the phone with canvas: no upload,
+   no server, no database reads or writes. The typed text, choices and small copies of the gratitude photos are kept
+   on this phone only (localStorage).
    Pavan's own board is shown as the Example, and the Mirror Exercise poster (same for everyone) is a download. */
 (function () {
   'use strict';
@@ -31,7 +32,30 @@
   function load() {
     var o = {};
     try { o = JSON.parse(localStorage.getItem(ctxKey()) || '{}') || {}; } catch (_) { }
-    return { name: String(o.name || ctxName()).slice(0, NAME_LEN), goals: eight(o.goals, GOAL_LEN), pics: eight(o.pics, 12), dates: eight(o.dates, 10), photo: null, zoom: 1, shift: 0.2 };
+    return { name: String(o.name || ctxName()).slice(0, NAME_LEN), goals: eight(o.goals, GOAL_LEN), pics: eight(o.pics, 12), dates: eight(o.dates, 10), photo: null, imgs: [null, null, null, null, null, null, null, null], zoom: 1, shift: 0.2 };
+  }
+  /* small square copies of the gratitude photos, kept on this phone only */
+  function picsKey() { return ctxKey().replace('bmvsVision:', 'bmvsVisionPics:'); }
+  function keepImgs() {
+    try {
+      if (!S.imgs.some(Boolean)) localStorage.removeItem(picsKey());
+      else localStorage.setItem(picsKey(), JSON.stringify(S.imgs.map(function (c) { return c ? c.toDataURL('image/jpeg', 0.82) : ''; })));
+    } catch (_) { say('The photos are on your board now, but this phone is too full to remember them.'); }
+  }
+  function loadImgs() {
+    var state = S, a = [];
+    try { a = JSON.parse(localStorage.getItem(picsKey()) || '[]') || []; } catch (_) { }
+    a.slice(0, MAX).forEach(function (src, i) {
+      if (!src) return;
+      img(src).then(function (p) { if (!p || S !== state || !box || S.imgs[i]) return; S.imgs[i] = square(p); el('bvsR' + i).hidden = false; refresh(); });
+    });
+  }
+  /* centre square of a picture, 480 x 480 */
+  function square(bm) {
+    var c = document.createElement('canvas'), m = Math.min(bm.width, bm.height);
+    c.width = c.height = 480;
+    c.getContext('2d').drawImage(bm, (bm.width - m) / 2, (bm.height - m) * (bm.height > bm.width ? 0.25 : 0.5), m, m, 0, 0, 480, 480);
+    return c;
   }
   function keep() { try { localStorage.setItem(ctxKey(), JSON.stringify({ name: S.name, goals: S.goals, pics: S.pics, dates: S.dates })); } catch (_) { } }
 
@@ -65,14 +89,14 @@
     return lines;
   }
   /* largest text size at which the gratitude fits inside its tile */
-  function fit(g, text, maxW, maxH, from) {
-    var size = from, lines;
-    for (; size >= 22; size -= 1) {
+  function fit(g, text, maxW, maxH, from, low) {
+    var size = from, lines; low = low || 22;
+    for (; size >= low; size -= 1) {
       g.font = '600 ' + size + 'px ' + FONT;
       lines = wrap(g, text, maxW);
       if (lines.length * size * 1.22 <= maxH) return { size: size, lines: lines };
     }
-    return { size: 22, lines: lines.slice(0, Math.max(1, Math.floor(maxH / 27))) };
+    return { size: low, lines: lines.slice(0, Math.max(1, Math.floor(maxH / (low * 1.22)))) };
   }
   function txt(g, t, x, y, size, weight, colour, max) {
     g.fillStyle = colour;
@@ -131,8 +155,12 @@
     txt(g, 'Daily Mirror Exercise', 68, 372, 40, '700', SAFFRON, 660);
     if (logo) { var lw = 262, lh = lw * logo.height / logo.width; g.drawImage(logo, W - 62 - lw, 66, lw, lh); }
 
-    /* photo */
-    var px = 250, py = 402, pw = 580, ph = 456;
+    /* photo (smaller when the gratitudes have their own photos) */
+    var list = [];
+    S.goals.forEach(function (v, i) { if (v.trim() || S.imgs[i]) list.push({ t: v.trim(), p: S.pics[i] || 'star', d: nice(S.dates[i]), m: S.imgs[i] }); });
+    var big = list.some(function (it) { return it.m; });
+    if (!list.length) list.push({ t: 'Your gratitude', p: 'star', d: '' });
+    var px = big ? 290 : 250, py = big ? 396 : 402, pw = big ? 500 : 580, ph = big ? 340 : 456;
     g.save(); rr(g, px, py, pw, ph, 36); g.clip();
     g.fillStyle = 'rgba(255,255,255,.10)'; g.fillRect(px, py, pw, ph);
     if (S.photo) {
@@ -152,12 +180,41 @@
       g.fillStyle = DEEP; g.fillText(name, W / 2, py + ph + 13);
     }
     g.textBaseline = 'alphabetic';
-    txt(g, 'Thank you Universe for blessing me with', W / 2, 944, 40, '800', GOLD, 960);
+    txt(g, 'Thank you Universe for blessing me with', W / 2, big ? 824 : 944, 40, '800', GOLD, 960);
 
     /* gratitudes */
-    var list = [];
-    S.goals.forEach(function (v, i) { if (v.trim()) list.push({ t: v.trim(), p: S.pics[i] || 'star', d: nice(S.dates[i]) }); });
-    if (!list.length) list.push({ t: 'Your gratitude', p: 'star', d: '' });
+    if (big) tiles(g, list); else rows(g, list);
+    footer(g);
+  }
+
+  /* with photos: two columns, each gratitude beside its photo */
+  function tiles(g, list) {
+    var top = 846, area = 790, gap = 10, n = list.length, lines = Math.ceil(n / 2);
+    var th = Math.min(204, (area - gap * (lines - 1)) / lines);
+    var y0 = top + (area - (th * lines + gap * (lines - 1))) / 2;
+    list.forEach(function (it, i) {
+      var wide = n % 2 === 1 && i === n - 1, tw0 = wide ? W - 112 : (W - 112 - gap) / 2;
+      var x = 56 + (wide ? 0 : (i % 2) * (tw0 + gap)), y = y0 + Math.floor(i / 2) * (th + gap);
+      g.fillStyle = 'rgba(255,255,255,.11)'; rr(g, x, y, tw0, th, 18); g.fill();
+      var is = th - 14, ix = x + 7, iy = y + 7;
+      if (it.m) {
+        g.save(); rr(g, ix, iy, is, is, 14); g.clip(); g.drawImage(it.m, ix, iy, is, is); g.restore();
+        g.strokeStyle = GOLD; g.lineWidth = 3; rr(g, ix, iy, is, is, 14); g.stroke();
+      } else icon(g, it.p, ix, iy, is);
+      g.fillStyle = SAFFRON; g.beginPath(); g.arc(ix + 17, iy + 17, 17, 0, Math.PI * 2); g.fill();
+      g.textAlign = 'center'; g.textBaseline = 'middle'; txt(g, String(i + 1), ix + 17, iy + 18, 21, '800', DEEP);
+      var tx = ix + is + 13, tw = x + tw0 - tx - 8, dh = it.d ? 28 : 0;
+      var f = fit(g, it.t, tw, th - 16 - dh, wide ? 36 : 30, 18), lh = f.size * 1.22;
+      var mid = y + (th - dh) / 2;
+      g.fillStyle = '#FFFFFF'; g.textAlign = 'left'; g.font = '600 ' + f.size + 'px ' + FONT;
+      f.lines.forEach(function (l, j) { g.fillText(l, tx, mid + (j - (f.lines.length - 1) / 2) * lh + 1); });
+      if (it.d) { g.textAlign = 'left'; txt(g, it.d, tx, y + th - 20, 21, '700', GOLD, tw); }
+      g.textBaseline = 'alphabetic';
+    });
+  }
+
+  /* without photos: one line per gratitude with a small drawn picture */
+  function rows(g, list) {
     var top = 966, area = 666, gap = 6, n = list.length;
     var th = Math.min(124, (area - gap * (n - 1)) / n);
     var y = top + (area - (th * n + gap * (n - 1))) / 2;
@@ -175,8 +232,10 @@
       g.textBaseline = 'alphabetic';
       y += th + gap;
     });
+  }
 
-    /* footer: motto and mirror instructions */
+  /* footer: motto and mirror instructions */
+  function footer(g) {
     g.textAlign = 'center';
     g.fillStyle = GOLD; g.fillRect(W / 2 - 160, 1649, 320, 3);
     txt(g, '“I believe, I practise, I live it, I become victorious”', W / 2, 1692, 34, '800', GOLD, 960);
@@ -197,6 +256,7 @@
     '#bvs input[type=range]{width:100%;min-height:36px;accent-color:#D4AF37}' +
     '#bvs button,#bvs a.btnx{display:inline-block;box-sizing:border-box;text-align:center;text-decoration:none;min-height:46px;border-radius:12px;border:2px solid var(--bmvs-gold,#D4AF37);background:transparent;color:#fff;font:700 15px Montserrat,sans-serif;padding:10px 16px;cursor:pointer}' +
     '#bvs button.pri{background:var(--bmvs-gold,#D4AF37);color:#1a1400}#bvs .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}#bvs .row button{flex:1 1 170px}' +
+    '#bvs .g label.sm{margin-top:8px;font-size:13px;font-weight:500}#bvs button.rm{margin-top:8px;min-height:40px;padding:6px 12px;font-size:13px}#bvs button[hidden]{display:none}' +
     '#bvs .g{margin-top:12px;padding:10px;border:1px solid #2E4A86;border-radius:12px}#bvs .g label{margin-top:0}#bvs .two{display:flex;gap:8px;margin-top:4px}#bvs .two>*{flex:1 1 0;min-width:0}' +
     '#bvs .tip{margin-top:12px;padding:10px 12px;border:2px solid var(--bmvs-saffron,#FF9933);border-radius:12px;line-height:1.5}' +
     '#bvs .ex{margin-top:12px;padding:12px;border:1px solid var(--bmvs-gold,#D4AF37);border-radius:12px}#bvs .ex img{display:block;width:60%;margin:8px auto 0;border-radius:10px;cursor:zoom-in}#bvs .ex img.big{width:100%;cursor:zoom-out}' +
@@ -221,13 +281,26 @@
   function pick(file) {
     if (!file) return;
     say('Opening your photo…');
+    open2(file, function (bm) { if (box) setPhoto(bm); });
+  }
+  function open2(file, done) {
     var viaImg = function () {
       var u = URL.createObjectURL(file);
-      img(u).then(function (i) { URL.revokeObjectURL(u); if (i) setPhoto(i); else say('This photo did not open. Try another one.'); });
+      img(u).then(function (i) { URL.revokeObjectURL(u); if (i) done(i); else say('This photo did not open. Try another one.'); });
     };
-    if (window.createImageBitmap) createImageBitmap(file, { imageOrientation: 'from-image' }).then(function (b) { setPhoto(b); if (b.close) b.close(); }, viaImg);
+    if (window.createImageBitmap) createImageBitmap(file, { imageOrientation: 'from-image' }).then(function (b) { done(b); if (b.close) b.close(); }, viaImg);
     else viaImg();
   }
+  function pickTile(i, file) {
+    if (!file) return;
+    var state = S;
+    say('Opening your photo…');
+    open2(file, function (bm) {
+      if (S !== state || !box) return;
+      S.imgs[i] = square(bm); el('bvsR' + i).hidden = false; say(''); keepImgs(); refresh();
+    });
+  }
+  function dropTile(i) { S.imgs[i] = null; el('bvsF' + i).value = ''; el('bvsR' + i).hidden = true; say(''); keepImgs(); refresh(); }
   function ready() {
     if (!S.photo) { say('First choose your photo.'); el('bvsFile').scrollIntoView({ block: 'center' }); return false; }
     if (!S.goals.some(function (x) { return x.trim(); })) { say('Write at least one gratitude.'); el('bvsG0').focus(); return false; }
@@ -279,7 +352,9 @@
     var opts = PICS.map(function (p) { return '<option value="' + p[0] + '">' + p[1] + '</option>'; }).join('');
     return '<div class="g"><label for="bvsG' + i + '">Gratitude ' + (i + 1) + '</label><input id="bvsG' + i + '" type="text" maxlength="' + GOAL_LEN + '" autocomplete="off" placeholder="' + HINTS[i] + '">' +
       '<div class="two"><select id="bvsP' + i + '" aria-label="Picture for gratitude ' + (i + 1) + '">' + opts + '</select>' +
-      '<input id="bvsD' + i + '" type="date" aria-label="Date for gratitude ' + (i + 1) + '"></div></div>';
+      '<input id="bvsD' + i + '" type="date" aria-label="Date for gratitude ' + (i + 1) + '"></div>' +
+      '<label class="sm" for="bvsF' + i + '">📷 Your photo for gratitude ' + (i + 1) + ' (optional)</label><input id="bvsF' + i + '" type="file" accept="image/*">' +
+      '<button type="button" class="rm" id="bvsR' + i + '" hidden>Remove photo</button></div>';
   }
   function close() { if (box) { box.remove(); box = null; document.body.style.overflow = ''; } }
   function open() {
@@ -291,12 +366,12 @@
     box.innerHTML = '<div class="in"><div class="hd"><h2>🎯 My Vision Board · My 8 Gratitudes · Daily Mirror Exercise</h2><button type="button" id="bvsX">Close</button></div>' +
       '<div class="tip">🖨 Take a colour print · Laminate it · Stick it on your mirror<br>🪞 Practise 2 times a day: just after waking up and just before bed</div>' +
       '<div class="ex"><span class="tag">EXAMPLE</span> Pavan Chary garu’s Vision Board. Tap the picture to enlarge.<img id="bvsEx" src="' + EXAMPLE + '" alt="Example Vision Board of Pavan Chary with 8 gratitudes" loading="lazy"></div>' +
-      '<p class="note">Your photo stays on your phone. Nothing is uploaded.</p>' +
+      '<p class="note">Your photos stay on your phone. Nothing is uploaded.</p>' +
       '<label for="bvsFile">1. Choose your photo</label><input id="bvsFile" type="file" accept="image/*">' +
       '<div id="bvsAdj" hidden><label for="bvsZ">Zoom photo</label><input id="bvsZ" type="range" min="100" max="220" value="100">' +
       '<label for="bvsY">Move photo up or down</label><input id="bvsY" type="range" min="0" max="100" value="20"></div>' +
       '<label for="bvsName">2. Your name</label><input id="bvsName" type="text" maxlength="' + NAME_LEN + '" autocomplete="off">' +
-      '<label>3. Your gratitudes (up to ' + MAX + ')</label><p class="note">Thank you Universe for blessing me with… Write each goal as if you already have it. Picture and date are optional.</p>' + rows +
+      '<label>3. Your gratitudes (up to ' + MAX + ')</label><p class="note">Thank you Universe for blessing me with… Write each goal as if you already have it. Photo, picture and date are optional. Your own photo replaces the small picture.</p>' + rows +
       '<div class="msg" id="bvsMsg" role="status"></div>' +
       '<div class="row">' + (canShare() ? '<button type="button" class="pri" id="bvsShare">📤 Share to WhatsApp Status</button>' : '') +
       '<button type="button" id="bvsSave"' + (canShare() ? '' : ' class="pri"') + '>⬇ Save image</button></div>' +
@@ -316,12 +391,17 @@
       say(''); refresh();
     };
     box.addEventListener('input', onInput);
-    box.addEventListener('change', function (e) { if (e.target.id === 'bvsFile') pick(e.target.files && e.target.files[0]); else onInput(e); });
+    box.addEventListener('change', function (e) {
+      var f = /^bvsF(\d)$/.exec(e.target.id), file = e.target.files && e.target.files[0];
+      if (e.target.id === 'bvsFile') pick(file); else if (f) pickTile(+f[1], file); else onInput(e);
+    });
     box.addEventListener('click', function (e) {
-      var id = e.target.id;
-      if (id === 'bvsX') close(); else if (id === 'bvsSave') doSave(); else if (id === 'bvsShare') doShare(); else if (id === 'bvsEx') e.target.classList.toggle('big');
+      var id = e.target.id, r = /^bvsR(\d)$/.exec(id);
+      if (r) dropTile(+r[1]);
+      else if (id === 'bvsX') close(); else if (id === 'bvsSave') doSave(); else if (id === 'bvsShare') doShare(); else if (id === 'bvsEx') e.target.classList.toggle('big');
     });
     draw(el('bvsC'));
+    loadImgs();
     Promise.all([fonts(), logo ? logo : img('assets/bmvs-logo.png')]).then(function (r) { logo = r[1]; if (box) draw(el('bvsC')); });
   }
 
