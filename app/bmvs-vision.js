@@ -8,7 +8,7 @@
   'use strict';
   var W = 1080, H = 1920, MAX = 8, GOAL_LEN = 90, NAME_LEN = 40;
   var FONT = 'Montserrat, "Noto Sans Telugu", sans-serif';
-  var EXAMPLE = 'assets/vision-example.jpg';
+  var EXAMPLE = 'assets/vision-example.jpg?v=2';
   var MIRROR_PDF = 'assets/bmvs-mirror-exercise-30-days.pdf';
   var HINTS = ['e.g. My own house', 'e.g. My business income doubled', 'e.g. A healthy body', 'e.g. My first book', '', '', '', ''];
   var PICS = [['star', '⭐ Goal'], ['home', '🏠 Home'], ['car', '🚗 Car'], ['bike', '🏍 Bike'], ['business', '🏢 Business'], ['money', '💰 Money'],
@@ -408,7 +408,7 @@
   /* card shown on Home and on Warrior ID */
   function card() {
     return '<div class="card" id="visionCard" style="border:2px solid var(--bmvs-gold)"><b class="m" style="font-size:17px">🎯 My Vision Board · My 8 Gratitudes</b>' +
-      '<div class="mut" style="font-size:13px;margin:4px 0 8px">Daily Mirror Exercise: practise just after waking up and just before bed. Add your photo and 8 gratitudes, print it and stick it on your mirror.</div>' +
+      '<div class="mut" style="font-size:13px;margin:4px 0 8px">Daily Mirror Exercise: practise just after waking up and just before bed. Add your photo and 8 gratitudes with a photo for each, print it and stick it on your mirror.</div>' +
       '<button type="button" class="btn" data-vision="1">Make my board</button></div>';
   }
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-vision]')) open(); });
