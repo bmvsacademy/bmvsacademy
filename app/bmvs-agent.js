@@ -1,7 +1,10 @@
 /* BMVS Agent (30 Dec 2026): answers members' questions inside the app.
-   Free first version: no paid API and no database reads or writes. Answers live in data/agent.json.
-   An AI model can be added later inside respond(): send unmatched questions to a server that holds
-   the API key. The key must never be in this file (the repository is public).
+   Free: no paid API and no database reads or writes. Answers live in data/agent.json.
+   AI answers (Gemini free tier) go through our Google Apps Script, whose /exec address is "ai.url" in
+   data/agent.json. The API key stays in that script and never in this file (the repository is public).
+   AI is used only for a typed question, after the member says they are 18+ and turns it on. It is never
+   used in the Play Store app or in Europe/UK/Switzerland, and personal or payment details are not sent.
+   Whenever AI is off or fails, the list answers are shown.
    The agent never shows the Zoom link or a paid WhatsApp group link. */
 (function () {
   'use strict';
@@ -68,10 +71,16 @@
     return item.a[item.a.length - 1];
   }
 
-  if (typeof module !== 'undefined' && module.exports) { module.exports = { norm: norm, pick: pick, variant: variant }; return; }
+  /* phone numbers, UTR and account numbers, emails and UPI ids never go to the AI */
+  function isPrivate(q) { return /\d(?:[\s-]?\d){7,}/.test(q) || /@/.test(q); }
+  /* Google's free tier may not be offered to users in Europe, the UK or Switzerland */
+  function regionOk(tz) { return !!tz && !/^(Europe\/|Arctic\/|Atlantic\/(Reykjavik|Canary|Azores|Madeira|Faroe)|Asia\/(Nicosia|Famagusta))/.test(tz); }
+  var AI_URL = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/;
+
+  if (typeof module !== 'undefined' && module.exports) { module.exports = { norm: norm, pick: pick, variant: variant, isPrivate: isPrivate, regionOk: regionOk }; return; }
 
   /* ---------- screen ---------- */
-  var D = null, MSG = [{ id: 'hello', q: '', also: [] }], OPEN = false, PUSHED = false, GO = '';
+  var D = null, MSG = [{ id: 'hello', q: '', also: [] }], OPEN = false, PUSHED = false, GO = '', OFFERED = false;
   var LANG = 'te';
   try { if (localStorage.getItem('bmvs_ag_lang') === 'en') LANG = 'en'; } catch (_) {}
 
@@ -81,6 +90,42 @@
   var isPlay = function () { try { return !!(window.isPlay && window.isPlay()); } catch (_) { return false; } };
   var offerOpen = function () { try { var o = C().offerOpen; if (o !== undefined) return !!o; } catch (_) {} return Date.now() <= Date.parse('2027-01-08T23:59:59+05:30'); };
   var item = function (id) { return D.items.filter(function (x) { return x.id === id; })[0]; };
+
+  /* ---------- AI answers ---------- */
+  var user = function () { try { return firebase.auth().currentUser; } catch (_) { return null; } };
+  var consent = function () { try { return localStorage.getItem('bmvs_ag_ai') || ''; } catch (_) { return ''; } };
+  var setConsent = function (v) { try { localStorage.setItem('bmvs_ag_ai', v); } catch (_) {} };
+  function aiCan() {
+    var tz = '', age = 0;
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (_) {}
+    try { age = +C().age || 0; } catch (_) {}
+    return !!(D && D.ai && AI_URL.test(D.ai.url || '') && regionOk(tz) && !isPlay() && !(age && age < 18) && user());
+  }
+  /* sends only the question, the language and the sign-in token (used to limit misuse, not sent to Google) */
+  function askAI(m) {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 30000);
+    user().getIdToken().then(function (t) {
+      return fetch(D.ai.url, { method: 'post', body: JSON.stringify({ idToken: t, q: m.q, lang: TE.test(m.q) ? 'te' : LANG, offer: offerOpen() }), signal: ctl ? ctl.signal : undefined });
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.ok && j.a) m.ai = String(j.a);
+      else if (j && (j.why === 'limit' || j.why === 'quota')) m.note = 'AI limit reached for now. This is the list answer.';
+      else m.note = 'AI did not answer. This is the list answer.';
+    }).catch(function () { m.note = 'AI did not answer. This is the list answer.'; })
+      .then(function () { clearTimeout(timer); m.wait = false; draw(true); });
+  }
+  function offerCard() {
+    return '<div class="agm"><b>AI answers</b>\nIf you turn this on, the question you type goes to Google Gemini (free service). Google may read and use it. Do not type names, phone numbers, health or payment details. AI answers can be wrong.' +
+      '<div class="agbs"><button type="button" class="agb" data-agai="yes">I am 18+ · Use AI</button><button type="button" class="agb alt" data-agai="no">No, keep list answers</button></div></div>';
+  }
+  function footer() {
+    var n = el('agN');
+    if (!aiCan() || !consent()) { n.hidden = true; return; }
+    var on = consent() === 'yes';
+    n.hidden = false;
+    n.innerHTML = '<span>' + (on ? 'AI by Google Gemini. No personal or payment details.' : 'AI answers are off.') + '</span>' +
+      '<button type="button" data-agai="' + (on ? 'no' : 'yes') + '">' + (on ? 'Turn off' : 'I am 18+ · Turn on') + '</button>';
+  }
 
   function greeting() {
     var h = new Date(Date.now() + 19800000).getUTCHours(), name = '';
@@ -98,6 +143,13 @@
   /* a question typed in Telugu gets a Telugu answer; otherwise the chosen language */
   function answer(m) {
     var lang = TE.test(m.q) ? 'te' : LANG, text = '', btn = '';
+    if (m.offer) return consent() ? '' : offerCard();
+    if (m.wait) return '<div class="agm">Thinking…</div>';
+    if (m.ai) {
+      var at = m.id !== 'unknown' && item(m.id);
+      btn = at ? at.b.map(function (b) { return button(b, m.q); }).join('') : button({ wa: true, label: 'Ask on WhatsApp' }, m.q);
+      return '<div class="agm">' + esc(m.ai) + '<span class="agt">AI answer · can be wrong</span><div class="agbs">' + btn + '</div></div>';
+    }
     if (m.id === 'care') text = D.care[lang];
     else if (m.id === 'hello') text = greeting() + '\n' + D.hello[lang];
     else if (m.id === 'thanks') text = '🙏';
@@ -118,7 +170,7 @@
         return isPlay() && o.pay ? '' : '<button type="button" class="agb alt" data-agq="' + esc(id) + '">' + esc(o.q) + ' ?</button>';
       }).join('');
     }
-    return '<div class="agm">' + esc(text) + (btn ? '<div class="agbs">' + btn + '</div>' : '') + '</div>';
+    return '<div class="agm">' + esc(text) + (m.note ? '<span class="agt">' + esc(m.note) + '</span>' : '') + (btn ? '<div class="agbs">' + btn + '</div>' : '') + '</div>';
   }
   function draw(toEnd) {
     var box = el('agLog');
@@ -127,17 +179,31 @@
     el('agQ').innerHTML = D.quick.filter(function (id) { return !(isPlay() && item(id).pay); })
       .map(function (id) { return '<button type="button" class="agc" data-agq="' + esc(id) + '">' + esc(item(id).q) + '</button>'; }).join('');
     ['te', 'en'].forEach(function (l) { el('ag_' + l).setAttribute('aria-pressed', String(LANG === l)); });
+    footer();
     if (toEnd) {
       var mine = box.querySelectorAll('.agu');
       box.scrollTop = mine.length ? Math.max(0, mine[mine.length - 1].offsetTop - box.offsetTop - 8) : 0;
     }
   }
-  /* one place for every question: add an AI server call here for 'unknown' later */
+  /* one place for every question; quick chips always give the list answer */
   function respond(q, id) {
     var r = id ? { id: id, also: [] } : pick(D, q);
-    MSG.push({ me: q }, { id: r.id, q: q, also: r.also });
-    if (MSG.length > 61) MSG.splice(1, 2);
+    var m = { id: r.id, q: q, also: r.also };
+    var forAI = !id && aiCan() && ['care', 'hello', 'thanks'].indexOf(r.id) < 0;
+    MSG.push({ me: q }, m);
+    if (forAI && isPrivate(q)) m.note = 'Not sent to AI: it looks like it has personal or payment details.';
+    else if (forAI && consent() === 'yes') { m.wait = true; askAI(m); }
+    else if (forAI && !consent() && !OFFERED) { OFFERED = true; MSG.push({ offer: true, q: q, of: m }); }
+    if (MSG.length > 61) MSG.splice(1, MSG.length - 61);
     draw(true);
+  }
+  function chooseAI(v) {
+    setConsent(v);
+    var card = MSG.filter(function (x) { return x.offer; })[0];
+    MSG = MSG.filter(function (x) { return !x.offer; });
+    /* the question that brought up the offer is answered again by the AI */
+    if (v === 'yes' && card && aiCan()) { card.of.wait = true; askAI(card.of); }
+    draw(false);
   }
 
   function load() {
@@ -210,6 +276,10 @@
       '.agb.alt,.agc{background:var(--card,#fff);color:var(--ink,#121a2b)}' +
       '#agQ{display:flex;gap:6px;overflow-x:auto;padding:6px 12px;flex:none}' +
       '.agc{flex:none;min-height:38px;padding:0 12px;border-radius:999px;border:1px solid #D4AF37;font:600 13px Inter,sans-serif;cursor:pointer}' +
+      '.agt{display:block;margin-top:6px;font-size:12px;opacity:.7}' +
+      '#agN{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:4px 12px;font-size:12px;border-top:1px solid var(--line,#dfe3ee)}' +
+      '#agN[hidden]{display:none}' +
+      '#agN button{flex:none;min-height:32px;padding:0 10px;border-radius:8px;border:1px solid #D4AF37;background:var(--card,#fff);color:inherit;font:700 12px Montserrat,sans-serif;cursor:pointer}' +
       '#agF{display:flex;gap:8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line,#dfe3ee)}' +
       '#agI{flex:1;min-width:0;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line,#dfe3ee);background:var(--card,#fff);color:inherit;font:16px Inter,"Noto Sans Telugu",sans-serif}' +
       '#agF button{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid #D4AF37;background:#0F3D91;color:#fff;font:700 14px Montserrat,sans-serif;cursor:pointer}';
@@ -228,7 +298,7 @@
       '<button type="button" id="ag_te" data-aglang="te">Telugu</button>' +
       '<button type="button" id="ag_en" data-aglang="en">English</button>' +
       '<button type="button" id="agX" aria-label="Close">✕</button></div>' +
-      '<div id="agLog" aria-live="polite"></div><div id="agQ"></div>' +
+      '<div id="agLog" aria-live="polite"></div><div id="agQ"></div><div id="agN" hidden></div>' +
       '<form id="agF" autocomplete="off"><input id="agI" maxlength="200" placeholder="Type your question" aria-label="Type your question" enterkeyhint="send"><button type="submit">Send</button></form>';
     document.body.appendChild(fab);
     document.body.appendChild(p);
@@ -245,6 +315,7 @@
       var t = e.target.closest('button');
       if (!t) return;
       if (t.id === 'agX') return close();
+      if (t.dataset.agai) return chooseAI(t.dataset.agai);
       if (t.dataset.aggo) return close(t.dataset.aggo);
       if (t.dataset.aglang) {
         LANG = t.dataset.aglang;
