@@ -1,0 +1,891 @@
+{
+ "name": "BMVS Agent",
+ "wa": "917794824135",
+ "hello": {
+  "te": "నేను BMVS Agent ని. Sessions, challenge, payments, app గురించి అడగండి.",
+  "en": "I am BMVS Agent. Ask me about sessions, the challenge, payments and the app."
+ },
+ "unknown": {
+  "te": "దీనికి నా దగ్గర ఇంకా జవాబు లేదు. BMVS team ని WhatsApp లో అడగండి.",
+  "en": "I don't have an answer for this yet. Please ask the BMVS team on WhatsApp."
+ },
+ "playPay": {
+  "te": "మీ membership వివరాలు Warrior ID card లో ఉంటాయి.",
+  "en": "Your membership details are on the Warrior ID card."
+ },
+ "quick": [
+  "timings",
+  "zoom",
+  "challenge",
+  "fees",
+  "howpay",
+  "recordings",
+  "habits"
+ ],
+ "care": {
+  "k": [
+   "suicide",
+   "kill myself",
+   "end my life",
+   "want to die",
+   "chanipovali",
+   "chacchipovali",
+   "చనిపోవాల",
+   "చనిపోతా",
+   "చనిపోవాలని",
+   "చచ్చిపోవాల",
+   "చచ్చిపోతా",
+   "ఆత్మహత్య",
+   "బతకాలని లేదు"
+  ],
+  "te": "మీరు ఇలా బాధపడుతున్నందుకు నాకు బాధగా ఉంది. మీరు ఒంటరి కాదు. ఇప్పుడే Tele-MANAS 14416 (ఉచితం, తెలుగులో మాట్లాడొచ్చు) కి call చేయండి; ప్రమాదం దగ్గరగా ఉంటే 112 కి call చేయండి. మీకు నమ్మకమైన ఒకరిని మీ దగ్గర ఉండమని అడగండి.",
+  "en": "I'm sorry you're hurting. You are not alone. Please call Tele-MANAS on 14416 (free) now, or 112 if you are in immediate danger, and ask someone you trust to stay with you."
+ },
+ "items": [
+  {
+   "id": "timings",
+   "q": "Session timings",
+   "k": [
+    "timing",
+    "timings",
+    "time",
+    "schedule",
+    "session",
+    "sessions",
+    "live session",
+    "టైమ్",
+    "సమయం",
+    "సమయాలు",
+    "సెషన్",
+    "ఎన్ని గంటలకు",
+    "ఎన్ని గంటలకి"
+   ],
+   "a": [
+    {
+     "te": "ప్రతి రోజు Zoom లో రెండు sessions:\n• ఉదయం 4:00 – Brahma Muhurtham Meditation\n• రాత్రి 8:00 – Live Session\nJan 2027 నుంచి 5:00–6:00 AM BMVS Core 100 కూడా ఉంటుంది.",
+     "en": "Two sessions on Zoom every day:\n• 4:00 AM – Brahma Muhurtham Meditation\n• 8:00 PM – Live Session\nFrom Jan 2027 there is also BMVS Core 100, 5:00–6:00 AM."
+    }
+   ],
+   "b": [
+    {
+     "go": "ven",
+     "label": "Open Home"
+    }
+   ]
+  },
+  {
+   "id": "zoom",
+   "q": "Zoom link",
+   "k": [
+    "zoom",
+    "zoom link",
+    "join link",
+    "meeting id",
+    "passcode",
+    "password",
+    "జూమ్",
+    "లింక్",
+    "join session",
+    "session join"
+   ],
+   "a": [
+    {
+     "te": "Zoom link ఇక్కడ ఇవ్వను. Home screen లో “Join Zoom” button నొక్కండి (members కోసం). Sessions: 4:00 AM, 8:00 PM.",
+     "en": "I don't share the Zoom link here. Tap “Join Zoom” on the Home screen (for members). Sessions: 4:00 AM and 8:00 PM."
+    }
+   ],
+   "b": [
+    {
+     "go": "ven",
+     "label": "Open Home"
+    }
+   ]
+  },
+  {
+   "id": "challenge",
+   "q": "30 Days Challenge",
+   "k": [
+    "30 days",
+    "30 day",
+    "30days",
+    "challenge",
+    "warriors challenge",
+    "batch",
+    "ఛాలెంజ్",
+    "చాలెంజ్",
+    "30 రోజులు",
+    "30 రోజుల",
+    "బ్యాచ్"
+   ],
+   "a": [
+    {
+     "te": "BMVS 30 Days Transformation Challenge (January 2027):\n• Orientation: శుక్ర 1 Jan, రాత్రి 8:00\n• Day 1: శని 2 Jan. 9 Jan వరకు join అవ్వొచ్చు.\n• 28 రోజులు online (Zoom, 8:00–9:00 PM) + 2 రోజులు offline (30, 31 Jan)\n• Fee ₹999; offline కి రోజుకు ₹299 అదనం\n• Offline రాలేని వాళ్లు Zoom లో చూడొచ్చు\n8 Jan లోపు ₹999 కడితే Lifetime membership, ఈ batch అందులోనే.",
+     "en": "BMVS 30 Days Transformation Challenge (January 2027):\n• Orientation: Fri 1 Jan, 8:00 PM\n• Day 1: Sat 2 Jan. You can join till 9 Jan.\n• 28 days online (Zoom, 8:00–9:00 PM) + 2 days offline (30, 31 Jan)\n• Fee ₹999; each offline day is ₹299 extra\n• If you can't come offline, you can join on Zoom\nPay ₹999 by 8 Jan and you get Lifetime membership, which includes this batch.",
+     "until": "2027-01-08T23:59:59"
+    },
+    {
+     "te": "January 2027 batch 2 Jan నుంచి నడుస్తోంది. 9 Jan వరకు join అవ్వొచ్చు. Fee ₹999; offline కి రోజుకు ₹299 అదనం.",
+     "en": "The January 2027 batch started on 2 Jan. You can join till 9 Jan. Fee ₹999; each offline day is ₹299 extra.",
+     "until": "2027-01-09T23:59:59"
+    },
+    {
+     "te": "January batch కి join అయ్యే తేదీ (9 Jan) అయిపోయింది. తర్వాతి batch కోసం WhatsApp లో అడగండి.",
+     "en": "Joining for the January batch closed on 9 Jan. Ask on WhatsApp about the next batch."
+    }
+   ],
+   "b": [
+    {
+     "go": "mem",
+     "label": "Open Membership"
+    },
+    {
+     "wa": true,
+     "label": "Ask on WhatsApp"
+    }
+   ]
+  },
+  {
+   "id": "orientation",
+   "q": "Orientation",
+   "k": [
+    "orientation",
+    "ఓరియెంటేషన్",
+    "ఓరియంటేషన్",
+    "1 jan",
+    "january 1",
+    "jan 1"
+   ],
+   "a": [
+    {
+     "te": "BMVS Orientation: శుక్ర 1 Jan 2027, రాత్రి 8:00, Zoom లో, తెలుగులో. Fee ₹99 (12 నెలల app membership కూడా వస్తుంది).",
+     "en": "BMVS Orientation: Fri 1 Jan 2027, 8:00 PM, on Zoom, in Telugu. Fee ₹99 (it also gives 12 months of app membership).",
+     "until": "2027-01-01T21:00:00"
+    },
+    {
+     "te": "Orientation 1 Jan 2027 న జరిగింది. 30 Days Challenge గురించి అడగండి.",
+     "en": "The Orientation was held on 1 Jan 2027. Ask me about the 30 Days Challenge."
+    }
+   ],
+   "b": [
+    {
+     "go": "mem",
+     "label": "Open Membership"
+    }
+   ]
+  },
+  {
+   "id": "fees",
+   "q": "Membership & fees",
+   "k": [
+    "fee",
+    "fees",
+    "price",
+    "cost",
+    "membership",
+    "amount",
+    "charges",
+    "charge",
+    "entha",
+    "how much",
+    "99",
+    "999",
+    "5555",
+    "ఫీజు",
+    "ఎంత",
+    "ధర",
+    "సభ్యత్వం",
+    "డబ్బు"
+   ],
+   "a": [
+    {
+     "te": "ప్రస్తుత offer (8 Jan 2027, 11:59 PM వరకు):\n• ₹9 – 1 Day Access (24 గంటలు)\n• ₹99 – 12 నెలలు BMVS App\n• ₹999 – Lifetime (అసలు ధర ₹5,555)",
+     "en": "Current offer (till 8 Jan 2027, 11:59 PM):\n• ₹9 – 1 Day Access (24 hours)\n• ₹99 – 12 months of the BMVS app\n• ₹999 – Lifetime (actual price ₹5,555)",
+     "offer": true
+    },
+    {
+     "te": "Fees:\n• ₹9 – 1 Day Access (24 గంటలు)\n• ₹99 – 12 నెలలు BMVS App\n• ₹999 – 30 Days Warriors Challenge (ఒక batch)\n• ₹5,555 – Lifetime",
+     "en": "Fees:\n• ₹9 – 1 Day Access (24 hours)\n• ₹99 – 12 months of the BMVS app\n• ₹999 – 30 Days Warriors Challenge (one batch)\n• ₹5,555 – Lifetime",
+     "offer": false
+    }
+   ],
+   "b": [
+    {
+     "go": "mem",
+     "label": "Open Membership"
+    }
+   ],
+   "pay": true
+  },
+  {
+   "id": "howpay",
+   "q": "How to pay",
+   "k": [
+    "how to pay",
+    "ela pay",
+    "pay ela",
+    "pay cheyali",
+    "ela kattali",
+    "payment",
+    "phonepe",
+    "gpay",
+    "upi",
+    "razorpay",
+    "qr",
+    "కట్టాలి",
+    "చెల్లించాలి",
+    "చెల్లింపు",
+    "పేమెంట్"
+   ],
+   "a": [
+    {
+     "te": "1. Membership లేదా Payments tab తెరవండి.\n2. Razorpay button తో, లేదా PhonePe / UPI తో pay చేయండి.\n3. Payments tab లో Transaction ID (UTR) నమోదు చేయండి.\n4. Founder verify చేశాక app open అవుతుంది.",
+     "en": "1. Open the Membership or Payments tab.\n2. Pay with the Razorpay button, or with PhonePe / UPI.\n3. Enter the Transaction ID (UTR) in the Payments tab.\n4. The app opens after the Founder verifies."
+    }
+   ],
+   "b": [
+    {
+     "go": "mem",
+     "label": "Open Membership"
+    },
+    {
+     "go": "pay",
+     "label": "Open Payments"
+    }
+   ],
+   "w": [
+    "pay",
+    "paid",
+    "కట్టా"
+   ],
+   "pay": true
+  },
+  {
+   "id": "locked",
+   "q": "Paid but app is locked",
+   "k": [
+    "not open",
+    "open avvaledu",
+    "open kavatledu",
+    "open kaledu",
+    "ఓపెన్ అవ్వలేదు",
+    "ఓపెన్ కాలేదు",
+    "తెరుచుకోలేదు",
+    "locked",
+    "lock",
+    "unlock",
+    "verify",
+    "verification",
+    "not activated",
+    "active avvaledu",
+    "utr",
+    "లాక్",
+    "paid but"
+   ],
+   "a": [
+    {
+     "te": "Payments tab లో మీ Transaction ID (UTR) నమోదు చేశారో చూడండి. Founder verify చేశాక ✅ కనిపించి app open అవుతుంది. ఆలస్యమైతే WhatsApp లో screenshot పంపండి.",
+     "en": "Check that you entered your Transaction ID (UTR) in the Payments tab. After the Founder verifies, ✅ appears and the app opens. If it takes long, send the screenshot on WhatsApp."
+    }
+   ],
+   "b": [
+    {
+     "go": "pay",
+     "label": "Open Payments"
+    },
+    {
+     "wa": true,
+     "label": "Ask on WhatsApp"
+    }
+   ],
+   "pay": true
+  },
+  {
+   "id": "lifetime",
+   "q": "Lifetime benefits",
+   "k": [
+    "lifetime",
+    "life time",
+    "benefits",
+    "benefit",
+    "లైఫ్ టైమ్",
+    "లైఫ్‌టైమ్",
+    "లాభాలు",
+    "ప్రయోజనాలు"
+   ],
+   "a": [
+    {
+     "te": "Lifetime membership లో:\n• ప్రతి 30 Days batch కి ఉచితంగా రావచ్చు\n• 4 AM meditation, events ఉచితం\n• e-books, chapters, app ఉచితం\n• కొత్త advanced programs పై 50% తగ్గింపు\nLifetime fee తిరిగి ఇవ్వబడదు.",
+     "en": "Lifetime membership includes:\n• Every 30 Days batch free\n• 4 AM meditation and events free\n• e-books, chapters and the app free\n• 50% off new advanced programs\nThe Lifetime fee is non-refundable."
+    }
+   ],
+   "b": [
+    {
+     "go": "mem",
+     "label": "Open Membership"
+    }
+   ],
+   "pay": true
+  },
+  {
+   "id": "upgrade",
+   "q": "Upgrade",
+   "k": [
+    "upgrade",
+    "అప్‌గ్రేడ్",
+    "900",
+    "90 rupees"
+   ],
+   "a": [
+    {
+     "te": "• ₹9 (1 Day) members: ఇంకో ₹90 తో 12 నెలలు.\n• ₹99 members: ఇంకో ₹900 తో Lifetime (8 Jan 2027 వరకే).\nMembership tab లో మీకు వర్తించే upgrade కనిపిస్తుంది.",
+     "en": "• ₹9 (1 Day) members: ₹90 more for 12 months.\n• ₹99 members: ₹900 more for Lifetime (only till 8 Jan 2027).\nThe upgrade that applies to you shows in the Membership tab.",
+     "offer": true
+    },
+    {
+     "te": "₹9 (1 Day) members ఇంకో ₹90 తో 12 నెలలకు upgrade అవ్వొచ్చు. Membership tab చూడండి.",
+     "en": "₹9 (1 Day) members can upgrade to 12 months with ₹90 more. See the Membership tab.",
+     "offer": false
+    }
+   ],
+   "b": [
+    {
+     "go": "mem",
+     "label": "Open Membership"
+    }
+   ],
+   "pay": true
+  },
+  {
+   "id": "family",
+   "q": "Family members",
+   "k": [
+    "family",
+    "ఫ్యామిలీ",
+    "కుటుంబం",
+    "wife",
+    "husband",
+    "భార్య",
+    "భర్త"
+   ],
+   "a": [
+    {
+     "te": "Founding offer లో ఒకే ఇంట్లో రెండో member నుంచి ఒక్కొక్కరికి ₹499 (Family Add-on). Payments tab లో ఎంచుకోవచ్చు.",
+     "en": "In the Founding offer, each member of the same home from the second one pays ₹499 (Family Add-on). Choose it in the Payments tab.",
+     "offer": true
+    },
+    {
+     "te": "Family offer ముగిసింది. వివరాలకు WhatsApp లో అడగండి.",
+     "en": "The family offer has ended. Ask on WhatsApp for details.",
+     "offer": false
+    }
+   ],
+   "b": [
+    {
+     "go": "pay",
+     "label": "Open Payments"
+    },
+    {
+     "wa": true,
+     "label": "Ask on WhatsApp"
+    }
+   ],
+   "pay": true
+  },
+  {
+   "id": "refund",
+   "q": "Refund policy",
+   "k": [
+    "refund",
+    "money back",
+    "return",
+    "cancel",
+    "రీఫండ్",
+    "తిరిగి"
+   ],
+   "a": [
+    {
+     "te": "Refund ₹999, అంతకంటే ఎక్కువ fees కి మాత్రమే, program పూర్తయ్యాకే. మధ్యలో refund లేదు. ₹99 / ₹499 fees కి refund లేదు. Lifetime membership fee తిరిగి ఇవ్వబడదు.",
+     "en": "Refunds are only for fees of ₹999 and above, and only after the program is fully completed. No refund midway. No refund for ₹99 / ₹499 fees. Lifetime membership is non-refundable."
+    }
+   ],
+   "b": [
+    {
+     "wa": true,
+     "label": "Ask on WhatsApp"
+    }
+   ],
+   "pay": true
+  },
+  {
+   "id": "offline",
+   "q": "Offline days",
+   "k": [
+    "offline",
+    "offline day",
+    "venue",
+    "ఆఫ్‌లైన్",
+    "299"
+   ],
+   "a": [
+    {
+     "te": "January batch offline రోజులు: 30 Jan (Day 29), 31 Jan (Day 30, Graduation). Offline కి రోజుకు ₹299. Venue తర్వాత ప్రకటిస్తారు. రాలేని వాళ్లు Zoom లో చూడొచ్చు.",
+     "en": "Offline days of the January batch: 30 Jan (Day 29) and 31 Jan (Day 30, Graduation). ₹299 per offline day. The venue will be announced. If you can't come, join on Zoom.",
+     "until": "2027-01-31T23:59:59"
+    },
+    {
+     "te": "తర్వాతి offline కార్యక్రమం తేదీల కోసం WhatsApp లో అడగండి.",
+     "en": "Ask on WhatsApp for the next offline dates."
+    }
+   ],
+   "b": [
+    {
+     "go": "poll",
+     "label": "Open Offline"
+    },
+    {
+     "wa": true,
+     "label": "Ask on WhatsApp"
+    }
+   ]
+  },
+  {
+   "id": "free",
+   "q": "What is free?",
+   "k": [
+    "free",
+    "ఉచితం",
+    "ఉచితంగా",
+    "ఫ్రీ",
+    "without payment",
+    "trial",
+    "demo"
+   ],
+   "a": [
+    {
+     "te": "Membership లేకుండా: ఒక sample 8 PM recording, Om Meditation ఉచితం. 24 గంటలు పూర్తి app చూడాలంటే ₹9 1 Day Access.",
+     "en": "Without membership: one sample 8 PM recording and Om Meditation are free. For the full app for 24 hours, there is the ₹9 1 Day Access."
+    }
+   ],
+   "b": [
+    {
+     "go": "mem",
+     "label": "Open Membership"
+    }
+   ]
+  },
+  {
+   "id": "recordings",
+   "q": "Recordings",
+   "k": [
+    "recording",
+    "recordings",
+    "రికార్డింగ్",
+    "video",
+    "videos",
+    "వీడియో",
+    "missed session",
+    "guest speaker"
+   ],
+   "a": [
+    {
+     "te": "Learn → Recordings లో 8 PM session recordings, Guest Speaker Sessions ఉంటాయి.",
+     "en": "8 PM session recordings and Guest Speaker Sessions are in Learn → Recordings."
+    }
+   ],
+   "b": [
+    {
+     "go": "rec",
+     "label": "Open Recordings"
+    }
+   ]
+  },
+  {
+   "id": "chapters",
+   "q": "Chapters & slides",
+   "k": [
+    "chapter",
+    "chapters",
+    "slides",
+    "slide",
+    "pdf",
+    "curriculum",
+    "అధ్యాయం",
+    "స్లైడ్స్",
+    "పాఠాలు"
+   ],
+   "a": [
+    {
+     "te": "Learn → Chapters లో రోజువారీ chapters, slides, PDF ఉంటాయి.",
+     "en": "Daily chapters, slides and PDFs are in Learn → Chapters."
+    }
+   ],
+   "b": [
+    {
+     "go": "lib",
+     "label": "Open Chapters"
+    }
+   ]
+  },
+  {
+   "id": "posters",
+   "q": "Posters",
+   "k": [
+    "poster",
+    "posters",
+    "పోస్టర్",
+    "status image"
+   ],
+   "a": [
+    {
+     "te": "Learn → Posters లో posters ఉంటాయి; download చేసి share చేయొచ్చు.",
+     "en": "Posters are in Learn → Posters. You can download and share them."
+    }
+   ],
+   "b": [
+    {
+     "go": "post",
+     "label": "Open Posters"
+    }
+   ]
+  },
+  {
+   "id": "habits",
+   "q": "Habit Tracker",
+   "k": [
+    "habit",
+    "habits",
+    "tracker",
+    "mos",
+    "dos",
+    "nos",
+    "daily report",
+    "report",
+    "అలవాట్లు",
+    "అలవాటు",
+    "హ్యాబిట్",
+    "రిపోర్ట్"
+   ],
+   "a": [
+    {
+     "te": "Daily → Habit Tracker లో ప్రతి అలవాటు tick చేయండి:\n• MOS – ఉదయం 7:00 లోపు\n• DOS – సాయంత్రం 7:00 లోపు\n• NOS – రాత్రి 10:00 లోపు\nతర్వాత Daily Report submit చేయండి.",
+     "en": "Tick each habit in Daily → Habit Tracker:\n• MOS – by 7:00 AM\n• DOS – by 7:00 PM\n• NOS – by 10:00 PM\nThen submit your Daily Report."
+    }
+   ],
+   "b": [
+    {
+     "go": "today",
+     "label": "Open Habit Tracker"
+    }
+   ]
+  },
+  {
+   "id": "meditation",
+   "q": "Meditation",
+   "k": [
+    "meditation",
+    "meditate",
+    "timer",
+    "dhyanam",
+    "dhyanam timer",
+    "ధ్యానం",
+    "మెడిటేషన్",
+    "om meditation",
+    "money meditation"
+   ],
+   "a": [
+    {
+     "te": "Daily → Meditation లో timer, Om Meditation, Money Meditation ఉన్నాయి. ఏ నిమిషాలు లెక్కలోకి వస్తాయో ఆ tab కింద Note లో ఉంది.",
+     "en": "Daily → Meditation has the timer, Om Meditation and Money Meditation. The Note under that tab says which minutes are counted."
+    }
+   ],
+   "b": [
+    {
+     "go": "med",
+     "label": "Open Meditation"
+    }
+   ]
+  },
+  {
+   "id": "gratitude",
+   "q": "My 8 Gratitudes",
+   "k": [
+    "gratitude",
+    "gratitudes",
+    "కృతజ్ఞత",
+    "కృతజ్ఞతలు",
+    "mirror"
+   ],
+   "a": [
+    {
+     "te": "Daily → Growth లో మీ 8 Gratitudes రాసి A3 poster తీసుకోవచ్చు. రాత్రి NOS లో కూడా ఈ అలవాటు ఉంది.",
+     "en": "In Daily → Growth you can write your 8 Gratitudes and get an A3 poster. It is also a night (NOS) habit."
+    }
+   ],
+   "b": [
+    {
+     "go": "grow",
+     "label": "Open Growth"
+    }
+   ]
+  },
+  {
+   "id": "warriorid",
+   "q": "Warrior ID & certificate",
+   "k": [
+    "certificate",
+    "warrior id",
+    "id card",
+    "badge",
+    "profile",
+    "photo",
+    "సర్టిఫికేట్",
+    "సర్టిఫికెట్",
+    "ఐడి",
+    "ప్రొఫైల్",
+    "ఫోటో"
+   ],
+   "a": [
+    {
+     "te": "Me → Warrior ID లో మీ ID card, profile, certificate ఉంటాయి.",
+     "en": "Your ID card, profile and certificate are in Me → Warrior ID."
+    }
+   ],
+   "b": [
+    {
+     "go": "me",
+     "label": "Open Warrior ID"
+    }
+   ]
+  },
+  {
+   "id": "biodata",
+   "q": "Biodata",
+   "k": [
+    "biodata",
+    "bio data",
+    "బయోడేటా"
+   ],
+   "a": [
+    {
+     "te": "Me లో Biodata నింపి submit చేయండి.",
+     "en": "Fill in and submit your Biodata under Me."
+    }
+   ],
+   "b": [
+    {
+     "go": "me",
+     "label": "Open Me"
+    }
+   ]
+  },
+  {
+   "id": "refer",
+   "q": "Invite friends",
+   "k": [
+    "invite",
+    "refer",
+    "referral",
+    "friend",
+    "friends",
+    "ఆహ్వానం",
+    "స్నేహితులు",
+    "ఫ్రెండ్"
+   ],
+   "a": [
+    {
+     "te": "Me → Warrior ID లో Invite friends తో మీ స్నేహితులను ఆహ్వానించొచ్చు.",
+     "en": "Use Invite friends in Me → Warrior ID."
+    }
+   ],
+   "b": [
+    {
+     "go": "me",
+     "label": "Open Warrior ID"
+    }
+   ]
+  },
+  {
+   "id": "core100",
+   "q": "Core 100",
+   "k": [
+    "core 100",
+    "core100",
+    "core committee",
+    "core",
+    "కోర్"
+   ],
+   "a": [
+    {
+     "te": "BMVS Core 100: Jan 2027 నుంచి ఉదయం 5:00–6:00, రాత్రి 9:00–9:30 Reflection. ప్రస్తుత 41 Days Warriors చేరతారు; తర్వాతి batches నుంచి 75% attendance + 75% score సాధించిన వాళ్లు.",
+     "en": "BMVS Core 100: from Jan 2027, 5:00–6:00 AM, with Reflection 9:00–9:30 PM. Current 41 Days Warriors join; from later batches, those with 75% attendance and 75% score."
+    }
+   ],
+   "b": [
+    {
+     "go": "core",
+     "label": "Open Core Committee"
+    }
+   ]
+  },
+  {
+   "id": "install",
+   "q": "Install the app",
+   "k": [
+    "install",
+    "download app",
+    "home screen",
+    "app install",
+    "ఇన్‌స్టాల్",
+    "play store",
+    "iphone",
+    "android"
+   ],
+   "a": [
+    {
+     "te": "• Android: Chrome లో app తెరిచి ⋮ → Add to Home screen.\n• iPhone: Safari లో తెరిచి Share → Add to Home Screen.",
+     "en": "• Android: open the app in Chrome, then ⋮ → Add to Home screen.\n• iPhone: open it in Safari, then Share → Add to Home Screen."
+    }
+   ],
+   "b": [
+    {
+     "go": "ven",
+     "label": "Open Home"
+    }
+   ]
+  },
+  {
+   "id": "reminders",
+   "q": "Reminders",
+   "k": [
+    "reminder",
+    "reminders",
+    "alarm",
+    "calendar",
+    "notification",
+    "రిమైండర్",
+    "గుర్తు",
+    "అలారం",
+    "క్యాలెండర్",
+    "నోటిఫికేషన్"
+   ],
+   "a": [
+    {
+     "te": "Home లో “Add to Calendar” తో 4 AM, 8 PM sessions; Habit Tracker లో Google Calendar reminders (7 AM, 7 PM, 10 PM) పెట్టుకోవచ్చు.",
+     "en": "Use “Add to Calendar” on Home for the 4 AM and 8 PM sessions, and the Google Calendar reminders in Habit Tracker (7 AM, 7 PM, 10 PM)."
+    }
+   ],
+   "b": [
+    {
+     "go": "ven",
+     "label": "Open Home"
+    },
+    {
+     "go": "today",
+     "label": "Open Habit Tracker"
+    }
+   ]
+  },
+  {
+   "id": "services",
+   "q": "Home services",
+   "k": [
+    "service",
+    "services",
+    "waterproofing",
+    "leakage",
+    "cleaning",
+    "construction",
+    "renovation",
+    "insurance",
+    "real estate",
+    "snacks",
+    "millet",
+    "సేవలు",
+    "వాటర్‌ప్రూఫింగ్",
+    "క్లీనింగ్",
+    "లీకేజీ",
+    "బుకింగ్",
+    "book"
+   ],
+   "a": [
+    {
+     "te": "Services tab లో waterproofing, cleaning, construction తదితర సేవలు book చేయొచ్చు (తెలంగాణ, ఆంధ్రప్రదేశ్).",
+     "en": "Book waterproofing, cleaning, construction and other services in the Services tab (Telangana and Andhra Pradesh)."
+    }
+   ],
+   "b": [
+    {
+     "go": "svc",
+     "label": "Open Services"
+    },
+    {
+     "wa": true,
+     "label": "Ask on WhatsApp"
+    }
+   ]
+  },
+  {
+   "id": "about",
+   "q": "What is BMVS?",
+   "k": [
+    "what is bmvs",
+    "about bmvs",
+    "bmvs ante",
+    "bmvs enti",
+    "about",
+    "mission",
+    "vision",
+    "vision 2050",
+    "bmvs అంటే",
+    "గురించి"
+   ],
+   "a": [
+    {
+     "te": "BMVS = Brahma Muhurtham Vijethala Samooham. 6 Oct 2025 నుంచి రోజూ 4 AM meditation, 8 PM live session తో క్రమశిక్షణ, స్పష్టత, ఎదుగుదల కోసం నడిచే తెలుగు community.\nDiscipline Decides Destiny.",
+     "en": "BMVS is Brahma Muhurtham Vijethala Samooham, a Telugu community building discipline, clarity and growth with daily 4 AM meditation and 8 PM live sessions since 6 Oct 2025.\nDiscipline Decides Destiny."
+    }
+   ],
+   "b": [
+    {
+     "go": "about",
+     "label": "Open About"
+    }
+   ]
+  },
+  {
+   "id": "founder",
+   "q": "Founder & contact",
+   "k": [
+    "founder",
+    "mentor",
+    "pavan",
+    "contact",
+    "phone number",
+    "whatsapp",
+    "talk",
+    "call",
+    "ఫౌండర్",
+    "పవన్",
+    "సంప్రదించాలి",
+    "నంబర్",
+    "మాట్లాడాలి"
+   ],
+   "a": [
+    {
+     "te": "BMVS Founder & Mentor: Pavan Chary గారు. క్రింది button తో WhatsApp లో మాట్లాడొచ్చు.",
+     "en": "BMVS Founder & Mentor: Pavan Chary. You can reach out on WhatsApp with the button below."
+    }
+   ],
+   "b": [
+    {
+     "wa": true,
+     "label": "Ask on WhatsApp"
+    },
+    {
+     "go": "about",
+     "label": "Open About"
+    }
+   ]
+  }
+ ]
+}

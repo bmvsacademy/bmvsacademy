@@ -19,6 +19,7 @@
 <script src="bmvs-directory.js"></script>
 <script src="bmvs-invite.js"></script>
 <script src="bmvs-ads.js"></script>
+<script src="bmvs-agent.js?v=1"></script>
 <script src="bmvs-consult.js"></script>
 <meta name="claude:search" content="A Telugu-English member app for a personal transformation community: daily habit tracker, posters, meditation, chapter PDFs, session recordings, a live session card with Zoom, YouTube and Facebook links and daily meditation attendance counts, polls, a warriors board, membership payment and a digital ID card. Royal blue and gold styling. The organiser also gets a private founder tab with summaries and a shortcut to the business CRM.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -291,7 +292,7 @@ function pubW(w){const d={};Object.entries(w.d||{}).forEach(([n,x])=>{if(!x||typ
 function norm(w){if(!w||typeof w!=='object')return w;if(w.bv)return w;if(!w.start||w.start===ESTD)return{...w,start:ESTD,bv:1};const k=Math.round((pd(w.start)-pd(ESTD))/864e5),d={};Object.entries(w.d||{}).forEach(([n,v])=>{d[+n+k]=v});return{...w,d,start:ESTD,bv:1,j:k+1,s41:w.start}}
 
 let WID={},WIDD={},WIDL=false,WIDB=false,WARL=false,ATT={},ASEL=0,VI={},VR={},SP={},SOK={},PC=null,PV={},owner=false,db=null,user=null,me=null,W=null,ALL={},view='notice',sel=0,state='wait',writable=true,dirty=false,busy=false,timer=null;
-/* 29 Dec: read-only bridge for bmvs-directory.js and bmvs-invite.js (the app's own names are private to this block) */window.bmvsCtx={get owner(){return owner},get me(){return me},get all(){return ALL},get wid(){return WID},get zoom(){return{url:ZOOM,mid:ZMID,pass:ZPASS}},toast:m=>toast(m),ask:m=>ask(m),showCopy:t=>showCopy(t),saveBlob:(b,f)=>saveBlob(b,f),render:()=>render()};
+/* 29 Dec: read-only bridge for bmvs-directory.js and bmvs-invite.js (the app's own names are private to this block) */window.bmvsCtx={get owner(){return owner},get name(){return(W&&W.name)||''},get offerOpen(){return offerOpen()},get me(){return me},get all(){return ALL},get wid(){return WID},get zoom(){return{url:ZOOM,mid:ZMID,pass:ZPASS}},toast:m=>toast(m),ask:m=>ask(m),showCopy:t=>showCopy(t),saveBlob:(b,f)=>saveBlob(b,f),render:()=>render()};
 const blank=()=>({name:'',age:'',start:ESTD,bv:1,d:{},rv:{}});
 const day=n=>{W.d[n]=W.d[n]||{h:Array(16).fill(0),na:false,mit:[],g:[],med:'',r:[]};return W.d[n]};
 
