@@ -298,13 +298,13 @@
     var fab = document.createElement('button');
     fab.id = 'agFab';
     fab.type = 'button';
-    fab.textContent = '💬 BMVS Agent';
+    fab.textContent = '💬 BMVS AI Agent';
     var p = document.createElement('div');
     p.id = 'agP';
     p.hidden = true;
     p.setAttribute('role', 'dialog');
-    p.setAttribute('aria-label', 'BMVS Agent');
-    p.innerHTML = '<div class="agh"><b>BMVS Agent</b>' +
+    p.setAttribute('aria-label', 'BMVS AI Agent');
+    p.innerHTML = '<div class="agh"><b>BMVS AI Agent</b>' +
       '<button type="button" id="ag_te" data-aglang="te">Telugu</button>' +
       '<button type="button" id="ag_en" data-aglang="en">English</button>' +
       '<button type="button" id="agX" aria-label="Close">✕</button></div>' +
