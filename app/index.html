@@ -18,6 +18,7 @@
 <script src="bmvs-migrate.js"></script>
 <script src="bmvs-directory.js"></script>
 <script src="bmvs-invite.js"></script>
+<script src="bmvs-corepoll.js"></script>
 <script src="bmvs-ads.js"></script>
 <script src="bmvs-agent.js?v=3"></script>
 <script src="bmvs-consult.js"></script>
@@ -293,7 +294,7 @@ function pubW(w){const d={};Object.entries(w.d||{}).forEach(([n,x])=>{if(!x||typ
 function norm(w){if(!w||typeof w!=='object')return w;if(w.bv)return w;if(!w.start||w.start===ESTD)return{...w,start:ESTD,bv:1};const k=Math.round((pd(w.start)-pd(ESTD))/864e5),d={};Object.entries(w.d||{}).forEach(([n,v])=>{d[+n+k]=v});return{...w,d,start:ESTD,bv:1,j:k+1,s41:w.start}}
 
 let WID={},WIDD={},WIDL=false,WIDB=false,WARL=false,ATT={},ASEL=0,VI={},VR={},SP={},SOK={},PC=null,PV={},owner=false,db=null,user=null,me=null,W=null,ALL={},view='notice',sel=0,state='wait',writable=true,dirty=false,busy=false,timer=null;
-/* 29 Dec: read-only bridge for bmvs-directory.js and bmvs-invite.js (the app's own names are private to this block) */window.bmvsCtx={get owner(){return owner},get name(){return(W&&W.name)||''},get offerOpen(){return offerOpen()},get age(){return(W&&+W.age)||0},get me(){return me},get all(){return ALL},get wid(){return WID},get zoom(){return{url:ZOOM,mid:ZMID,pass:ZPASS}},toast:m=>toast(m),ask:m=>ask(m),showCopy:t=>showCopy(t),saveBlob:(b,f)=>saveBlob(b,f),render:()=>render()};
+/* 29 Dec: read-only bridge for bmvs-directory.js and bmvs-invite.js (the app's own names are private to this block) */window.bmvsCtx={get corePoll(){return(W&&W.corePoll)||null},setCorePoll:v=>{if(W)W.corePoll=v},get owner(){return owner},get name(){return(W&&W.name)||''},get offerOpen(){return offerOpen()},get age(){return(W&&+W.age)||0},get me(){return me},get all(){return ALL},get wid(){return WID},get zoom(){return{url:ZOOM,mid:ZMID,pass:ZPASS}},toast:m=>toast(m),ask:m=>ask(m),showCopy:t=>showCopy(t),saveBlob:(b,f)=>saveBlob(b,f),render:()=>render()};
 const blank=()=>({name:'',age:'',start:ESTD,bv:1,d:{},rv:{}});
 const day=n=>{W.d[n]=W.d[n]||{h:Array(16).fill(0),na:false,mit:[],g:[],med:'',r:[]};return W.d[n]};
 
@@ -1596,7 +1597,7 @@ function vCore(){const t=new Date();t.setHours(0,0,0,0);const dn=Math.max(1,Math
  ${L.map((x,i)=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);${x.w&&x.w===wid?'background:var(--line);font-weight:800':''}"><span>${i+1}. ${esc(x.nm)}${x.w?` <span class="mut" style="font-size:11px">${esc(x.w)}</span>`:' <span class="mut" style="font-size:11px">(not in the app yet)</span>'}</span><span style="flex:none">${x.n>=41?'🏆 ':''}<b>${x.n}</b>${x.n<41?` <span class="mut" style="font-size:11px">· ${41-x.n} to go</span>`:''}</span></div>`).join('')}</div>`;
  let fl='';if(owner&&0){const rows=Object.entries(CORE_WID).sort((a,b)=>b[1]-a[1]).map(([w,n])=>{const id=Object.keys(WID||{}).find(k=>WID[k]===w),nm=id&&ALL[id]?ALL[id].name:'';return`<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line)"><span>${esc(w)} ${esc(nm)}</span><b>${n} days</b></div>`}).join('');
   fl=`<div class="card"><h3 class="m" style="margin-top:0">👑 Founder · Core Committee list (${Object.keys(CORE_WID).length})</h3><p class="mut" style="margin:0 0 6px;font-size:13px">Warriors who attended 41+ days in Zoom attendance 1 Oct – 21 Dec.</p>${rows}</div>`}
- return`<div class="card" style="border:3px solid var(--bmvs-gold);text-align:center"><img src="assets/core-committee.png" alt="BMVS Core Committee" style="width:min(320px,80%);display:block;margin:0 auto 6px">${body}<p style="font:800 16px Montserrat;color:var(--gold2);margin:12px 0 0">Discipline Decides Destiny</p></div>${rank}${fl}`}
+ return`<div class="card" style="border:3px solid var(--bmvs-gold);text-align:center"><img src="assets/core-committee.png" alt="BMVS Core Committee" style="width:min(320px,80%);display:block;margin:0 auto 6px">${body}<p style="font:800 16px Montserrat;color:var(--gold2);margin:12px 0 0">Discipline Decides Destiny</p></div>${window.bmvsCorePoll?bmvsCorePoll.card():''}${rank}${fl}`}
 /* 22 Dec: Pavan - All Services Under One Roof: customers + technicians. Booking / technician form -> BMVS CRM (website form hook), WhatsApp to Founder */
 const SVC=[['wp','🛡️','Waterproofing','Terrace, bathroom, walls · Expert Waterproofing Services',1],['cl','✨','Royal Glow Cleaning','Residential, toilet, full house deep cleaning',1],['rc','🏗️','Renovations & Construction','Renovation, Kerala model roofing, farm houses',0],['re','🏠','Real Estate','Plots, houses · Pavan Chary Real Estate',0],['tgs','🍪','Telangana Graduate Snacks','Snacks orders',0],['mf','🌾','Troubleshooter Millet Foods','Millet foods',0],['veg','🥬','BMVS Fresh Mart','Vegetables',0],['ins','🛡','Insurance','Life, health, vehicle insurance',0],['food','🍲','Caterings & Food','Functions, events, daily meals',0]];
 let SVCSEL='',SVCMODE='';
