@@ -90,6 +90,15 @@
   var isPlay = function () { try { return !!(window.isPlay && window.isPlay()); } catch (_) { return false; } };
   var offerOpen = function () { try { var o = C().offerOpen; if (o !== undefined) return !!o; } catch (_) {} return Date.now() <= Date.parse('2027-01-08T23:59:59+05:30'); };
   var item = function (id) { return D.items.filter(function (x) { return x.id === id; })[0]; };
+  /* signed in but not a member yet: no member-only directions, show how to join */
+  var isGuest = function () { try { return C().member === false; } catch (_) { return false; } };
+  var GUEST_GO = ['mem', 'pay', 'about', 'consult', 'svc'];
+  function forGuest(list) {
+    if (!isGuest()) return list;
+    var out = list.filter(function (b) { return b.wa || GUEST_GO.indexOf(b.go) >= 0; });
+    if (out.length < list.length && !out.some(function (b) { return b.go === 'mem' || b.go === 'pay'; })) out.unshift({ go: 'mem', label: 'Open Membership' });
+    return out;
+  }
 
   /* ---------- AI answers ---------- */
   var user = function () { try { return firebase.auth().currentUser; } catch (_) { return null; } };
@@ -106,7 +115,7 @@
     var ctl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 30000);
     user().getIdToken().then(function (t) {
-      return fetch(D.ai.url, { method: 'post', body: JSON.stringify({ idToken: t, q: m.q, lang: TE.test(m.q) ? 'te' : LANG, offer: offerOpen() }), signal: ctl ? ctl.signal : undefined });
+      return fetch(D.ai.url, { method: 'post', body: JSON.stringify({ idToken: t, q: (isGuest() ? '(Not a BMVS member yet) ' : '') + m.q, lang: TE.test(m.q) ? 'te' : LANG, offer: offerOpen() }), signal: ctl ? ctl.signal : undefined });
     }).then(function (r) { return r.json(); }).then(function (j) {
       if (j && j.ok && j.a) m.ai = String(j.a);
       else if (j && (j.why === 'limit' || j.why === 'quota')) m.note = 'AI limit reached for now. This is the list answer.';
@@ -147,17 +156,18 @@
     if (m.wait) return '<div class="agm">Thinking…</div>';
     if (m.ai) {
       var at = m.id !== 'unknown' && item(m.id);
-      btn = at ? at.b.map(function (b) { return button(b, m.q); }).join('') : button({ wa: true, label: 'Ask on WhatsApp' }, m.q);
+      btn = at ? forGuest(at.b).map(function (b) { return button(b, m.q); }).join('') : button({ wa: true, label: 'Ask on WhatsApp' }, m.q);
       return '<div class="agm">' + esc(m.ai) + '<span class="agt">AI answer · can be wrong</span><div class="agbs">' + btn + '</div></div>';
     }
     if (m.id === 'care') text = D.care[lang];
-    else if (m.id === 'hello') text = greeting() + '\n' + D.hello[lang];
+    else if (m.id === 'hello') text = greeting() + '\n' + ((isGuest() && D.helloNew) || D.hello)[lang];
     else if (m.id === 'thanks') text = '🙏';
     else if (m.id === 'unknown') { text = D.unknown[lang]; btn = button({ wa: true, label: 'Ask on WhatsApp' }, m.q); }
     else {
       var it = item(m.id);
       text = variant(it, Date.now(), offerOpen())[lang];
-      var list = it.b;
+      var list = forGuest(it.b);
+      if (isGuest() && it.guest && !isPlay()) { text = it.guest[lang]; list = [{ go: 'mem', label: 'Open Membership' }]; }
       /* the Play Store app shows no prices and no payment links */
       if (isPlay() && it.play) { text = it.play[lang]; list = list.filter(function (b) { return b.go !== 'consult' && !b.wa; }); }
       else if (isPlay()) {
@@ -176,7 +186,7 @@
     var box = el('agLog');
     if (!box || !D) return;
     box.innerHTML = MSG.map(function (m) { return (m.me ? '<div class="agu">' + esc(m.me) + '</div>' : answer(m)); }).join('');
-    el('agQ').innerHTML = D.quick.filter(function (id) { return !(isPlay() && item(id).pay); })
+    el('agQ').innerHTML = ((isGuest() && D.quickNew) || D.quick).filter(function (id) { return !(isPlay() && item(id).pay); })
       .map(function (id) { return '<button type="button" class="agc" data-agq="' + esc(id) + '">' + esc(item(id).q) + '</button>'; }).join('');
     ['te', 'en'].forEach(function (l) { el('ag_' + l).setAttribute('aria-pressed', String(LANG === l)); });
     footer();
@@ -189,7 +199,7 @@
   function respond(q, id) {
     var r = id ? { id: id, also: [] } : pick(D, q);
     var m = { id: r.id, q: q, also: r.also };
-    var forAI = !id && aiCan() && ['care', 'hello', 'thanks'].indexOf(r.id) < 0;
+    var forAI = !id && aiCan() && ['care', 'hello', 'thanks', 'who'].indexOf(r.id) < 0;
     MSG.push({ me: q }, m);
     if (forAI && isPrivate(q)) m.note = 'Not sent to AI: it looks like it has personal or payment details.';
     else if (forAI && consent() === 'yes') { m.wait = true; askAI(m); }
@@ -325,6 +335,8 @@
       if (t.dataset.agq && D) respond(item(t.dataset.agq).q, t.dataset.agq);
     });
     addEventListener('keydown', function (e) { if (e.key === 'Escape' && OPEN) close(); });
+    /* “Ask BMVS AI Agent” buttons on the app's own screens */
+    document.addEventListener('click', function (e) { if (e.target && e.target.closest && e.target.closest('[data-agopen]')) show(); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
