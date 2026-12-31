@@ -81,6 +81,10 @@ footer a{color:#fff}
 .vid video{width:100%;height:100%;display:block;object-fit:cover}
 .snd{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);border:0;border-radius:20px;padding:8px 14px;background:rgba(11,31,69,.85);color:#fff;font:700 14px "Noto Sans Telugu",Poppins;cursor:pointer;white-space:nowrap}
 .vcap{text-align:center;font-size:13px;opacity:.85;margin-top:6px}
+.vpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:560px;margin:0 auto}
+.vpair figure{margin:0}
+.vpair video{width:100%;aspect-ratio:9/16;display:block;border:2px solid var(--gold);border-radius:12px;background:#000}
+.vpair figcaption{margin-top:6px;text-align:center;font-weight:700;font-size:13.5px;line-height:1.4;color:var(--blue)}
 @media(min-width:700px){h1{font-size:38px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
@@ -141,6 +145,16 @@ fbq('track','PageView');
     <div class="menu" id="menu"></div>
   </div>
 </div></section>
+
+<!-- 31 Dec (Pavan: today's income pipeline and consistency videos on the landing page). preload="none": a video downloads only when tapped. -->
+<section id="vids" style="padding-top:0"><div class="wrap">
+  <h2 style="text-align:center">🎬 ఈ రెండు videos చూడండి</h2>
+  <div class="vpair">
+    <figure><video controls playsinline preload="none" poster="../app/posters/gallery-video-seven-ventures.jpg" src="../app/videos/seven-ventures.mp4" aria-label="ఒక్క ఆదాయమా? 7 ఆదాయ మార్గాలా?"></video><figcaption>💰 ఒక్క ఆదాయమా? 7 ఆదాయ మార్గాలా?</figcaption></figure>
+    <figure><video controls playsinline preload="none" poster="../app/posters/gallery-video-bmvs-warrior.jpg" src="../app/videos/bmvs-warrior.mp4" aria-label="రెజల్యూషన్ వదిలేస్తావా, గెలుస్తావా?"></video><figcaption>⚔️ రెజల్యూషన్ వదిలేస్తావా, గెలుస్తావా?</figcaption></figure>
+  </div>
+</div></section>
+<script>/* one video with sound at a time */document.addEventListener('play',function(e){document.querySelectorAll('video').forEach(function(v){if(v!==e.target&&!v.muted&&!e.target.muted)v.pause()})},true);</script>
 
 <div class="hero"><div class="wrap">
   <!-- 29 Dec (Pavan "₹99 commitment fee ani pettu heading") -->
