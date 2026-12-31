@@ -1,0 +1,842 @@
+{
+ "v": 1,
+ "updated": "2026-12-31",
+ "programs": [
+  {
+   "id": "d30",
+   "name": "30 Days Challenge",
+   "sub": "For new Warriors",
+   "time": "8:00-9:00 PM · Zoom",
+   "stage": "41 Days Foundation, in 30 days",
+   "how": [
+    "Every session: review, lesson, exercise, then Task, Proof, Reflection and Tomorrow's Bridge.",
+    "Send proof before the next session. Score 0, 1 or 2 a day; pass 45 out of 60.",
+    "Certificate: 75% attendance (23 of 30), 75% score and Day 30 evidence.",
+    "Joining late? Watch the recordings and send the missed tasks within 7 days of joining. Those days then count.",
+    "Meditate gently and do not cut your sleep. This is not medical treatment."
+   ],
+   "batches": [
+    {
+     "name": "January 2027",
+     "start": "2027-01-02",
+     "offline": {
+      "29": "Offline · Hyderabad (or join on Zoom)",
+      "30": "Offline · Hyderabad (or join on Zoom)"
+     },
+     "plus": {
+      "1": "MOS 5 practices",
+      "2": "Know Yourself",
+      "3": "3D Discipline",
+      "4": "Billionaire Mindset",
+      "5": "DOS + NOS",
+      "6": "1000 Days Leadership",
+      "7": "Warrior Pledge"
+     }
+    }
+   ],
+   "phases": [
+    [
+     1,
+     7,
+     "Phase 1: Know Yourself"
+    ],
+    [
+     8,
+     12,
+     "Phase 2: Rewire Your Thinking"
+    ],
+    [
+     13,
+     17,
+     "Phase 3: Master Your Inner World"
+    ],
+    [
+     18,
+     22,
+     "Phase 4: Design Your Future"
+    ],
+    [
+     23,
+     30,
+     "Phase 5: Become Consistent"
+    ]
+   ],
+   "days": [
+    {
+     "t": "Know Yourself",
+     "g": "See honestly where I am today.",
+     "k": "Write one page on my health, money, family and work.",
+     "p": "One page finished; Buddy name noted",
+     "q": "Where did I stop last year, and why?",
+     "c": [
+      1
+     ]
+    },
+    {
+     "t": "Personal Responsibility",
+     "g": "Separate what I control from what I do not.",
+     "k": "Write one problem under three headings: in my control, can influence, not in my control. Do one action from the first.",
+     "p": "3 items written, 1 action done",
+     "q": "Whom did I blame this week?",
+     "c": [
+      4,
+      3
+     ]
+    },
+    {
+     "t": "Core Values",
+     "g": "Find the 5 values behind my decisions.",
+     "k": "Choose my top 5 values. Beside each, write one real decision from last month.",
+     "p": "Top 5 values with 5 examples",
+     "q": "Does my calendar match the values I speak about?",
+     "c": [
+      5
+     ]
+    },
+    {
+     "t": "Life Wheel, Strengths and Weaknesses",
+     "g": "See my whole life at once and pick one priority.",
+     "k": "Score 7 life areas from 1 to 10. Write 3 strengths, 3 weaknesses and one priority for 30 days.",
+     "p": "Life Wheel score (we compare it on Day 29)",
+     "q": "Which area is pulling the others down?",
+     "c": [
+      6,
+      7
+     ]
+    },
+    {
+     "t": "Purpose, Meaning and Direction",
+     "g": "Say my \"why\" in one clear sentence.",
+     "k": "Complete: I will be useful to ____ through ____.",
+     "p": "Purpose in one sentence",
+     "q": "Would I still do this if nobody praised me?",
+     "c": [
+      21,
+      2
+     ]
+    },
+    {
+     "t": "New Identity: The Inner Warrior",
+     "g": "Build a new identity with small proof, not words.",
+     "k": "Write my identity sentence and one 5-minute action I will do every day.",
+     "p": "One sentence and today's proof",
+     "q": "Where does my old identity stop me?",
+     "c": [
+      10,
+      7
+     ]
+    },
+    {
+     "t": "Money 1: Financial Intelligence",
+     "g": "See where my money comes from and where it goes.",
+     "k": "List monthly income and expenses. Choose one expense to reduce.",
+     "p": "Send only \"Done\". Amounts stay private",
+     "q": "Do I manage my money, or does it manage me?",
+     "c": [
+      30
+     ]
+    },
+    {
+     "t": "Power of Mind and Belief System",
+     "g": "Question one belief that limits me.",
+     "k": "Write one old belief, then real evidence for and against it.",
+     "p": "One belief with its counter-evidence",
+     "q": "Who gave me this belief?",
+     "c": [
+      8,
+      9
+     ]
+    },
+    {
+     "t": "Inner Dialogue",
+     "g": "Turn harsh self-talk into useful self-talk.",
+     "k": "Write 5 negative sentences I tell myself. Rewrite each one truthfully and kindly.",
+     "p": "5 rewritten sentences",
+     "q": "Would I speak like this to a friend?",
+     "c": [
+      11
+     ]
+    },
+    {
+     "t": "Emotional Intelligence",
+     "g": "Notice an emotion before acting on it.",
+     "k": "Keep a log: what happened, what I felt, what I did, what I will do next time.",
+     "p": "One emotion log entry",
+     "q": "Which emotion decides for me most often?",
+     "c": [
+      12
+     ]
+    },
+    {
+     "t": "Focus, Attention and RAS",
+     "g": "Protect my attention for one important task.",
+     "k": "Work 45 minutes on one task with the phone in another room.",
+     "p": "45 minutes done; what I finished",
+     "q": "What takes my attention without my permission?",
+     "c": [
+      13
+     ]
+    },
+    {
+     "t": "Decision Making and Growth Mindset",
+     "g": "Finish a decision I have been postponing.",
+     "k": "Write the options, cost and first step for one pending decision. Decide today.",
+     "p": "One decision made, first step dated",
+     "q": "What is the cost of not deciding?",
+     "c": [
+      14
+     ]
+    },
+    {
+     "t": "Meditation and Breath Awareness",
+     "g": "Start a gentle practice I can keep.",
+     "k": "Sit comfortably and watch the breath for 10 minutes.",
+     "p": "10 minutes recorded in the app",
+     "q": "How do I feel before and after?",
+     "c": [
+      15,
+      16
+     ]
+    },
+    {
+     "t": "Money 2: Business Thinking and Value",
+     "g": "See income as value given to people.",
+     "k": "Write one problem I can solve, who has it, and how I can help.",
+     "p": "One problem, one person, one solution",
+     "q": "Whose life is easier because of my work?",
+     "c": [
+      31
+     ]
+    },
+    {
+     "t": "Omkar Meditation and the Five Koshas",
+     "g": "Look at myself in five layers, not only the body.",
+     "k": "Do the Omkar practice. Write one line for each of the five koshas.",
+     "p": "Practice done; 5 lines",
+     "q": "Which layer have I neglected?",
+     "c": [
+      17,
+      19
+     ]
+    },
+    {
+     "t": "Gratitude and Forgiveness",
+     "g": "Let go of one weight and thank one person.",
+     "k": "Thank one person directly. Write one hurt I am ready to release, only for myself.",
+     "p": "Thanks given. The hurt stays private",
+     "q": "What am I still carrying?",
+     "c": [
+      18,
+      20
+     ]
+    },
+    {
+     "t": "Balance, Alignment and Midway Review",
+     "g": "Check the first half honestly.",
+     "k": "Score body, mind and habits from 1 to 10. Choose one correction.",
+     "p": "Midway score and one correction",
+     "q": "What improved, and what is only talk?",
+     "c": [
+      23
+     ]
+    },
+    {
+     "t": "Define Your Vision",
+     "g": "Write the life I want to build.",
+     "k": "Write a Vision Statement and one measure for each life area.",
+     "p": "One-paragraph Vision Statement",
+     "q": "What am I doing on a normal day in 2036?",
+     "c": [
+      24
+     ]
+    },
+    {
+     "t": "Bucket List and SMART Goals",
+     "g": "Turn a dream into one measurable goal.",
+     "k": "Write 20 dreams. Turn one into a SMART goal with a date.",
+     "p": "20 dreams, 1 SMART goal",
+     "q": "Which one dream makes the others easier?",
+     "c": [
+      25,
+      26
+     ]
+    },
+    {
+     "t": "Visualization: Thought to Action",
+     "g": "Prepare for the obstacle, not only the success.",
+     "k": "Fill one WOOP card: Wish, Outcome, Obstacle, Plan.",
+     "p": "One WOOP card",
+     "q": "Which inner obstacle usually wins?",
+     "c": [
+      22,
+      27,
+      28
+     ]
+    },
+    {
+     "t": "Money 3: Know My Numbers",
+     "g": "Know the number that keeps me safe.",
+     "k": "Business: calculate break-even sales. Job or home: calculate monthly savings and an emergency fund target.",
+     "p": "Calculation done. Amounts stay private",
+     "q": "How many months can I manage without income?",
+     "c": [
+      30
+     ]
+    },
+    {
+     "t": "Time Management and Execution Architecture",
+     "g": "Give my goal a fixed place in the week.",
+     "k": "Block time for my goal for the next 7 days. Choose my MIT-5 for tomorrow.",
+     "p": "Weekly time blocks",
+     "q": "What will I stop doing to make room?",
+     "c": [
+      29,
+      32
+     ]
+    },
+    {
+     "t": "Discipline and Habit Formation",
+     "g": "Build one habit that does not need motivation.",
+     "k": "Write: If ____ happens, then I will ____. Do it today.",
+     "p": "One If-Then habit, done once",
+     "q": "What can I make easier tonight for tomorrow?",
+     "c": [
+      33,
+      34
+     ]
+    },
+    {
+     "t": "Consistency and Resilience",
+     "g": "Learn to restart after a missed day.",
+     "k": "Write my restart plan: smallest step, time, and the person I will tell.",
+     "p": "Restart plan",
+     "q": "Do I stop after one miss?",
+     "c": [
+      35,
+      36
+     ]
+    },
+    {
+     "t": "Relationships and Family Leadership",
+     "g": "Lead at home by listening.",
+     "k": "Spend 30 minutes with my family without a phone. Ask one question and only listen.",
+     "p": "Done, and one thing I learned",
+     "q": "When did I last listen without advising?",
+     "c": [
+      37
+     ]
+    },
+    {
+     "t": "Leadership and Influence",
+     "g": "Speak clearly and serve first.",
+     "k": "Record a 2-minute talk on one thing I changed in this challenge.",
+     "p": "2-minute talk shared with my Buddy or group",
+     "q": "Do people follow my words or my example?",
+     "c": [
+      38
+     ]
+    },
+    {
+     "t": "Productivity and Life Management",
+     "g": "Put my whole system on one page.",
+     "k": "Write one page: morning, work, evening, weekly review.",
+     "p": "One-page weekly system",
+     "q": "Which part will break first, and what is my plan?",
+     "c": [
+      39
+     ]
+    },
+    {
+     "t": "Money 4: My First Honest Offer",
+     "g": "Offer my value clearly and truthfully.",
+     "k": "Write one page: who it is for, what I give, price or role, and what I do not promise.",
+     "p": "One-page offer or career value page",
+     "q": "Would I offer this to my own family?",
+     "c": [
+      31
+     ]
+    },
+    {
+     "t": "Personal Transformation Audit",
+     "g": "Compare Day 1 with today using evidence.",
+     "k": "Score the Life Wheel again. Write 3 changes with proof.",
+     "p": "Day 4 and Day 29 scores side by side",
+     "q": "What is the strongest proof that I changed?",
+     "c": [
+      6,
+      40
+     ]
+    },
+    {
+     "t": "The New Warrior: Graduation",
+     "g": "Take the next 60 days in hand.",
+     "k": "Write my next 60-day plan: one goal, one habit, one contribution.",
+     "p": "60-day plan and Graduation pledge",
+     "q": "Who will I help in the next batch?",
+     "c": [
+      41
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c90",
+   "name": "Core Committee 90 Days",
+   "sub": "For 41 Days graduates",
+   "time": "5:00-5:45 AM · Zoom · reflection 9:00-9:30 PM",
+   "stage": "90 Days Stability",
+   "how": [
+    "January builds the leader, February serves customers, March builds systems that run without the Founder.",
+    "Three gates with proof: Day 31, Day 59 and Day 87. Pass mark 75 out of 100.",
+    "Graduation: 75% attendance (68 of 90), 75% score and all three gates.",
+    "January 30 Days graduates with 75% attendance and 75% score join on Day 32 (1 Feb).",
+    "Money lessons are education, not investment advice. Personal amounts stay private."
+   ],
+   "batches": [
+    {
+     "name": "January-March 2027",
+     "start": "2027-01-01",
+     "offline": {
+      "30": "Offline · Hyderabad",
+      "31": "Offline · Hyderabad"
+     },
+     "plus": {}
+    }
+   ],
+   "phases": [
+    [
+     1,
+     3,
+     "Opening: From Resolution to Revolution"
+    ],
+    [
+     4,
+     10,
+     "Week 1: Build the Builder"
+    ],
+    [
+     11,
+     17,
+     "Week 2: One Ladder, 2050 to Today"
+    ],
+    [
+     18,
+     24,
+     "Week 3: My Seat in the Committee"
+    ],
+    [
+     25,
+     31,
+     "Week 4: Lead a Real Event"
+    ],
+    [
+     32,
+     38,
+     "Week 5: Vision to Daily Action"
+    ],
+    [
+     39,
+     45,
+     "Week 6: Customer Before Product"
+    ],
+    [
+     46,
+     52,
+     "Week 7: Know the Numbers"
+    ],
+    [
+     53,
+     59,
+     "Week 8: Offer and Honest Selling"
+    ],
+    [
+     60,
+     66,
+     "Week 9: Systems That Run Without Me"
+    ],
+    [
+     67,
+     73,
+     "Week 10: Brand, Community and Growth"
+    ],
+    [
+     74,
+     80,
+     "Week 11: Money and Wealth Discipline"
+    ],
+    [
+     81,
+     87,
+     "Week 12: Lead Leaders"
+    ],
+    [
+     88,
+     90,
+     "Closing: From Stability to Growth"
+    ]
+   ],
+   "days": [
+    {
+     "t": "Why BMVS needs a Core Committee",
+     "p": "Signed Warrior Declaration and Code of Conduct"
+    },
+    {
+     "t": "My honest baseline",
+     "p": "Master Profile completed; seven life areas scored out of 10"
+    },
+    {
+     "t": "My 90-day contract",
+     "p": "One measurable 90-day result and the first 24-hour action"
+    },
+    {
+     "t": "From participant to builder",
+     "p": "My \"before and now\" page"
+    },
+    {
+     "t": "Purpose: why am I doing this?",
+     "p": "Purpose in one sentence"
+    },
+    {
+     "t": "Mission: what am I committed to doing?",
+     "p": "Mission in one sentence"
+    },
+    {
+     "t": "Values under pressure",
+     "p": "Top 5 values, each with one real decision"
+    },
+    {
+     "t": "My daily system: morning, day and night",
+     "p": "A written daily plan I can keep for 90 days"
+    },
+    {
+     "t": "Practice: why goals get diluted, and how to restart",
+     "p": "Three If-Then plans"
+    },
+    {
+     "t": "Review 1",
+     "p": "First weekly scoreboard"
+    },
+    {
+     "t": "Vision 2050: the purpose behind BMVS",
+     "p": "Explain it in 60 seconds, in my own words"
+    },
+    {
+     "t": "Vision 2030: what scale really needs",
+     "p": "List of systems and leaders BMVS lacks today"
+    },
+    {
+     "t": "Vision 2027: the Proof Year",
+     "p": "The one 2027 number my work will move"
+    },
+    {
+     "t": "My own Vision 2027, 2030 and 2050",
+     "p": "Vision Statement plus one measure per life area"
+    },
+    {
+     "t": "WOOP: wish, outcome, obstacle, plan",
+     "p": "One WOOP card for my 90-day result"
+    },
+    {
+     "t": "Practice: tell the BMVS story truthfully",
+     "p": "A 2-minute talk with no income promises"
+    },
+    {
+     "t": "Review 2",
+     "p": "Vision Alignment %"
+    },
+    {
+     "t": "Who does what in BMVS today?",
+     "p": "List of tasks that wait for the Founder"
+    },
+    {
+     "t": "Strengths, skills and available hours",
+     "p": "One-page skills sheet"
+    },
+    {
+     "t": "Choose a circle: lead, deputy, members",
+     "p": "Circle membership list"
+    },
+    {
+     "t": "Role charter: what I own, decide and report",
+     "p": "Draft role charter"
+    },
+    {
+     "t": "Confidentiality, respect and handling member data",
+     "p": "Signed committee agreement"
+    },
+    {
+     "t": "AI University 1: AI as a thinking partner",
+     "p": "One task done with AI, checked by a person"
+    },
+    {
+     "t": "Review 3",
+     "p": "Role charters approved by the Founder"
+    },
+    {
+     "t": "Event plan: owner, deadline, budget",
+     "p": "One-page run sheet"
+    },
+    {
+     "t": "Service and patriotism: contribution before position",
+     "p": "One act of service completed"
+    },
+    {
+     "t": "Member care: call every January participant",
+     "p": "Call log with attendance confirmed"
+    },
+    {
+     "t": "Listening to and recording member stories",
+     "p": "Three stories, each with written consent"
+    },
+    {
+     "t": "Rehearsal and risk check",
+     "p": "Backup plan for travel, venue and Zoom"
+    },
+    {
+     "t": "Practicum: 30 Days Challenge offline Day 1",
+     "p": "My assigned duty completed"
+    },
+    {
+     "t": "Practicum: graduation. GATE 1",
+     "p": "Feedback summary, role charter, Month 1 score"
+    },
+    {
+     "t": "One goal for February",
+     "p": "Goal with what, why, measure, deadline and next step"
+    },
+    {
+     "t": "Circle goals: one objective, three key results",
+     "p": "Circle goal sheet"
+    },
+    {
+     "t": "MIT-5 and a protected time block",
+     "p": "Five days of planned blocks"
+    },
+    {
+     "t": "Choosing what to stop",
+     "p": "Three things stopped, delayed or delegated"
+    },
+    {
+     "t": "Activity, output, outcome",
+     "p": "One honest measure for each"
+    },
+    {
+     "t": "AI University 2: planning and notes with AI",
+     "p": "Weekly plan improved with AI"
+    },
+    {
+     "t": "Review 5",
+     "p": "Scoreboard plus one correction"
+    },
+    {
+     "t": "Micro-niche: my experience, their problem",
+     "p": "One niche sentence"
+    },
+    {
+     "t": "Ideal customer profile",
+     "p": "One-page profile"
+    },
+    {
+     "t": "Customer interviews: ask, don't sell",
+     "p": "Five interview questions"
+    },
+    {
+     "t": "Field day: talk to customers",
+     "p": "Notes from two conversations"
+    },
+    {
+     "t": "Pain, desire and today's alternatives",
+     "p": "Three patterns heard, in customers' words"
+    },
+    {
+     "t": "AI University 3: research and summaries",
+     "p": "Interview summary with private details removed"
+    },
+    {
+     "t": "Review 6",
+     "p": "Value proposition in one sentence"
+    },
+    {
+     "t": "Business Model Canvas",
+     "p": "One-page canvas"
+    },
+    {
+     "t": "Revenue: who pays, why, how much, why return",
+     "p": "Revenue list"
+    },
+    {
+     "t": "Fixed and variable costs",
+     "p": "Cost sheet"
+    },
+    {
+     "t": "Pricing and contribution margin",
+     "p": "One price with its reason"
+    },
+    {
+     "t": "Break-even units",
+     "p": "Break-even number worked out"
+    },
+    {
+     "t": "AI University 4: spreadsheets with AI",
+     "p": "3-month projection checked by hand"
+    },
+    {
+     "t": "Review 7",
+     "p": "One-page numbers sheet"
+    },
+    {
+     "t": "Minimum viable offer",
+     "p": "Offer page: who, what, price, limits"
+    },
+    {
+     "t": "Consultative conversation: listen, clarify, suggest",
+     "p": "Two role-plays with feedback"
+    },
+    {
+     "t": "Objections and a respectful no",
+     "p": "Five common objections answered truthfully"
+    },
+    {
+     "t": "Field day: make the offer",
+     "p": "Conversations logged in the CRM"
+    },
+    {
+     "t": "Follow up only with those who showed interest",
+     "p": "Follow-up dates set"
+    },
+    {
+     "t": "AI University 5: messages and content in my own voice",
+     "p": "Three messages, edited by me"
+    },
+    {
+     "t": "GATE 2",
+     "p": "10 conversations in total, offer page, numbers sheet, Month 2 score"
+    },
+    {
+     "t": "What is a system? Process before person",
+     "p": "List of my circle's repeated tasks"
+    },
+    {
+     "t": "Write an SOP a new person can follow",
+     "p": "SOP 1"
+    },
+    {
+     "t": "Map the member or customer journey",
+     "p": "Journey map with delays marked"
+    },
+    {
+     "t": "Quality check: test the SOP on someone else",
+     "p": "SOP 1 corrected; SOP 2"
+    },
+    {
+     "t": "Delegation: outcome, authority, check date",
+     "p": "One task fully handed over"
+    },
+    {
+     "t": "AI University 6: simple automation",
+     "p": "One manual step removed safely"
+    },
+    {
+     "t": "Review 9",
+     "p": "SOPs 1-3 in the shared folder"
+    },
+    {
+     "t": "One brand, one message: Discipline Decides Destiny",
+     "p": "Circle message checked against brand rules"
+    },
+    {
+     "t": "Storytelling: my real journey with evidence",
+     "p": "A 60-second story video"
+    },
+    {
+     "t": "Completion before joinings",
+     "p": "Plan for members falling behind"
+    },
+    {
+     "t": "Referral with gratitude, never pressure",
+     "p": "Two personal invitations"
+    },
+    {
+     "t": "30-day content and community calendar",
+     "p": "April calendar"
+    },
+    {
+     "t": "AI University 7: video, captions and design",
+     "p": "One finished reel or carousel"
+    },
+    {
+     "t": "Review 10",
+     "p": "SOP 4; growth and completion numbers"
+    },
+    {
+     "t": "Revenue, profit, income and net worth are different",
+     "p": "Four definitions with my own examples"
+    },
+    {
+     "t": "My net worth and cash flow",
+     "p": "Private sheet completed"
+    },
+    {
+     "t": "Personal money and business money apart",
+     "p": "Separation plan"
+    },
+    {
+     "t": "Emergency fund, debt and reserve",
+     "p": "One next step with a date"
+    },
+    {
+     "t": "Earn, save, invest, own, build systems",
+     "p": "My next wealth stage and the skill it needs"
+    },
+    {
+     "t": "AI University 8: dashboards",
+     "p": "Circle dashboard"
+    },
+    {
+     "t": "Review 11",
+     "p": "SOP 5; one-year wealth plan (private)"
+    },
+    {
+     "t": "Leadership style: my effect on others",
+     "p": "Feedback from three people"
+    },
+    {
+     "t": "Mentoring: ask, guide, follow up",
+     "p": "One mentoring call with a newer Warrior"
+    },
+    {
+     "t": "Honest feedback and conflict",
+     "p": "One pending conversation completed"
+    },
+    {
+     "t": "Meetings that decide",
+     "p": "20-minute circle meeting with decisions noted"
+    },
+    {
+     "t": "Succession: train my deputy",
+     "p": "Deputy runs the circle for a day"
+    },
+    {
+     "t": "AI University 9: showcase",
+     "p": "Demo of one AI-supported system"
+    },
+    {
+     "t": "GATE 3",
+     "p": "7-day independent run report and 5 SOPs"
+    },
+    {
+     "t": "Evidence portfolio: before and after",
+     "p": "Portfolio with all three gates"
+    },
+    {
+     "t": "My Q2 plan: Value to Business",
+     "p": "One-page April-June plan"
+    },
+    {
+     "t": "Graduation and committee oath",
+     "p": "Certificate; entry to the 270 Days GROWTH stage"
+    }
+   ]
+  }
+ ]
+}
