@@ -71,8 +71,8 @@
    ],
    "a": [
     {
-     "te": "ప్రతి రోజు Zoom లో రెండు sessions:\n• ఉదయం 4:00 – Brahma Muhurtham Meditation\n• రాత్రి 8:00 – Live Session\nJan 2027 నుంచి 5:00–6:00 AM BMVS Core 100 కూడా ఉంటుంది.\n👉 ఈ రాత్రి 8:00 session లో join అవ్వండి.",
-     "en": "Two sessions on Zoom every day:\n• 4:00 AM – Brahma Muhurtham Meditation\n• 8:00 PM – Live Session\nFrom Jan 2027 there is also BMVS Core 100, 5:00–6:00 AM.\n👉 Join tonight’s 8:00 PM session."
+     "te": "ప్రతి రోజు Zoom లో రెండు sessions:\n• ఉదయం 4:00 – Brahma Muhurtham Meditation\n• రాత్రి 8:00 – Live Session\nJan 2027 నుంచి 5:00–5:45 AM BMVS Core 100 కూడా ఉంటుంది.\n👉 ఈ రాత్రి 8:00 session లో join అవ్వండి.",
+     "en": "Two sessions on Zoom every day:\n• 4:00 AM – Brahma Muhurtham Meditation\n• 8:00 PM – Live Session\nFrom Jan 2027 there is also BMVS Core 100, 5:00–5:45 AM.\n👉 Join tonight’s 8:00 PM session."
     }
    ],
    "b": [
@@ -163,18 +163,19 @@
     "challenge topic",
     "టాపిక్స్",
     "టాపిక్",
-    "సిలబస్"
+    "సిలబస్",
+    "curriculum"
    ],
    "a": [
     {
-     "te": "30 Days Challenge (2–31 Jan) topics:\n• Day 1–6 Know Yourself: NLP, MIT-5, బాధ్యత, విలువలు, Life Wheel, Warrior Identity\n• Day 7–12 Rewire Your Thinking: beliefs, identity, emotions, focus, decisions\n• Day 13–17 Inner World: meditation, gratitude, Panchakosha, forgiveness, visualization\n• Day 18–24 Design Your Future: vision, goals, time, wealth, business\n• Day 25–30 Become Consistent: discipline, habits, resilience, family, leadership, 90-Day Blueprint\n👉 31 Jan కల్లా సాధించే ఒక్క లక్ష్యం ఈ రోజు రాసుకోండి.",
-     "en": "30 Days Challenge (2–31 Jan) topics:\n• Days 1–6 Know Yourself: NLP, MIT-5, responsibility, values, Life Wheel, Warrior Identity\n• Days 7–12 Rewire Your Thinking: beliefs, identity, emotions, focus, decisions\n• Days 13–17 Inner World: meditation, gratitude, Panchakosha, forgiveness, visualization\n• Days 18–24 Design Your Future: vision, goals, time, wealth, business\n• Days 25–30 Become Consistent: discipline, habits, resilience, family, leadership, 90-Day Blueprint\n👉 Write down today the one goal you want by 31 Jan."
+     "te": "30 Days Challenge (2–31 Jan) topics:\n• Day 1–7 Know Yourself: బాధ్యత, విలువలు, Life Wheel, Purpose, Warrior Identity, Money 1\n• Day 8–12 Rewire Your Thinking: beliefs, inner dialogue, emotions, focus, decisions\n• Day 13–17 Inner World: meditation, business value, Five Koshas, gratitude, review\n• Day 18–22 Design Your Future: vision, SMART goals, WOOP, my numbers, time\n• Day 23–30 Become Consistent: habits, resilience, family, leadership, first offer, graduation\n👉 Learn → Curriculum లో ప్రతి రోజు Task, Proof చూడండి.",
+     "en": "30 Days Challenge (2–31 Jan) topics:\n• Days 1–7 Know Yourself: responsibility, values, Life Wheel, purpose, Warrior Identity, Money 1\n• Days 8–12 Rewire Your Thinking: beliefs, inner dialogue, emotions, focus, decisions\n• Days 13–17 Inner World: meditation, business value, Five Koshas, gratitude, review\n• Days 18–22 Design Your Future: vision, SMART goals, WOOP, my numbers, time\n• Days 23–30 Become Consistent: habits, resilience, family, leadership, first offer, graduation\n👉 See each day's Task and Proof in Learn → Curriculum."
     }
    ],
    "b": [
     {
-     "go": "lib",
-     "label": "Open Chapters"
+     "go": "cur",
+     "label": "Open Curriculum"
     }
    ]
   },
@@ -223,11 +224,15 @@
    ],
    "a": [
     {
-     "te": "90 Days Challenge 10 Nov 2026 న మొదలైంది (41 Days నుంచే కొనసాగింపు). 41 Days పూర్తి చేసినవాళ్లు BMVS Core Committee లో Day 41 నుంచి Day 90 వరకు కొనసాగుతారు.",
-     "en": "The 90 Days Challenge started on 10 Nov 2026 and continues the 41 Days Challenge. Those who completed the 41 Days continue from Day 41 to Day 90 in the BMVS Core Committee."
+     "te": "BMVS Core Committee 90 Days: 1 Jan – 31 Mar 2027, ఉదయం 5:00–5:45, Zoom.\n• జనవరి: Vision 2027 Foundation (Gate 1, Day 31)\n• ఫిబ్రవరి: Goals & Execution (Gate 2, Day 59)\n• మార్చి: Discipline & Performance (Gate 3, Day 87)\n41 Days పూర్తి చేసినవాళ్లు Day 1 నుంచి; January 30 Days లో 75% హాజరు + 75% మార్కులు సాధించినవాళ్లు Day 32 (1 Feb) నుంచి చేరతారు.",
+     "en": "BMVS Core Committee 90 Days: 1 Jan – 31 Mar 2027, 5:00–5:45 AM on Zoom.\n• January: Vision 2027 Foundation (Gate 1, Day 31)\n• February: Goals & Execution (Gate 2, Day 59)\n• March: Discipline & Performance (Gate 3, Day 87)\n41 Days graduates start on Day 1. January 30 Days graduates with 75% attendance and 75% score join on Day 32 (1 Feb)."
     }
    ],
    "b": [
+    {
+     "go": "cur",
+     "label": "Open Curriculum"
+    },
     {
      "go": "core",
      "label": "Open Core Committee"
@@ -703,7 +708,6 @@
     "slides",
     "slide",
     "pdf",
-    "curriculum",
     "అధ్యాయం",
     "స్లైడ్స్",
     "పాఠాలు"
@@ -966,8 +970,8 @@
    ],
    "a": [
     {
-     "te": "BMVS Core 100: Jan 2027 నుంచి ఉదయం 5:00–6:00, రాత్రి 9:00–9:30 Reflection. ప్రస్తుత 41 Days Warriors చేరతారు; తర్వాతి batches నుంచి 75% హాజరు + 75% మార్కులు సాధించిన వాళ్లు.",
-     "en": "BMVS Core 100: from Jan 2027, 5:00–6:00 AM, with Reflection 9:00–9:30 PM. Current 41 Days Warriors join; from later batches, those with 75% attendance and 75% score."
+     "te": "BMVS Core 100: Jan 2027 నుంచి ఉదయం 5:00–5:45, రాత్రి 9:00–9:30 Reflection. ప్రస్తుత 41 Days Warriors చేరతారు; తర్వాతి batches నుంచి 75% హాజరు + 75% మార్కులు సాధించిన వాళ్లు.",
+     "en": "BMVS Core 100: from Jan 2027, 5:00–5:45 AM, with Reflection 9:00–9:30 PM. Current 41 Days Warriors join; from later batches, those with 75% attendance and 75% score."
     }
    ],
    "b": [
@@ -1082,8 +1086,8 @@
    ],
    "a": [
     {
-     "te": "BMVS Automation Workshop: 7 రోజులు, Zoom లో, ఉదయం 5:00–6:00, 1 Jan 2027 నుంచి, ప్రతి వారం కొత్త batch. Coding అవసరం లేదు, free tools.\nFee ₹1,999; Warriors, Core Committee కి ₹999. చేరడానికి WhatsApp లో అడగండి.\n7 రోజులు: Automation mindset, WhatsApp Business, Google Forms + Sheets CRM, Razorpay payment pages, Apps Script, AI content, పూర్తి pipeline.",
-     "en": "BMVS Automation Workshop: 7 days on Zoom, 5:00–6:00 AM, from 1 Jan 2027, with a new batch every week. No coding, free tools.\nFee ₹1,999; ₹999 for Warriors and Core Committee. Ask on WhatsApp to join.\nThe 7 days: automation mindset, WhatsApp Business, Google Forms + Sheets CRM, Razorpay payment pages, Apps Script, AI content, the full pipeline."
+     "te": "BMVS Automation Workshop: 7 రోజులు, Zoom లో. 16 Jan 2027 తర్వాత మొదలవుతుంది; తేదీ, సమయం త్వరలో చెబుతాం. Coding అవసరం లేదు, free tools.\nFee ₹1,999; Warriors, Core Committee కి ₹999. చేరడానికి WhatsApp లో అడగండి.\n7 రోజులు: Automation mindset, WhatsApp Business, Google Forms + Sheets CRM, Razorpay payment pages, Apps Script, AI content, పూర్తి pipeline.",
+     "en": "BMVS Automation Workshop: 7 days on Zoom. It starts after 16 Jan 2027; the date and time will be announced. No coding, free tools.\nFee ₹1,999; ₹999 for Warriors and Core Committee. Ask on WhatsApp to join.\nThe 7 days: automation mindset, WhatsApp Business, Google Forms + Sheets CRM, Razorpay payment pages, Apps Script, AI content, the full pipeline."
     }
    ],
    "b": [
