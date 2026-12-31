@@ -385,10 +385,38 @@ function vGrid(){if(!W.name)return vMe(true);const cur=dayNo(W.start),s=stats(W)
   return`<tr><td class="h" style="background:var(--${h[0].toLowerCase()})">${i+1}. ${esc(h[1])}</td>${c}<td>${t}</td><td>${o?Math.round(t/o*100):0}%</td></tr>`}).join('');
  let ds='';for(let n=A;n<=N;n++){const x=W.d?.[n];ds+=`<td class="${sp(n)}">${x&&!x.na&&n<=cur?x.h.reduce((a,b)=>a+(b?1:0),0):''}</td>`}
  return`<div class="card"><h2 class="m" style="margin:0 0 4px;font-size:20px">BMVS Habit Grid</h2><p class="mut" style="margin:0 0 10px">Blue = done · striped = not applicable · last 30 BMVS days are shown. Scroll sideways on a phone.</p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px"><select id="hrepP" aria-label="Report period" style="max-width:170px"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="all">All my days</option></select><button class="btn" id="hrep">📄 Generate Report</button></div>
  <div class="gridw"><table class="g"><thead><tr><th></th>${lvr}<th colspan="2" class="L">Totals</th></tr><tr><th style="text-align:left;padding:0 8px">Habit</th>${hd}<th>Done</th><th>%</th></tr></thead><tbody>${rows}<tr><td class="h"><b>Daily score</b></td>${ds}<td><b>${s.score}</b></td><td><b>${s.pct}%</b></td></tr></tbody></table></div></div>
  <div class="card"><h3 class="m" style="margin-top:0">PROGRESS SUMMARY</h3>${[['MOS completion',s.mos],['DOS completion',s.dos],['NOS completion',s.nos],['Overall completion',s.pct],['MIT-5 completion',s.mit],['Meditation consistency',s.med]].map(([a,b])=>`<div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between"><span>${a}</span><b>${b}%</b></div><div class="bar"><i style="width:${b}%"></i></div></div>`).join('')}
  <p class="mut">Completion % = completed habits ÷ applicable habit opportunities × 100. Days marked not applicable are left out.</p></div>`}
 
+/* 31 Dec (Pavan "habit grid report generate Button pettu"): the member's own habit tracker report as an image (share / download). Uses only this member's own data already in the app. */
+function hRepData(p){const cur=dayNo(W.start),j=W.j||1,N=cur,A=p==='all'?j:Math.max(j,N-(+p)+1);let na=0,act=0,mitD=0,mitO=0,med=0,best=0,run=0;const g={MOS:[0,0],DOS:[0,0],NOS:[0,0]};
+ const hb=H.map((h,i)=>{let t=0,o=0;for(let n=A;n<=N;n++){const x=W.d?.[n];if(x?.na||!hOk(i,n))continue;o++;if(x?.h?.[i])t++}g[h[0]][0]+=t;g[h[0]][1]+=o;return{n:i+1,name:h[1],grp:h[0],t,o,p:o?Math.round(t/o*100):0}});
+ for(let n=A;n<=N;n++){const x=W.d?.[n];if(x?.na){na++;continue}const sc=(x?.h||[]).reduce((a,b)=>a+(b?1:0),0);if(sc>0){act++;run++;best=Math.max(best,run)}else run=0;
+  const m=(x?.mit||[]).filter(t=>t&&t.t);mitO+=5;mitD+=m.filter(t=>t.d).length;med+=+(x?.med)||0}
+ const T=hb.reduce((a,b)=>a+b.t,0),O=hb.reduce((a,b)=>a+b.o,0),pc=a=>a[1]?Math.round(a[0]/a[1]*100):0;
+ return{A,N,days:N-A+1,na,act,best,T,O,pct:O?Math.round(T/O*100):0,mos:pc(g.MOS),dos:pc(g.DOS),nos:pc(g.NOS),mitD,mitO,med,hb}}
+async function hRep(){const b=$('#hrep');if(!b||!W||!W.name)return;const t0=b.textContent;b.disabled=true;b.textContent='Preparing…';
+ try{const p=($('#hrepP')||{}).value||'30',r=hRepData(p),c=document.createElement('canvas'),Wd=1080,rowH=54,Hh=760+r.hb.length*rowH+190;c.width=Wd;c.height=Hh;const g=c.getContext('2d');
+  const gr=g.createLinearGradient(0,0,0,Hh);gr.addColorStop(0,BC('blue-deep'));gr.addColorStop(1,BC('royal-blue'));g.fillStyle=gr;g.fillRect(0,0,Wd,Hh);
+  g.strokeStyle=BC('gold');g.lineWidth=6;g.strokeRect(24,24,Wd-48,Hh-48);g.textAlign='center';
+  const T=(s,y,sz,col,w,wt)=>{g.font=(wt||'700')+' '+sz+'px Poppins, "Noto Sans Telugu", sans-serif';let z=sz;while(w&&g.measureText(s).width>w&&z>14){z-=2;g.font=(wt||'700')+' '+z+'px Poppins, "Noto Sans Telugu", sans-serif'}g.fillStyle=col;g.fillText(s,g.textAlign==='center'?Wd/2:g._x||80,y)};
+  T('BMVS™ · HABIT TRACKER REPORT',100,40,BC('gold'),900,'800');T(W.name,170,54,'#fff',900,'800');
+  T(`BMVS Day ${r.A} – ${r.N} · ${dateOf(W.start,r.A)} to ${dateOf(W.start,r.N)} · ${r.days} days`,225,28,'#dfe6f5',940,'600');
+  const box=(x,y,big,lab)=>{g.fillStyle='rgba(255,255,255,.08)';g.fillRect(x,y,225,150);g.strokeStyle='rgba(212,175,55,.6)';g.lineWidth=2;g.strokeRect(x,y,225,150);g.textAlign='center';g.font='800 50px Poppins, sans-serif';g.fillStyle=BC('gold');g.fillText(big,x+112,y+75);g.font='600 22px Poppins, sans-serif';g.fillStyle='#fff';g.fillText(lab,x+112,y+118)};
+  box(70,270,r.pct+'%','Overall completion');box(305,270,r.T+'/'+r.O,'Habits done');box(540,270,String(r.med),'Meditation min');box(775,270,r.mitD+'/'+r.mitO,'MIT-5 tasks done');
+  g.textAlign='left';const bar=(x,y,w,pc,lab,right)=>{g.font='600 24px Poppins, "Noto Sans Telugu", sans-serif';g.fillStyle='#fff';let s=lab;while(g.measureText(s).width>w-90&&s.length>4)s=s.slice(0,-2);if(s!==lab)s+='…';g.fillText(s,x,y);g.textAlign='right';g.fillStyle=BC('gold');g.font='800 24px Poppins, sans-serif';g.fillText(right,x+w,y);g.textAlign='left';g.fillStyle='rgba(255,255,255,.15)';g.fillRect(x,y+10,w,12);g.fillStyle=BC('gold');g.fillRect(x,y+10,Math.round(w*Math.min(100,pc)/100),12)};
+  bar(70,480,280,r.mos,'MOS (Morning)',r.mos+'%');bar(400,480,280,r.dos,'DOS (Day)',r.dos+'%');bar(730,480,280,r.nos,'NOS (Night)',r.nos+'%');
+  g.font='600 24px Poppins, sans-serif';g.fillStyle='#dfe6f5';g.fillText(`Active days: ${r.act} · Best streak: ${r.best} days · Not applicable: ${r.na}`,70,560);
+  g.font='800 30px Poppins, sans-serif';g.fillStyle=BC('gold');g.fillText('Habit by habit',70,640);
+  r.hb.forEach((h,k)=>bar(70,700+k*rowH,940,h.p,`${h.n}. ${h.name}`,`${h.t}/${h.o} · ${h.p}%`));
+  const fy=700+r.hb.length*rowH+60;g.textAlign='center';g.font='700 26px Poppins, sans-serif';g.fillStyle='#fff';g.fillText('Completion % = habits done ÷ applicable habit days × 100',Wd/2,fy);
+  g.font='800 34px Poppins, sans-serif';g.fillStyle=BC('gold');g.fillText('Discipline Decides Destiny',Wd/2,fy+60);g.font='600 24px Poppins, sans-serif';g.fillStyle='#fff';g.fillText('Win the Morning, Win the Life · www.bmvsacademy.com',Wd/2,fy+100);
+  const blob=await new Promise(res=>c.toBlob(res,'image/png'));
+  const txt=`📊 My BMVS Habit Tracker Report (BMVS Day ${r.A} – ${r.N})\nOverall completion: ${r.pct}% · Habits done: ${r.T}/${r.O}\nMOS ${r.mos}% · DOS ${r.dos}% · NOS ${r.nos}%\nMeditation: ${r.med} min · MIT-5 tasks done: ${r.mitD}/${r.mitO}\nBest streak: ${r.best} days\n\nDiscipline Decides Destiny · Win the Morning, Win the Life`;
+  await saveBlob(blob,'BMVS-Habit-Report-'+(W.name||'Warrior').replace(/[^A-Za-z0-9]+/g,'-')+'-Day'+r.A+'-'+r.N+'.png',txt)}catch(x){alert('Report could not be made. Try again.')}finally{b.disabled=false;b.textContent=t0}}
+document.addEventListener('click',e=>{if(e.target&&e.target.id==='hrep')hRep()});
 function vRev(){if(!W.name)return vMe(true);const cur=dayNo(W.start);
  return banner()+Object.keys(MS).map(k=>{const n=+k,open=cur>=n,a=W.rv?.[n]||[];return`<div class="card rv"><h3 class="m">DAY ${n} – ${MS[n]}</h3><div class="mut" style="margin-bottom:8px">Level ${lvOf(n).n} · ${open?'Open':'Opens on '+esc(dateOf(W.start,n))}</div>${RQ[n].map((q,i)=>`<label class="f">${q}<textarea rows="2" data-rv="${n}:${i}" ${open?'':'disabled'}>${esc(a[i]||'')}</textarea></label>`).join('')}</div>`}).join('')}
 
