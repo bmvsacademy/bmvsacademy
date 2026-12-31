@@ -1158,13 +1158,13 @@ setInterval(mzTick,1000);
 const CD=[
  ['🎤','Speakers Week Day 1','Mon 21 Dec · 8:00 PM Zoom','2026-12-21T20:00:00+05:30'],
  ['🔥','30 Days Challenge Day 1','Sat 2 Jan 2027 · 8:00 PM Zoom','2027-01-02T20:00:00+05:30'],
- ['🎓','30 Days Challenge Graduation','Day 30 Offline · Sun 31 Jan 2027','2027-01-31T00:00:00+05:30']];/* 22 Dec: Pavan - 41 Days continues as 90 Days (Day 1 = 10 Nov 2026) */
+ ['🎓','30 Days Challenge Graduation','Day 30 Offline · Sun 31 Jan 2027','2027-01-31T00:00:00+05:30']];/* 31 Dec: Pavan - the 41 -> 90 Days continuation is cancelled; 90 Days starts fresh on 1 Jan 2027 */
 const istDay=ms=>Math.floor((ms+19800000)/864e5);
 const CDWD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],CDMO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function cdBox(c,now){const [ic,nm,sub,at]=c,t=Date.parse(at),dl=istDay(t)-istDay(now),d=new Date(t+19800000);
  const dt=`${CDWD[d.getUTCDay()]} ${d.getUTCDate()} ${CDMO[d.getUTCMonth()]}`,left=dl<=0?'Today!':dl===1?'1 day':`${dl} days`;
  return`<div class="cdl" title="${nm} · ${sub}"><span class="cdnm">${ic} ${nm}</span><span class="cddt">${dt}</span><b>${left}</b></div>`}
-const C90=Math.max(1,Math.min(90,Math.floor((Date.now()-Date.parse('2026-11-10T00:00:00+05:30'))/864e5)+1));const CDT=[['🎓 Core Committee 90 Days Graduation','2027-03-31T05:00:00+05:30',1],['💎 ₹999 Founding offer · ends 8 Jan 2027','2027-01-08T23:59:59+05:30',1]];let CDH='';
+const CDT=[['🎓 Core Committee 90 Days Graduation','2027-03-31T05:00:00+05:30',1],['💎 ₹999 Founding offer · ends 8 Jan 2027','2027-01-08T23:59:59+05:30',1]];let CDH='';
 const p2=n=>String(n).padStart(2,'0');
 function cdTimers(e,now){const l=e.querySelector('.cdlist');if(!l)return;let m=l.querySelector('.cdm');
  if(!m){m=document.createElement('div');m.className='cdm';m.innerHTML=CDT.map(([n],i)=>`<div class="cdt${i?' sf':''}" data-i="${i}"><span>${n}</span><b></b></div>`).join('');l.appendChild(m)}
