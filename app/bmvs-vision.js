@@ -10,6 +10,7 @@
   var FONT = 'Montserrat, "Noto Sans Telugu", sans-serif';
   var EXAMPLE = 'assets/vision-example.jpg?v=2';
   var MIRROR_PDF = 'assets/bmvs-mirror-exercise-30-days.pdf';
+  var MIRROR_JPG = 'assets/bmvs-mirror-exercise-30-days.jpg'; /* 31 Dec 2026: Pavan's corrected 30 Days poster (English + Telugu) */
   var HINTS = ['e.g. My own house', 'e.g. My business income doubled', 'e.g. A healthy body', 'e.g. My first book', '', '', '', ''];
   var PICS = [['star', '⭐ Goal'], ['home', '🏠 Home'], ['car', '🚗 Car'], ['bike', '🏍 Bike'], ['business', '🏢 Business'], ['money', '💰 Money'],
     ['free', '🔓 Debt-free'], ['family', '❤️ Family'], ['health', '💪 Health'], ['study', '🎓 Study'], ['book', '📘 Book'], ['travel', '✈️ Travel'],
@@ -369,7 +370,7 @@
     });
   }
   function tab(name) {
-    ['gen', 'ex'].forEach(function (t) {
+    ['gen', 'ex', 'mir'].forEach(function (t) {
       el('bvsT_' + t).setAttribute('aria-selected', t === name ? 'true' : 'false');
       el('bvsPane_' + t).hidden = t !== name;
     });
@@ -387,14 +388,14 @@
       '<button type="button" class="rm" id="bvsR' + i + '" hidden>Remove photo</button></div>';
   }
   function close() { if (box) { box.remove(); box = null; document.body.style.overflow = ''; } }
-  function open() {
-    if (box) return;
+  function open(first) {
+    if (box) { if (first === 'mir') tab('mir'); return; }
     S = load();
     if (!document.getElementById('bvsCss')) { var st = document.createElement('style'); st.id = 'bvsCss'; st.textContent = CSS; document.head.appendChild(st); }
     box = document.createElement('div'); box.id = 'bvs'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'My Vision Board');
     var rows = ''; for (var i = 0; i < MAX; i++) rows += row(i);
     box.innerHTML = '<div class="in"><div class="hd"><h2>🎯 My Vision Board · My 8 Gratitudes · Daily Mirror Exercise</h2><button type="button" id="bvsX">Close</button></div>' +
-      '<div class="tabs" role="tablist"><button type="button" role="tab" id="bvsT_gen">✨ Generate</button><button type="button" role="tab" id="bvsT_ex">🖼 Example &amp; Mirror poster</button></div>' +
+      '<div class="tabs" role="tablist"><button type="button" role="tab" id="bvsT_gen">✨ Generate</button><button type="button" role="tab" id="bvsT_ex">🖼 Example &amp; Mirror poster</button><button type="button" role="tab" id="bvsT_mir">🪞 Mirror Exercise</button></div>' +
       '<div id="bvsPane_gen" role="tabpanel">' +
       '<div class="tip"><b>How to make your board</b><ol>' +
       '<li>Add your photo and name.</li>' +
@@ -416,7 +417,11 @@
       '<div class="tip">🖨 Take a colour print · Laminate it · Stick it on your mirror<br>🪞 Practise 2 times a day: just after waking up and just before bed</div>' +
       '<div class="ex"><span class="tag">EXAMPLE</span> Pavan Chary garu’s Vision Board. Tap the picture to enlarge.<img id="bvsEx" src="' + EXAMPLE + '" alt="Example Vision Board of Pavan Chary with 8 gratitudes" loading="lazy"></div>' +
       '<div class="ex"><b>🪞 Daily Mirror Exercise · 10 affirmations</b><p class="note">The same for everyone. 30 Days Challenge.</p>' +
-      '<div class="row"><a class="btnx" href="' + MIRROR_PDF + '" download="BMVS-Mirror-Exercise-30-Days.pdf" target="_blank" rel="noopener">⬇ Download poster (PDF, A4)</a></div></div></div></div>';
+      '<div class="row"><a class="btnx" href="' + MIRROR_PDF + '" download="BMVS-Mirror-Exercise-30-Days.pdf" target="_blank" rel="noopener">⬇ Download poster (PDF, A4)</a></div></div></div>' +
+      '<div id="bvsPane_mir" role="tabpanel" hidden>' +
+      '<div class="tip"><b>📝 Note:</b> Every day, practise your <b>My 8 Gratitudes</b> and your <b>Vision Board</b> in front of the mirror: just after waking up and just before bed. Look into your own eyes and read each line aloud.</div>' +
+      '<div class="ex"><b>🪞 Mirror Exercise · 30 Days Challenge · 10 affirmations</b><p class="note">Tap the picture to enlarge.</p><img id="bvsMir" src="' + MIRROR_JPG + '" alt="BMVS Mirror Exercise poster, 30 Days Challenge, 10 affirmations" loading="lazy">' +
+      '<div class="row"><a class="btnx" href="' + MIRROR_JPG + '" download="BMVS-Mirror-Exercise-30-Days.jpg" target="_blank" rel="noopener">⬇ Download poster (image)</a></div></div></div></div>';
     document.body.appendChild(box); document.body.style.overflow = 'hidden';
     el('bvsName').value = S.name;
     for (var j = 0; j < MAX; j++) { el('bvsG' + j).value = S.goals[j]; el('bvsP' + j).value = S.pics[j] || 'star'; if (!el('bvsP' + j).value) el('bvsP' + j).value = 'star'; el('bvsD' + j).value = S.dates[j]; }
@@ -436,13 +441,13 @@
     });
     box.addEventListener('click', function (e) {
       var hit = e.target.closest ? e.target.closest('button,img') : e.target, id = hit ? hit.id : '';
-      var r = /^bvsR(\d)$/.exec(id), k = /^bvsK(\d)$/.exec(id), t = /^bvsT_(gen|ex)$/.exec(id);
+      var r = /^bvsR(\d)$/.exec(id), k = /^bvsK(\d)$/.exec(id), t = /^bvsT_(gen|ex|mir)$/.exec(id);
       if (r) dropTile(+r[1]);
       else if (k) copyPrompt(+k[1]);
       else if (t) tab(t[1]);
-      else if (id === 'bvsX') close(); else if (id === 'bvsSave') doSave(); else if (id === 'bvsShare') doShare(); else if (id === 'bvsEx') hit.classList.toggle('big');
+      else if (id === 'bvsX') close(); else if (id === 'bvsSave') doSave(); else if (id === 'bvsShare') doShare(); else if (id === 'bvsEx' || id === 'bvsMir') hit.classList.toggle('big');
     });
-    tab('gen');
+    tab(first === 'mir' ? 'mir' : 'gen');
     draw(el('bvsC'));
     loadImgs();
     Promise.all([fonts(), logo ? logo : img('assets/bmvs-logo.png')]).then(function (r) { logo = r[1]; if (box) draw(el('bvsC')); });
@@ -452,9 +457,9 @@
   function card() {
     return '<div class="card" id="visionCard" style="border:2px solid var(--bmvs-gold)"><b class="m" style="font-size:17px">🎯 My Vision Board · My 8 Gratitudes</b>' +
       '<div class="mut" style="font-size:13px;margin:4px 0 8px">Daily Mirror Exercise: practise just after waking up and just before bed. Add your photo and 8 gratitudes with a photo for each, print it and stick it on your mirror.</div>' +
-      '<button type="button" class="btn" data-vision="1">Make my board</button></div>';
+      '<button type="button" class="btn" data-vision="1">Make my board</button> <button type="button" class="btn" data-vision="mir">🪞 Mirror Exercise</button></div>';
   }
-  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-vision]')) open(); });
+  document.addEventListener('click', function (e) { var v = e.target.closest && e.target.closest('[data-vision]'); if (v) open(v.getAttribute('data-vision')); });
 
   window.bmvsVision = { open: open, close: close, card: card };
 })();
