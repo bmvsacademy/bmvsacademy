@@ -8,7 +8,7 @@
   'use strict';
   var W = 1080, H = 1920, MAX = 8, GOAL_LEN = 200, /* 1 Jan 2027: was 90, long Telugu gratitudes were cut mid-word */ NAME_LEN = 40;
   var FONT = 'Montserrat, "Noto Sans Telugu", sans-serif';
-  var EXAMPLE = 'assets/vision-example.jpg?v=2';
+  var EXAMPLE = 'assets/vision-example-private.jpg'; /* 1 Jan 2027: Pavan "okari vision board okari kanpinchakudadhu masked undali" - the 8 gratitudes are masked */
   var MIRROR_PDF = 'assets/bmvs-mirror-exercise-30-days.pdf';
   var MIRROR_JPG = 'assets/bmvs-mirror-exercise-30-days.jpg'; /* 31 Dec 2026: Pavan's corrected 30 Days poster (English + Telugu) */
   var HINTS = ['e.g. My own house', 'e.g. My business income doubled', 'e.g. A healthy body', 'e.g. My first book', '', '', '', ''];
@@ -429,7 +429,7 @@
       '<canvas id="bvsC" aria-label="Preview of your vision board"></canvas><img class="out" id="bvsOut" alt="Your Vision Board" hidden></div>' +
       '<div id="bvsPane_ex" role="tabpanel" hidden>' +
       '<div class="tip">🖨 Take a colour print · Laminate it · Stick it on your mirror<br>🪞 Practise 2 times a day: just after waking up and just before bed</div>' +
-      '<div class="ex"><span class="tag">EXAMPLE</span> Pavan Chary garu’s Vision Board. Tap the picture to enlarge.<img id="bvsEx" src="' + EXAMPLE + '" alt="Example Vision Board of Pavan Chary with 8 gratitudes" loading="lazy"></div>' +
+      '<div class="ex"><span class="tag">EXAMPLE</span> How a finished board looks. The gratitudes are hidden: every member’s board is private and stays only on their own phone. Tap the picture to enlarge.<img id="bvsEx" src="' + EXAMPLE + '" alt="Example Vision Board layout with the gratitudes hidden" loading="lazy"></div>' +
       '<div class="ex"><b>🪞 Daily Mirror Exercise · 10 affirmations</b><p class="note">The same for everyone. 30 Days Challenge.</p>' +
       '<div class="row"><a class="btnx" href="' + MIRROR_PDF + '" download="BMVS-Mirror-Exercise-30-Days.pdf" target="_blank" rel="noopener">⬇ Download poster (PDF, A4)</a></div></div></div>' +
       '<div id="bvsPane_mir" role="tabpanel" hidden>' +
