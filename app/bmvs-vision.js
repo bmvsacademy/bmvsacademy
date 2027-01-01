@@ -6,7 +6,7 @@
    Pavan's own board is shown as the Example, and the Mirror Exercise poster (same for everyone) is a download. */
 (function () {
   'use strict';
-  var W = 1080, H = 1920, MAX = 8, GOAL_LEN = 90, NAME_LEN = 40;
+  var W = 1080, H = 1920, MAX = 8, GOAL_LEN = 200, /* 1 Jan 2027: was 90, long Telugu gratitudes were cut mid-word */ NAME_LEN = 40;
   var FONT = 'Montserrat, "Noto Sans Telugu", sans-serif';
   var EXAMPLE = 'assets/vision-example.jpg?v=2';
   var MIRROR_PDF = 'assets/bmvs-mirror-exercise-30-days.pdf';
@@ -109,7 +109,9 @@
       lines = wrap(g, text, maxW);
       if (lines.length * size * 1.22 <= maxH) return { size: size, lines: lines };
     }
-    return { size: low, lines: lines.slice(0, Math.max(1, Math.floor(maxH / (low * 1.22)))) };
+    /* never drop words: keep shrinking the text until the whole gratitude fits */
+    for (size = low - 1; size >= 12; size -= 1) { g.font = '600 ' + size + 'px ' + FONT; lines = wrap(g, text, maxW); if (lines.length * size * 1.22 <= maxH) return { size: size, lines: lines }; }
+    g.font = '600 12px ' + FONT; return { size: 12, lines: wrap(g, text, maxW) };
   }
   function txt(g, t, x, y, size, weight, colour, max) {
     g.fillStyle = colour;
