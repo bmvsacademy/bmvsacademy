@@ -33,7 +33,7 @@
   function load() {
     var o = {};
     try { o = JSON.parse(localStorage.getItem(ctxKey()) || '{}') || {}; } catch (_) { }
-    return { name: String(o.name || ctxName()).slice(0, NAME_LEN), goals: eight(o.goals, GOAL_LEN), pics: eight(o.pics, 12), dates: eight(o.dates, 10), photo: null, imgs: [null, null, null, null, null, null, null, null], zoom: 1, shift: 0.2 };
+    return { name: String(o.name || ctxName()).slice(0, NAME_LEN), goals: eight(o.goals, GOAL_LEN), pics: eight(o.pics, 12), dates: eight(o.dates, 10), photo: null, imgs: [null, null, null, null, null, null, null, null], zoom: +o.zoom || 1, shift: (o.shift === 0 || +o.shift) ? +o.shift : 0.2 };
   }
   /* small square copies of the gratitude photos, kept on this phone only */
   function picsKey() { return ctxKey().replace('bmvsVision:', 'bmvsVisionPics:'); }
@@ -58,7 +58,19 @@
     c.getContext('2d').drawImage(bm, (bm.width - m) / 2, (bm.height - m) * (bm.height > bm.width ? 0.25 : 0.5), m, m, 0, 0, 480, 480);
     return c;
   }
-  function keep() { try { localStorage.setItem(ctxKey(), JSON.stringify({ name: S.name, goals: S.goals, pics: S.pics, dates: S.dates })); } catch (_) { } }
+  function keep() { try { localStorage.setItem(ctxKey(), JSON.stringify({ name: S.name, goals: S.goals, pics: S.pics, dates: S.dates, zoom: S.zoom, shift: S.shift })); } catch (_) { } }
+  /* 1 Jan 2027: Pavan "edit vision board button pettu" - the main photo is kept too (this phone only), so a saved board reopens whole for editing */
+  function photoKey() { return ctxKey().replace('bmvsVision:', 'bmvsVisionPhoto:'); }
+  function keepPhoto(c) {
+    try { var k = Math.min(1, 900 / Math.max(c.width, c.height)), d = document.createElement('canvas'); d.width = Math.round(c.width * k); d.height = Math.round(c.height * k); d.getContext('2d').drawImage(c, 0, 0, d.width, d.height); localStorage.setItem(photoKey(), d.toDataURL('image/jpeg', 0.85)); } catch (_) { }
+  }
+  function loadPhoto() {
+    var state = S, src = ''; try { src = localStorage.getItem(photoKey()) || ''; } catch (_) { }
+    if (src) img(src).then(function (p) { if (!p || S !== state || !box || S.photo) return; setPhoto(p, true); });
+  }
+  function hasBoard() {
+    try { var o = JSON.parse(localStorage.getItem(ctxKey()) || '{}') || {}; return (o.goals || []).some(function (g) { return String(g || '').trim(); }) || !!localStorage.getItem(photoKey()); } catch (_) { return false; }
+  }
 
   /* ---------- drawing ---------- */
   function img(src) { return new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = src; }); }
@@ -273,12 +285,12 @@
     clearTimeout(timer);
     timer = setTimeout(function () { if (box) { draw(el('bvsC')); el('bvsOut').hidden = true; } }, 120);
   }
-  function setPhoto(bm) {
+  function setPhoto(bm, restore) {
     var k = Math.min(1, 1600 / Math.max(bm.width, bm.height)), c = document.createElement('canvas');
     c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k);
     c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height);
-    S.photo = c; S.zoom = 1; S.shift = 0.2;
-    el('bvsZ').value = 100; el('bvsY').value = 20; el('bvsAdj').hidden = false;
+    S.photo = c; if (!restore) { S.zoom = 1; S.shift = 0.2; keepPhoto(c); keep(); }
+    el('bvsZ').value = Math.round(S.zoom * 100); el('bvsY').value = Math.round(S.shift * 100); el('bvsAdj').hidden = false;
     say(''); refresh();
   }
   function pick(file) {
@@ -387,7 +399,7 @@
       '<label class="sm" for="bvsF' + i + '">📷 Your photo for gratitude ' + (i + 1) + ' (optional)</label><input id="bvsF' + i + '" type="file" accept="image/*">' +
       '<button type="button" class="rm" id="bvsR' + i + '" hidden>Remove photo</button></div>';
   }
-  function close() { if (box) { box.remove(); box = null; document.body.style.overflow = ''; } }
+  function close() { if (box) { box.remove(); box = null; document.body.style.overflow = ''; } if (hasBoard()) document.querySelectorAll('#visionCard [data-vision="1"]').forEach(function (b) { b.textContent = '✏️ Edit Vision Board'; }); }
   function open(first) {
     if (box) { if (first === 'mir') tab('mir'); return; }
     S = load();
@@ -396,7 +408,7 @@
     var rows = ''; for (var i = 0; i < MAX; i++) rows += row(i);
     box.innerHTML = '<div class="in"><div class="hd"><h2>🎯 My Vision Board · My 8 Gratitudes · Daily Mirror Exercise</h2><button type="button" id="bvsX">Close</button></div>' +
       '<div class="tabs" role="tablist"><button type="button" role="tab" id="bvsT_gen">✨ Generate</button><button type="button" role="tab" id="bvsT_ex">🖼 Example &amp; Mirror poster</button><button type="button" role="tab" id="bvsT_mir">🪞 Mirror Exercise</button></div>' +
-      '<div id="bvsPane_gen" role="tabpanel">' +
+      '<div id="bvsPane_gen" role="tabpanel">' + (hasBoard() ? '<div class="tip"><b>✏️ Editing your saved board.</b> Your photo, name, gratitudes, dates and pictures are filled in. Change anything, then tap <b>Save image</b> again.</div>' : '') +
       '<div class="tip"><b>How to make your board</b><ol>' +
       '<li>Add your photo and name.</li>' +
       '<li>Write up to 8 gratitudes with dates, as if you already have them.</li>' +
@@ -429,8 +441,8 @@
       var t = e.target, m = /^bvs([GPD])(\d)$/.exec(t.id);
       if (t.id === 'bvsName') { S.name = t.value; keep(); }
       else if (m) { S[m[1] === 'G' ? 'goals' : m[1] === 'P' ? 'pics' : 'dates'][+m[2]] = t.value; keep(); }
-      else if (t.id === 'bvsZ') S.zoom = t.value / 100;
-      else if (t.id === 'bvsY') S.shift = t.value / 100;
+      else if (t.id === 'bvsZ') { S.zoom = t.value / 100; keep(); }
+      else if (t.id === 'bvsY') { S.shift = t.value / 100; keep(); }
       else return;
       say(''); refresh();
     };
@@ -450,6 +462,7 @@
     tab(first === 'mir' ? 'mir' : 'gen');
     draw(el('bvsC'));
     loadImgs();
+    loadPhoto();
     Promise.all([fonts(), logo ? logo : img('assets/bmvs-logo.png')]).then(function (r) { logo = r[1]; if (box) draw(el('bvsC')); });
   }
 
@@ -457,7 +470,7 @@
   function card() {
     return '<div class="card" id="visionCard" style="border:2px solid var(--bmvs-gold)"><b class="m" style="font-size:17px">🎯 My Vision Board · My 8 Gratitudes</b>' +
       '<div class="mut" style="font-size:13px;margin:4px 0 8px">Daily Mirror Exercise: practise just after waking up and just before bed. Add your photo and 8 gratitudes with a photo for each, print it and stick it on your mirror.</div>' +
-      '<button type="button" class="btn" data-vision="1">Make my board</button> <button type="button" class="btn" data-vision="mir">🪞 Mirror Exercise</button></div>';
+      (hasBoard() ? '<button type="button" class="btn" data-vision="1">✏️ Edit Vision Board</button>' : '<button type="button" class="btn" data-vision="1">Make my board</button>') + ' <button type="button" class="btn" data-vision="mir">🪞 Mirror Exercise</button></div>';
   }
   document.addEventListener('click', function (e) { var v = e.target.closest && e.target.closest('[data-vision]'); if (v) open(v.getAttribute('data-vision')); });
 
