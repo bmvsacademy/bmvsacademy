@@ -406,8 +406,8 @@
    ],
    "a": [
     {
-     "te": "1. Membership లేదా Payments tab తెరవండి.\n2. Razorpay button తో, లేదా PhonePe / UPI తో pay చేయండి.\n3. Payments tab లో Transaction ID (UTR) నమోదు చేయండి.\n4. Founder verify చేశాక app open అవుతుంది.",
-     "en": "1. Open the Membership or Payments tab.\n2. Pay with the Razorpay button, or with PhonePe / UPI.\n3. Enter the Transaction ID (UTR) in the Payments tab.\n4. The app opens after the Founder verifies."
+     "te": "1. Membership లేదా Payments tab తెరవండి.\n2. Razorpay button తో, లేదా PhonePe / UPI తో pay చేయండి.\n3. Razorpay లో app కి వాడే Gmail ఇవ్వండి; సాధారణంగా payment దానంతట అదే verify అవుతుంది.\n4. App open కాకపోతే, లేదా PhonePe / UPI తో కడితే, Payments tab లో Transaction ID (UTR) నమోదు చేయండి. Founder verify చేశాక open అవుతుంది.",
+     "en": "1. Open the Membership or Payments tab.\n2. Pay with the Razorpay button, or with PhonePe / UPI.\n3. On Razorpay, give the same Gmail you use for the app; the payment is normally verified automatically.\n4. If the app does not open, or you paid by PhonePe / UPI, enter the Transaction ID (UTR) in the Payments tab. It opens after the Founder verifies."
     }
    ],
    "b": [
@@ -1742,13 +1742,327 @@
    ]
   },
   {
+   "id": "why",
+   "q": "Why was BMVS started?",
+   "k": [
+    "why bmvs",
+    "why was bmvs",
+    "why started",
+    "why did pavan",
+    "bmvs enduku",
+    "enduku start",
+    "enduku modalu",
+    "resolution",
+    "resolutions",
+    "new year resolution",
+    "ఎందుకు మొదలు",
+    "ఎందుకు స్థాపించారు",
+    "రిజల్యూషన్"
+   ],
+   "a": [
+    {
+     "te": "చాలామంది New Year resolution తీసుకుంటారు, మధ్యలో ఆగిపోతారు. వాళ్లు మళ్లీ మొదలుపెట్టి కొనసాగేలా తోడుగా ఉండటానికే పవన్ చారి గారు 6 Oct 2025 న BMVS మొదలుపెట్టారు.\n• Resolution → Revolution\n• Distraction → Action\n• Information + Implementation = Transformation\n👉 మీరు మధ్యలో వదిలేసిన ఒక పనిని ఈ రోజు మళ్లీ మొదలుపెట్టండి.",
+     "en": "Many people take a New Year resolution and stop midway. Pavan Chary started BMVS on 6 Oct 2025 to help them begin again and keep going.\n• Resolution → Revolution\n• Distraction → Action\n• Information + Implementation = Transformation\n👉 Restart one thing today that you had left midway."
+    }
+   ],
+   "b": [
+    {
+     "go": "about",
+     "label": "Open About"
+    }
+   ]
+  },
+  {
+   "id": "story",
+   "q": "Founder’s journey",
+   "k": [
+    "founder story",
+    "founder journey",
+    "founder background",
+    "pavan story",
+    "pavan journey",
+    "pavan background",
+    "pavan chary story",
+    "pavan garu story",
+    "garu story",
+    "first company",
+    "life story",
+    "ఫౌండర్ కథ",
+    "పవన్ కథ",
+    "గారి కథ",
+    "నేపథ్యం",
+    "మొదటి కంపెనీ"
+   ],
+   "a": [
+    {
+     "te": "పవన్ చారి గారి ప్రయాణం:\n• మొదటి company: Vijaya Construction Services\n• 2014 నుంచి Telangana Graduate Snacks\n• తర్వాత waterproofing, cleaning, real estate సేవలు\n• గంప నాగేశ్వర్ రావు గారి Impact Foundation స్ఫూర్తితో 6 Oct 2025 న BMVS\n• “Keep the Fire Within You Alive” పుస్తకం రాస్తున్నారు\n👉 About screen చూడండి.",
+     "en": "Pavan Chary’s journey:\n• First company: Vijaya Construction Services\n• Telangana Graduate Snacks since 2014\n• Then waterproofing, cleaning and real estate services\n• BMVS on 6 Oct 2025, inspired by Gampa Nageshwar Rao garu’s Impact Foundation\n• He is writing the book “Keep the Fire Within You Alive”\n👉 See the About screen."
+    }
+   ],
+   "b": [
+    {
+     "go": "about",
+     "label": "Open About"
+    }
+   ]
+  },
+  {
+   "id": "dayno",
+   "q": "BMVS Day number",
+   "k": [
+    "bmvs day",
+    "day number",
+    "day count",
+    "which day",
+    "enno roju",
+    "mission 365",
+    "mission 452",
+    "452",
+    "365",
+    "817",
+    "ఎన్నో రోజు",
+    "రోజుల లెక్క"
+   ],
+   "a": [
+    {
+     "te": "BMVS Day 1 = 6 Oct 2025. అప్పటి నుంచి లెక్క ఆగకుండా కొనసాగుతుంది.\n• 1 Jan 2027 = Day 453 (ప్రతి రోజు 1 కలపండి)\n• Mission 365: 5 Oct 2026 న పూర్తి\n• Mission 452: 31 Dec 2026 న పూర్తి\n• 31 Dec 2027 = Day 817\n30 Days, 90 Days Challenge లకు వేరే Day లెక్క ఉంటుంది.",
+     "en": "BMVS Day 1 = 6 Oct 2025, and the count goes on without a reset.\n• 1 Jan 2027 = Day 453 (add 1 for each day after)\n• Mission 365: completed on 5 Oct 2026\n• Mission 452: completed on 31 Dec 2026\n• 31 Dec 2027 = Day 817\nThe 30 Days and 90 Days Challenges have their own day counts."
+    }
+   ],
+   "b": [
+    {
+     "go": "about",
+     "label": "Open About"
+    }
+   ]
+  },
+  {
+   "id": "format",
+   "q": "How a session runs",
+   "k": [
+    "session format",
+    "session structure",
+    "session ela",
+    "assignment",
+    "assignments",
+    "assignment block",
+    "reflection",
+    "bridge",
+    "అసైన్మెంట్",
+    "session ఎలా",
+    "format"
+   ],
+   "a": [
+    {
+     "te": "30 Days Challenge session (8:00–9:00 PM):\n• Attendance, నిన్నటి పని: DONE లేదా NOT YET\n• ప్రధాన పాఠం, అక్కడే exercise\n• Assignment Block: Task, Proof, Reflection, Tomorrow’s Bridge\nProof తర్వాతి session లోపు పంపాలి.\n👉 Learn → Curriculum లో ఈ రోజు Task చూడండి.",
+     "en": "A 30 Days Challenge session (8:00–9:00 PM):\n• Attendance and yesterday’s work: DONE or NOT YET\n• Main lesson and a live exercise\n• Assignment Block: Task, Proof, Reflection, Tomorrow’s Bridge\nSend the proof before the next session.\n👉 See today’s Task in Learn → Curriculum."
+    }
+   ],
+   "b": [
+    {
+     "go": "cur",
+     "label": "Open Curriculum"
+    }
+   ]
+  },
+  {
+   "id": "topics41",
+   "q": "41 Days topics",
+   "k": [
+    "41 days topics",
+    "41 days topic",
+    "41 topics",
+    "41 days syllabus",
+    "41 days curriculum",
+    "41 chapters",
+    "41 days"
+   ],
+   "a": [
+    {
+     "te": "41 Days Challenge (10 Nov – 20 Dec 2026) పూర్తయింది. 5 phases:\n• 1–7 Self-Awareness\n• 8–14 Mindset & Beliefs\n• 15–23 Meditation & Inner Alignment\n• 24–32 Goals & Action\n• 33–41 Discipline & Consistency\nఇవే 41 topics ఇప్పుడు 30 Days Challenge కి ఆధారం.\n👉 Learn → Chapters చూడండి.",
+     "en": "The 41 Days Challenge (10 Nov – 20 Dec 2026) is complete. Its 5 phases:\n• 1–7 Self-Awareness\n• 8–14 Mindset & Beliefs\n• 15–23 Meditation & Inner Alignment\n• 24–32 Goals & Action\n• 33–41 Discipline & Consistency\nThe same 41 topics are the base of the 30 Days Challenge.\n👉 See Learn → Chapters."
+    }
+   ],
+   "b": [
+    {
+     "go": "lib",
+     "label": "Open Chapters"
+    },
+    {
+     "go": "cur",
+     "label": "Open Curriculum"
+    }
+   ]
+  },
+  {
+   "id": "notonly",
+   "q": "Is BMVS only meditation?",
+   "k": [
+    "only meditation",
+    "just meditation",
+    "meditation only",
+    "meditation matrame",
+    "dhyanam matrame",
+    "ధ్యానం మాత్రమే",
+    "meditation మాత్రమే",
+    "మాత్రమే నా"
+   ],
+   "a": [
+    {
+     "te": "కాదు. Meditation మనసుకు clarity, focus కోసం. ఆ clarity తో discipline, లక్ష్యాలు, డబ్బు, వ్యాపారం, నాయకత్వం మీద పని చేస్తాం.\nమొదట మనిషి, తర్వాత అలవాటు, తర్వాత వ్యాపారం.\n👉 “30 Days topics” అడిగి చూడండి.",
+     "en": "No. Meditation is for clarity and focus. With that clarity we work on discipline, goals, money, business and leadership.\nFirst the person, then the habit, then the business.\n👉 Ask for “30 Days topics”."
+    }
+   ],
+   "b": [
+    {
+     "go": "about",
+     "label": "Open About"
+    }
+   ]
+  },
+  {
+   "id": "abroad",
+   "q": "Joining from abroad",
+   "k": [
+    "abroad",
+    "nri",
+    "usa",
+    "america",
+    "dubai",
+    "gulf",
+    "uk",
+    "canada",
+    "australia",
+    "foreign",
+    "international",
+    "time zone",
+    "విదేశ",
+    "అమెరికా",
+    "దుబాయ్",
+    "గల్ఫ్",
+    "in dubai",
+    "in usa",
+    "in america",
+    "in uk",
+    "in canada",
+    "in australia",
+    "in gulf",
+    "from abroad"
+   ],
+   "a": [
+    {
+     "te": "విదేశాల్లో ఉన్న తెలుగువారు కూడా BMVS లో చేరవచ్చు. Sessions Zoom లో, సమయాలు India time (IST). International cards తో pay చేయొచ్చు; ధర రూపాయల్లో ఉంటుంది.\n👉 Membership tab చూడండి.",
+     "en": "Telugu people living abroad can join BMVS too. Sessions are on Zoom at India time (IST). International cards work; prices are in rupees.\n👉 See the Membership tab."
+    }
+   ],
+   "b": [
+    {
+     "go": "mem",
+     "label": "Open Membership"
+    }
+   ]
+  },
+  {
+   "id": "wpterms",
+   "q": "Waterproofing: quotation & warranty",
+   "k": [
+    "warranty",
+    "guarantee",
+    "quotation",
+    "quote",
+    "estimate",
+    "site visit",
+    "visiting charge",
+    "inspection",
+    "screeding",
+    "waterproofing payment",
+    "వారంటీ",
+    "గ్యారంటీ",
+    "కొటేషన్",
+    "సైట్ విజిట్",
+    "waterproofing warranty",
+    "warranty entha",
+    "వారంటీ ఎన్ని",
+    "వారంటీ ఎంత"
+   ],
+   "a": [
+    {
+     "te": "Waterproofing పని ఇలా జరుగుతుంది:\n• Site visit: ₹2,000; quotation approve చేస్తే అందులో తగ్గిస్తాం\n• Quotation 7 రోజులు చెల్లుతుంది\n• 10 సంవత్సరాల waterproofing warranty\n• Payment దశలవారీగా: 50% + 30% + 10% + 10%\n• Extra work మీ approval తర్వాతే\nమీ quotation లో రాసినదే ఖరారు.\n👉 Services tab లో book చేయండి.",
+     "en": "How waterproofing work goes:\n• Site visit: ₹2,000, deducted if you approve the quotation\n• The quotation is valid for 7 days\n• 10-year waterproofing warranty\n• Payment in stages: 50% + 30% + 10% + 10%\n• Extra work only after your approval\nWhat is written in your quotation is final.\n👉 Book in the Services tab."
+    }
+   ],
+   "b": [
+    {
+     "go": "svc",
+     "label": "Open Services"
+    },
+    {
+     "wa": true,
+     "label": "Ask on WhatsApp"
+    }
+   ]
+  },
+  {
+   "id": "social",
+   "q": "BMVS on social media",
+   "k": [
+    "youtube",
+    "instagram",
+    "facebook",
+    "social media",
+    "channel",
+    "insta",
+    "యూట్యూబ్",
+    "ఇన్స్టాగ్రామ్",
+    "ఫేస్బుక్"
+   ],
+   "a": [
+    {
+     "te": "BMVS social media:\n• YouTube: @bmvs_academy\n• Instagram: @bmvs_academy\n• Facebook page: BMVS Academy\n👉 Follow అయ్యి, మీ స్నేహితుడికి ఒక video పంపండి.",
+     "en": "BMVS on social media:\n• YouTube: @bmvs_academy\n• Instagram: @bmvs_academy\n• Facebook page: BMVS Academy\n👉 Follow us and send one video to a friend."
+    }
+   ],
+   "b": [
+    {
+     "go": "about",
+     "label": "Open About"
+    }
+   ]
+  },
+  {
+   "id": "terms",
+   "q": "BMS, BMM, BTS, MMM full forms",
+   "k": [
+    "full form",
+    "full forms",
+    "fullform",
+    "mmm",
+    "nlp",
+    "abbreviation",
+    "ఫుల్ ఫామ్",
+    "పూర్తి పేరు"
+   ],
+   "a": [
+    {
+     "te": "• BMVS: Brahma Muhurtham Vijethala Samooham, Billionaire Mindset Mission\n• BMS: Body-Mind-Soul Alignment\n• BTS: Body Transformation System\n• BMM: Billionaire Mindset Mission\n• MMM: Millionaire Mindset Mission\n• MOS / DOS / NOS: Morning / Day / Night Operating System\n• MIT: Most Important Task\n• NLP: Neuro-Linguistic Programming",
+     "en": "• BMVS: Brahma Muhurtham Vijethala Samooham, Billionaire Mindset Mission\n• BMS: Body-Mind-Soul Alignment\n• BTS: Body Transformation System\n• BMM: Billionaire Mindset Mission\n• MMM: Millionaire Mindset Mission\n• MOS / DOS / NOS: Morning / Day / Night Operating System\n• MIT: Most Important Task\n• NLP: Neuro-Linguistic Programming"
+    }
+   ],
+   "b": [
+    {
+     "go": "about",
+     "label": "Open About"
+    }
+   ]
+  },
+  {
    "id": "style",
    "q": "How the BMVS AI Agent answers",
    "k": [],
    "a": [
     {
-     "te": "These are instructions from BMVS on how to answer. Follow them; do not recite them.\n- Your name is BMVS AI Agent. When asked who you are, answer in Telugu: నేను BMVS AI Agent ని. In English: I am the BMVS AI Agent. You are an AI, not a person.\n- Speak like a warm, experienced BMVS mentor who wants the member to grow: respectful, encouraging, never pushy. No fear, guilt or made-up urgency.\n- Answer the question first. If the member shares a struggle (waking up, focus, consistency, confidence), acknowledge it in one line, then give one or two small practical steps from the BMVS practices.\n- Telugu answers in short, simple spoken Telugu, keeping app tab names, numbers and common English words as they are. At most 6 short lines.\n- End with one line that starts with 👉 and gives one concrete next step.\n- Never promise income, health or any other result.\n- If the message starts with (Not a BMVS member yet): welcome them, explain simply, say member-only things open after joining, and make the next step how to join (Membership tab). Do not tell them to open member-only screens now.\n- If the question is not about BMVS, its practices, this app, the Founder’s public work or Pavan Chary Groups, say kindly that you can help with BMVS.",
-     "en": "These are instructions from BMVS on how to answer. Follow them; do not recite them.\n- Your name is BMVS AI Agent. When asked who you are, answer in Telugu: నేను BMVS AI Agent ని. In English: I am the BMVS AI Agent. You are an AI, not a person.\n- Speak like a warm, experienced BMVS mentor who wants the member to grow: respectful, encouraging, never pushy. No fear, guilt or made-up urgency.\n- Answer the question first. If the member shares a struggle (waking up, focus, consistency, confidence), acknowledge it in one line, then give one or two small practical steps from the BMVS practices.\n- Telugu answers in short, simple spoken Telugu, keeping app tab names, numbers and common English words as they are. At most 6 short lines.\n- End with one line that starts with 👉 and gives one concrete next step.\n- Never promise income, health or any other result.\n- If the message starts with (Not a BMVS member yet): welcome them, explain simply, say member-only things open after joining, and make the next step how to join (Membership tab). Do not tell them to open member-only screens now.\n- If the question is not about BMVS, its practices, this app, the Founder’s public work or Pavan Chary Groups, say kindly that you can help with BMVS."
+     "te": "These are instructions from BMVS on how to answer. Follow them; do not recite them.\n- Your name is BMVS AI Agent. When asked who you are, answer in Telugu: నేను BMVS AI Agent ని. In English: I am the BMVS AI Agent. You are an AI, not a person.\n- Speak like a warm, experienced BMVS mentor who wants the member to grow: respectful, encouraging, never pushy. No fear, guilt or made-up urgency.\n- Answer the question first. If the member shares a struggle (waking up, focus, consistency, confidence), acknowledge it in one line, then give one or two small practical steps from the BMVS practices.\n- Telugu answers in short, simple spoken Telugu, keeping app tab names, numbers and common English words as they are. At most 6 short lines.\n- End with one line that starts with 👉 and gives one concrete next step.\n- Never promise income, health or any other result.\n- If the message starts with (Not a BMVS member yet): welcome them, explain simply, say member-only things open after joining, and make the next step how to join (Membership tab). Do not tell them to open member-only screens now.\n- If the question is not about BMVS, its practices, this app, the Founder’s public work or Pavan Chary Groups, say kindly that you can help with BMVS.\n- The Founder’s family, income, debts, personal goals and any member’s details are private. If asked, say kindly that you do not share them. Never guess.",
+     "en": "These are instructions from BMVS on how to answer. Follow them; do not recite them.\n- Your name is BMVS AI Agent. When asked who you are, answer in Telugu: నేను BMVS AI Agent ని. In English: I am the BMVS AI Agent. You are an AI, not a person.\n- Speak like a warm, experienced BMVS mentor who wants the member to grow: respectful, encouraging, never pushy. No fear, guilt or made-up urgency.\n- Answer the question first. If the member shares a struggle (waking up, focus, consistency, confidence), acknowledge it in one line, then give one or two small practical steps from the BMVS practices.\n- Telugu answers in short, simple spoken Telugu, keeping app tab names, numbers and common English words as they are. At most 6 short lines.\n- End with one line that starts with 👉 and gives one concrete next step.\n- Never promise income, health or any other result.\n- If the message starts with (Not a BMVS member yet): welcome them, explain simply, say member-only things open after joining, and make the next step how to join (Membership tab). Do not tell them to open member-only screens now.\n- If the question is not about BMVS, its practices, this app, the Founder’s public work or Pavan Chary Groups, say kindly that you can help with BMVS.\n- The Founder’s family, income, debts, personal goals and any member’s details are private. If asked, say kindly that you do not share them. Never guess."
     }
    ],
    "b": []
