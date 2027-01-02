@@ -1,5 +1,44 @@
 [
  {
+   "id": "c90-tonight",
+   "t": "🔥 90 Days Challenge · Tonight 8:00 – 9:30 PM",
+   "img": "posters/2027-01-02-90days.jpg",
+   "cap": "BMVS Core Committee · 90 Days Challenge\n1 Jan – 31 Mar 2027\nTonight, Saturday 2 Jan (Day 2) · 8:00 – 9:30 PM · Zoom\nMeeting ID: 815 9086 4547\nJoin: https://www.bmvsacademy.com/join/\n\nDiscipline Decides Destiny\nWin the Morning, Win the Life",
+   "showcap": true,
+   "zoom": true,
+   "go": [
+     [
+       "Core Committee",
+       "core"
+     ],
+     [
+       "Curriculum",
+       "cur"
+     ]
+   ],
+   "until": "2027-01-02T21:30:00+05:30"
+ },
+ {
+   "id": "c90",
+   "t": "🔥 Core Committee · 90 Days Challenge",
+   "img": "posters/90days-2027.jpg",
+   "cap": "BMVS Core Committee · 90 Days Challenge\n1 Jan – 31 Mar 2027\nDay 1: 1 Jan · Day 90: 31 Mar\nMeeting ID: 815 9086 4547\nJoin: https://www.bmvsacademy.com/join/\n\nDiscipline Decides Destiny\nWin the Morning, Win the Life",
+   "showcap": true,
+   "zoom": true,
+   "go": [
+     [
+       "Core Committee",
+       "core"
+     ],
+     [
+       "Curriculum",
+       "cur"
+     ]
+   ],
+   "from": "2027-01-02T21:30:00+05:30",
+   "until": "2027-03-31T23:59:59+05:30"
+ },
+ {
   "id": "ori27a",
   "t": "🎉 BMVS Orientation 2027 · Tomorrow 8 PM",
   "img": "posters/2027-01-01-8pm.jpg",
