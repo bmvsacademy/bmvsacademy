@@ -665,5 +665,5 @@
   }
   function founderButton() { return isOwner() ? '<button class="btn" data-dir="launch" style="width:100%;margin:0 0 8px;font-size:17px">📇 Member Directory</button><button class="btn g" data-dir="core" style="width:100%;margin:0 0 8px;font-size:17px">🏆 Core Committee list</button>' : ''; }
 
-  window.bmvsDir = { meCard: meCard, founderButton: founderButton };
+  window.bmvsDir = { meCard: meCard, founderButton: founderButton, isCore: function () { meCard(); return ME.core; } };
 })();
